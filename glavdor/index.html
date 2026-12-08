@@ -48,41 +48,44 @@ header.sh{box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:560px;margin:24px 0;position:relative;z-index:1}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
 .stkb{position:relative;height:300px;margin-top:20px;z-index:2}
-.stk{position:absolute;width:84px;height:84px;padding:0;border:0;background:none;cursor:grab;touch-action:none;perspective:600px;transform:rotate(var(--r));transition:transform .2s,--p .3s;font:inherit;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stk{position:absolute;width:86px;height:86px;padding:0;border:0;background:none;cursor:grab;touch-action:none;perspective:600px;transform:rotate(var(--r));transition:transform .2s,--p .3s;font:inherit;filter:drop-shadow(0 2px 2px rgba(0,0,0,.12)) drop-shadow(0 12px 18px rgba(0,0,0,.16))}
 .stk:hover{transform:rotate(var(--r)) scale(1.06)}
 .stk.drag{cursor:grabbing;transform:rotate(0) scale(1.1);transition:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
 .stk>span{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .stk.f>span{transform:rotateY(180deg)}
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.stk{--e:calc(var(--c) - var(--p)*.07)}
+.stk{--c:1.68;--e:calc(var(--c) - var(--p)*.12)}
 .stk:hover{--p:1}
 .stk .fr,.stk .bk,.stk .peel{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .stk svg{display:block;width:100%;height:100%}
-.stk .peel{filter:brightness(0) invert(.86);transform-origin:0 0}
-.pd .fr{clip-path:polygon(0 0,100% 0,100% calc(var(--e)*100% - 100%),calc(var(--e)*100% - 100%) 100%,0 100%)}
-.pd .peel{clip-path:polygon(100% calc(var(--e)*100% - 100%),100% 100%,calc(var(--e)*100% - 100%) 100%);transform:translate(calc(var(--e)*100%),calc(var(--e)*100%)) matrix(0,-1,-1,0,0,0)}
-.pb .fr{clip-path:polygon(0 0,100% 0,100% calc(var(--e)*100%),0 calc(var(--e)*100%))}
-.pb .peel{clip-path:polygon(0 calc(var(--e)*100%),100% calc(var(--e)*100%),100% 100%,0 100%);transform:translateY(calc(var(--e)*200%)) scaleY(-1)}
-.pr .fr{clip-path:polygon(0 0,calc(var(--e)*100%) 0,calc(var(--e)*100%) 100%,0 100%)}
-.pr .peel{clip-path:polygon(calc(var(--e)*100%) 0,100% 0,100% 100%,calc(var(--e)*100%) 100%);transform:translateX(calc(var(--e)*200%)) scaleX(-1)}
+.stk .fr{padding:12%;background:#fff;border-radius:18%}
+.stk .fr::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.7) 0 14%,rgba(255,255,255,0) 32% 70%,rgba(255,255,255,.25) 80%,rgba(255,255,255,0) 92%),linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.04));box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+.stk .peel{border-radius:18%;background:linear-gradient(135deg,#fff 0%,#ececec 40%,#c9c9c9 100%);transform-origin:0 0}
+.stk .fr::after{background:linear-gradient(125deg,rgba(255,255,255,.55) 0 16%,rgba(255,255,255,0) 34% 68%,rgba(255,255,255,.2) 78%,rgba(255,255,255,0) 90%)}
+.stk .peel::after{background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(0,0,0,.28))}
+.stk .fr{clip-path:polygon(0 0,100% 0,100% calc(var(--e)*100% - 100%),calc(var(--e)*100% - 100%) 100%,0 100%)}
+.stk .peel{clip-path:polygon(100% calc(var(--e)*100% - 100%),100% 100%,calc(var(--e)*100% - 100%) 100%);transform:translate(calc(var(--e)*100%),calc(var(--e)*100%)) matrix(0,-1,-1,0,0,0)}
 .stk .bk{transform:rotateY(180deg);background:#000;border-radius:18%;color:#fff;display:grid;place-content:center;text-align:center;font-style:normal;font-size:10px;font-weight:600;line-height:1.15;padding:6px}
-.stk .bk b{display:block;color:var(--lime);font-size:18px;font-weight:800;margin-bottom:2px}
+.stk .bk b{display:block;color:var(--lime);font-size:16px;font-weight:800;margin-bottom:2px}
 .stkf{position:absolute;left:0;top:0;width:100%;height:0;z-index:15}
 .stkf .stk{animation:fl 7s ease-in-out infinite}
 .stkf .stk:nth-child(2n){animation-duration:9s;animation-delay:-3s}
 .stkf .stk:nth-child(3n){animation-delay:-5s}
 .stkf .stk.drag{animation-play-state:paused}
 @keyframes fl{50%{translate:0 -14px}}
-.tmap{display:none;background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:12px}
-.tmap svg{display:block;width:100%;height:auto}
-.tmap .riv{fill:none;stroke:#d6e8f7;stroke-width:22;stroke-linecap:round}
-.tmap .pt{cursor:pointer}
-.tmap .pt circle{fill:#fff;stroke:#000;stroke-width:3;transition:fill .2s}
-.tmap .pt:hover circle{fill:var(--lime-s)}
-.tmap .pt.on circle{fill:var(--lime)}
-.tmap .pt text{font-size:17px;font-weight:700;fill:#000;display:none}
-#nav{transition:transform .7s cubic-bezier(.4,0,.2,1)}
-#nav path{fill:#000;stroke:var(--lime);stroke-width:3;stroke-linejoin:round}
+.tmap{border-radius:var(--r);overflow:hidden;margin-bottom:12px;background:#e9e9e9}
+#tmap{height:280px;background:#e9e9e9;font:inherit}
+.pinw{position:absolute;left:-9px;top:-9px;width:18px;height:18px;cursor:pointer}
+.pinw i{display:block;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #000;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.4);transition:background .2s,box-shadow .2s,transform .2s}
+.pinw span{position:absolute;left:26px;top:50%;transform:translateY(-50%);white-space:nowrap;background:#1f1f1f;color:#fff;font:600 13px Onest,sans-serif;padding:5px 11px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.pinw.hov span,.pinw.on span{opacity:1}
+.pinw.on i{background:var(--lime);box-shadow:0 0 0 2px var(--lime),0 0 0 12px rgba(164,224,100,.25);transform:scale(1.15)}
+.pinw.on span{background:var(--lime);color:#000;font-weight:700}
+@media(max-width:719px){.pinw span{display:none}}
+.navw{position:absolute;left:-14px;top:-50px;pointer-events:none}
+.navw svg{display:block;width:28px;height:34px;overflow:visible;transition:transform .5s}
+.navw path{fill:var(--lime);stroke:#000;stroke-width:2.5;stroke-linejoin:round}
+.tmap [class*="-ground-pane"]{filter:grayscale(.85) contrast(.95) brightness(1.02)}
 .pick{background:#000;color:#fff;border-radius:var(--r);padding:24px;display:grid;gap:22px}
 .tl{display:flex;gap:10px;background:#1a1a1a;border-radius:999px;padding:10px;justify-self:start;align-self:start}
 .tl i{width:28px;height:28px;border-radius:50%;background:#2e2e2e;transition:background .3s,box-shadow .3s}
@@ -219,7 +222,6 @@ footer b{color:#000;font-size:22px;display:block}
 .bx.big{grid-row:span 2}
 .docs{grid-template-columns:repeat(2,1fr)}
 .tiles{margin:0 0 20px;padding:4px 0;overflow:visible}
-.tmap{display:block}.tmap .pt text{display:block}
 .blist{margin:0;padding:2px 0 6px}
 }
 @media(min-width:1024px){
@@ -227,8 +229,8 @@ section{padding:88px 0}
 .hdr nav,.hdr .ph{display:flex}
 .hero{padding:48px 0 32px}
 .stkb{display:none}
-.stk{width:100px;height:100px}.stk .bk{font-size:11px}.stk .bk b{font-size:22px}
-.tmap{padding:20px 28px;margin-bottom:16px}
+.stk{width:120px;height:120px}.stk .bk{font-size:12px}.stk .bk b{font-size:24px}
+#tmap{height:420px}.tmap{margin-bottom:16px}
 .pick{grid-template-columns:auto 1fr;padding:44px 52px;gap:52px}
 .tl{flex-direction:column;padding:14px;gap:14px}.tl i{width:46px;height:46px}
 .grid{grid-template-columns:repeat(3,1fr)}
@@ -263,16 +265,18 @@ footer{padding-bottom:60px}
 <p class="lead rv">Права категорий A, B, C, D, E в Тюмени. 9 филиалов по городу, теория онлайн или в классе, рассрочка на весь период обучения.</p>
 <div class="acts rv"><a class="btn" href="#signup">Записаться на обучение <span class="ar">→</span></a><a class="btn ghost" href="#pick">Подобрать пакет</a></div>
 <div class="stkb" id="stk">
-<button class="stk pb" type="button" style="left:2%;top:0%;--r:-8deg;--c:0.82" aria-label="Знак: ТОП-20 автошкол России"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/></svg></i><i class="bk"><b>ТОП-20</b>автошкол России</i></span></button>
-<button class="stk pb" type="button" style="left:28%;top:4%;--r:6deg;--c:0.72" aria-label="Знак: 9 филиалов в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 16h80L50 88z" fill="#fff" stroke="#d6001c" stroke-width="10" stroke-linejoin="round"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 16h80L50 88z" fill="#fff" stroke="#d6001c" stroke-width="10" stroke-linejoin="round"/></svg></i><i class="bk"><b>9</b>филиалов в Тюмени</i></span></button>
-<button class="stk pd" type="button" style="left:54%;top:0%;--r:-4deg;--c:1.56" aria-label="Знак: % сдачи самый высокий в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h40l26 26v40L70 96H30L4 70V30z" fill="#d6001c" stroke="#fff" stroke-width="4"/><text x="50" y="59" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="25" fill="#fff">STOP</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h40l26 26v40L70 96H30L4 70V30z" fill="#d6001c" stroke="#fff" stroke-width="4"/><text x="50" y="59" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="25" fill="#fff">STOP</text></svg></i><i class="bk"><b>% сдачи</b>самый высокий в Тюмени</i></span></button>
-<button class="stk pd" type="button" style="left:78%;top:4%;--r:10deg;--c:1.5" aria-label="Знак: 2–2,5 месяца до прав"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d6001c" stroke-width="10"/><text x="50" y="62" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="34" fill="#111">60</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d6001c" stroke-width="10"/><text x="50" y="62" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="34" fill="#111">60</text></svg></i><i class="bk"><b>2–2,5</b>месяца до прав</i></span></button>
-<button class="stk pd" type="button" style="left:10%;top:36%;--r:-10deg;--c:1.66" aria-label="Знак: A–E все категории"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="62" fill="#fff">P</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="62" fill="#fff">P</text></svg></i><i class="bk"><b>A–E</b>все категории</i></span></button>
-<button class="stk pd" type="button" style="left:38%;top:38%;--r:8deg;--c:1.5" aria-label="Знак: −3 000 ₽ спеццена на пакеты B"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d6001c" stroke="#fff" stroke-width="3"/><rect x="18" y="41" width="64" height="18" fill="#fff"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d6001c" stroke="#fff" stroke-width="3"/><rect x="18" y="41" width="64" height="18" fill="#fff"/></svg></i><i class="bk"><b>−3 000 ₽</b>спеццена на пакеты B</i></span></button>
-<button class="stk pd" type="button" style="left:66%;top:34%;--r:-6deg;--c:1.5" aria-label="Знак: Онлайн или теория в классе"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M50 18 70 42H57v40H43V42H30z" fill="#fff"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M50 18 70 42H57v40H43V42H30z" fill="#fff"/></svg></i><i class="bk"><b>Онлайн</b>или теория в классе</i></span></button>
-<button class="stk pd" type="button" style="left:0%;top:70%;--r:7deg;--c:1.62" aria-label="Знак: Рассрочка на весь период обучения"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 86H6z" fill="#fff" stroke="#d6001c" stroke-width="9" stroke-linejoin="round"/><path d="M42 76V58q0-12 12-12h6" fill="none" stroke="#111" stroke-width="7"/><path d="M58 36 70 46 58 56z" fill="#111"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 86H6z" fill="#fff" stroke="#d6001c" stroke-width="9" stroke-linejoin="round"/><path d="M42 76V58q0-12 12-12h6" fill="none" stroke="#111" stroke-width="7"/><path d="M58 36 70 46 58 56z" fill="#111"/></svg></i><i class="bk"><b>Рассрочка</b>на весь период обучения</i></span></button>
-<button class="stk pd" type="button" style="left:26%;top:68%;--r:-9deg;--c:1.66" aria-label="Знак: Без очереди на экзамен в пакете «Премиум»"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><rect x="44" y="36" width="12" height="46" fill="#fff"/><rect x="26" y="24" width="48" height="12" fill="#d6001c"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><rect x="44" y="36" width="12" height="46" fill="#fff"/><rect x="26" y="24" width="48" height="12" fill="#d6001c"/></svg></i><i class="bk"><b>Без очереди</b>на экзамен в пакете «Премиум»</i></span></button>
-<button class="stk pb" type="button" style="left:52%;top:72%;--r:5deg;--c:0.82" aria-label="Знак: 1,5 мес. если учиться ускоренно"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/><path d="M30 62 62 30M36 70 70 36M46 76 76 46" stroke="#222" stroke-width="3"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/><path d="M30 62 62 30M36 70 70 36M46 76 76 46" stroke="#222" stroke-width="3"/></svg></i><i class="bk"><b>1,5 мес.</b>если учиться ускоренно</i></span></button>
+<button class="stk" type="button" style="left:1%;top:0%;--r:-8deg" aria-label="Наклейка: ТОП-20 автошкол России"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/></svg></i><i class="peel"></i><i class="bk"><b>ТОП-20</b>автошкол России</i></span></button>
+<button class="stk" type="button" style="left:26%;top:4%;--r:6deg" aria-label="Наклейка: 9 филиалов в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 16h80L50 88z" fill="#fff" stroke="#d6001c" stroke-width="10" stroke-linejoin="round"/></svg></i><i class="peel"></i><i class="bk"><b>9</b>филиалов в Тюмени</i></span></button>
+<button class="stk" type="button" style="left:51%;top:0%;--r:-4deg" aria-label="Наклейка: % сдачи самый высокий в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h40l26 26v40L70 96H30L4 70V30z" fill="#d6001c" stroke="#fff" stroke-width="4"/><text x="50" y="59" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="25" fill="#fff">STOP</text></svg></i><i class="peel"></i><i class="bk"><b>% сдачи</b>самый высокий в Тюмени</i></span></button>
+<button class="stk" type="button" style="left:76%;top:5%;--r:10deg" aria-label="Наклейка: 2–2,5 месяца до прав"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d6001c" stroke-width="10"/><text x="50" y="62" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="34" fill="#111">60</text></svg></i><i class="peel"></i><i class="bk"><b>2–2,5</b>месяца до прав</i></span></button>
+<button class="stk" type="button" style="left:3%;top:35%;--r:7deg" aria-label="Наклейка: −3 000 ₽ спеццена на пакеты B"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d6001c" stroke="#fff" stroke-width="3"/><rect x="18" y="41" width="64" height="18" fill="#fff"/></svg></i><i class="peel"></i><i class="bk"><b>−3 000 ₽</b>спеццена на пакеты B</i></span></button>
+<button class="stk" type="button" style="left:28%;top:38%;--r:-9deg" aria-label="Наклейка: A–E все категории"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="62" fill="#fff">P</text></svg></i><i class="peel"></i><i class="bk"><b>A–E</b>все категории</i></span></button>
+<button class="stk" type="button" style="left:53%;top:34%;--r:5deg" aria-label="Наклейка: Онлайн или теория в классе"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M50 18 70 42H57v40H43V42H30z" fill="#fff"/></svg></i><i class="peel"></i><i class="bk"><b>Онлайн</b>или теория в классе</i></span></button>
+<button class="stk" type="button" style="left:77%;top:39%;--r:-6deg" aria-label="Наклейка: Рассрочка на весь период обучения"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 86H6z" fill="#fff" stroke="#d6001c" stroke-width="9" stroke-linejoin="round"/><path d="M42 76V58q0-12 12-12h6" fill="none" stroke="#111" stroke-width="7"/><path d="M58 36 70 46 58 56z" fill="#111"/></svg></i><i class="peel"></i><i class="bk"><b>Рассрочка</b>на весь период обучения</i></span></button>
+<button class="stk" type="button" style="left:0%;top:70%;--r:9deg" aria-label="Наклейка: Без очереди на экзамен в пакете «Премиум»"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><rect x="44" y="36" width="12" height="46" fill="#fff"/><rect x="26" y="24" width="48" height="12" fill="#d6001c"/></svg></i><i class="peel"></i><i class="bk"><b>Без очереди</b>на экзамен в пакете «Премиум»</i></span></button>
+<button class="stk" type="button" style="left:25%;top:68%;--r:-5deg" aria-label="Наклейка: 1,5 мес. если учиться ускоренно"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/><path d="M30 62 62 30M36 70 70 36M46 76 76 46" stroke="#222" stroke-width="3"/></svg></i><i class="peel"></i><i class="bk"><b>1,5 мес.</b>если учиться ускоренно</i></span></button>
+<button class="stk" type="button" style="left:52%;top:72%;--r:8deg" aria-label="Наклейка: 18:00 вечерние группы теории"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="#1d5fc4" stroke="#d6001c" stroke-width="9"/><path d="M24 24 76 76M76 24 24 76" stroke="#d6001c" stroke-width="9"/></svg></i><i class="peel"></i><i class="bk"><b>18:00</b>вечерние группы теории</i></span></button>
+<button class="stk" type="button" style="left:76%;top:68%;--r:-7deg" aria-label="Наклейка: Видео разбор экзаменационных маршрутов"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M32 30 62 60V46h10v32H40V68h14L24 38z" fill="#fff"/></svg></i><i class="peel"></i><i class="bk"><b>Видео</b>разбор экзаменационных маршрутов</i></span></button>
 </div>
 <div class="bento">
 <div class="bx big rv"><span class="tag" style="color:#000">по версии Союза автошкол России</span><h3 style="margin-top:16px">Главная дорога входит в ТОП-20 автошкол РФ</h3><p>Подтверждено комплексной проверкой педагогического состава и анонимным опросом курсантов.</p>
@@ -367,7 +371,7 @@ footer{padding-bottom:60px}
 </div></section>
 <section id="branches"><div class="wrap">
 <h2 class="rv">Расписание и адреса филиалов<span class="sm">Ближайшие группы теории, телефон и маршрут для каждого филиала.</span></h2>
-<div class="tmap rv"><svg id="tmap" viewBox="0 0 800 320" role="group" aria-label="Филиалы на схеме Тюмени"></svg></div>
+<div class="tmap rv"><div id="tmap" role="region" aria-label="Филиалы на карте Тюмени"></div></div>
 <div class="bw rv">
 <div class="blist" id="blist" role="tablist" aria-label="Филиалы"></div>
 <div class="bpanel" id="bpanel" role="tabpanel"></div>
@@ -423,6 +427,7 @@ footer{padding-bottom:60px}
 <div><a href="mailto:glavdorauto@yandex.ru">glavdorauto@yandex.ru</a></div>
 </div></footer>
 <div class="mobbar"><a class="btn dark" href="tel:+73452575445">Позвонить</a><a class="btn" href="#signup">Записаться</a></div>
+<script src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"></script>
 <script>
 const BR=[
 ["Республики, 94 к.1, оф. 301","39-45-13","https://go.2gis.com/el666","https://yandex.ru/maps/-/CCU7BBeW-A","https://glavdor.pro/respubliki94.html",["27.11.2026|Пт|18:00-20:30","10.12.2026|Вт, Чт|19:30-21:00","13.01.2027|Ср|18:00-20:30"]],
@@ -440,13 +445,29 @@ const parse=s=>{const[d,m,y]=s.split('.').map(Number);return new Date(y,m-1,d)};
 function groups(rows){const g=rows.map(r=>{const[d,w,t]=r.split('|');return{dt:parse(d),w,t}}).sort((a,b)=>a.dt-b.dt);const nx=g.find(x=>x.dt>=today);g.forEach(x=>x.cls=x.dt<today?'past':x===nx?'next':'');return{g,nx}}
 const bl=document.getElementById('blist'),bp=document.getElementById('bpanel');
 bl.innerHTML=BR.map((b,i)=>{const{nx}=groups(b[5]);return`<button role="tab" aria-selected="${!i}" data-i="${i}">${b[0]}<small>${nx?'старт '+nx.dt.getDate()+' '+MON[nx.dt.getMonth()]:'старт — у администратора'}</small></button>`}).join('');
-const PT=[[410,190],[330,262],[615,160],[530,205],[575,262],[430,62],[90,200],[200,120],[300,165]];
-const tm=document.getElementById('tmap');
-tm.innerHTML='<path class="riv" d="M-10 95C140 70 250 150 370 135S600 60 810 100"/>'+BR.map((b,i)=>`<g class="pt" data-i="${i}" transform="translate(${PT[i]})"><title>${b[0]}</title><circle r="10"/><text x="16" y="6">${b[0].split(',')[0]}</text></g>`).join('')+'<g id="nav"><path d="M0-15 11 13 0 7-11 13z"/></g>';
-const navA=document.getElementById('nav');let navP=null,navR=0;
-function goNav(i){const[x,y]=PT[i];tm.querySelectorAll('.pt').forEach(g=>g.classList.toggle('on',g.dataset.i==i));
-if(navP&&navP!==PT[i])navR=Math.atan2(y-navP[1],x-navP[0])*180/Math.PI+90;navP=PT[i];navA.style.transform=`translate(${x}px,${y-30}px) rotate(${navR}deg)`}
-tm.onclick=e=>{const g=e.target.closest('.pt');if(g)showBr(+g.dataset.i)};
+const PT=[[57.1428,65.5591],[57.1068,65.5743],[57.1045,65.6006],[57.1470,65.5775],[57.1183,65.4998],[57.1738,65.5642],[57.1765,65.6534],[57.1333,65.4940],[57.1581,65.4865]];
+let navSel=0,goNav=i=>{navSel=i};const tmEl=document.getElementById('tmap');
+if(window.ymaps)ymaps.ready(()=>{
+const map=new ymaps.Map(tmEl,{center:PT[0],zoom:11,controls:['zoomControl']},{suppressMapOpenBlock:true,yandexMapDisablePoiInteractivity:true});
+map.behaviors.disable('scrollZoom');if(matchMedia('(pointer:coarse)').matches)map.behaviors.disable('drag');
+map.setBounds(ymaps.util.bounds.fromPoints(PT),{zoomMargin:40});
+const PinL=ymaps.templateLayoutFactory.createClass('<div class="pinw {{properties.cls}}"><i></i><span>{{properties.name}}</span></div>');
+const NavL=ymaps.templateLayoutFactory.createClass('<div class="navw"><svg viewBox="-14 -18 28 34" style="transform:rotate({{properties.rot}}deg)"><path d="M0-15 11 13 0 7-11 13z"/></svg></div>');
+const mk=BR.map((b,i)=>{const m=new ymaps.Placemark(PT[i],{name:b[0],cls:''},{iconLayout:PinL,iconShape:{type:'Circle',coordinates:[0,0],radius:14},hintLayout:null});
+m.events.add('click',()=>showBr(i)).add('mouseenter',()=>m.properties.set('cls',i===cur?'on hov':'hov')).add('mouseleave',()=>m.properties.set('cls',i===cur?'on':''));
+map.geoObjects.add(m);return m});
+const nav=new ymaps.Placemark(PT[0],{rot:0},{iconLayout:NavL,iconShape:null,zIndex:1000,interactive:false});map.geoObjects.add(nav);
+let cur=-1,anim=0;
+goNav=i=>{if(cur>=0)mk[cur].properties.set('cls','');mk[i].properties.set('cls','on');
+const from=nav.geometry.getCoordinates(),to=PT[i];
+if(cur>=0&&cur!==i){const a=map.converter.globalToPage(map.options.get('projection').toGlobalPixels(from,map.getZoom())),c=map.converter.globalToPage(map.options.get('projection').toGlobalPixels(to,map.getZoom()));
+nav.properties.set('rot',Math.atan2(c[1]-a[1],c[0]-a[0])*180/Math.PI+90)}
+cur=i;cancelAnimationFrame(anim);const t0=performance.now();
+const step=t=>{const k=Math.min(1,(t-t0)/700),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;nav.geometry.setCoordinates([from[0]+(to[0]-from[0])*e,from[1]+(to[1]-from[1])*e]);if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step);
+const bb=map.getBounds(),m=.15*(bb[1][0]-bb[0][0]),n=.15*(bb[1][1]-bb[0][1]);
+if(to[0]<bb[0][0]+m||to[0]>bb[1][0]-m||to[1]<bb[0][1]+n||to[1]>bb[1][1]-n)map.panTo(to,{duration:600})};
+goNav(navSel)});
+else tmEl.parentElement.hidden=true;
 function showBr(i){goNav(i);const b=BR[i],{g}=groups(b[5]);bl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.i==i));
 const ya=b[3]||'https://yandex.ru/maps/?text='+encodeURIComponent('Тюмень, '+b[0]);
 bp.innerHTML=`<h3>${b[0]}</h3><div class="bact"><a class="tel" href="tel:+73452${b[1].replace(/\D/g,'')}">☎ ${b[1]}</a><a href="${ya}" target="_blank" rel="noopener">Яндекс Карты ↗</a>${b[2]?`<a href="${b[2]}" target="_blank" rel="noopener">2ГИС ↗</a>`:''}${b[4]?`<a href="${b[4]}" target="_blank" rel="noopener">О филиале ↗</a>`:''}</div>
@@ -467,7 +488,7 @@ const fl=el.parentElement!==sbx,w=el.offsetWidth,W=fl?document.documentElement.c
 el.style.left=Math.max(fl?-w*.4:0,Math.min(W-w*(fl?.6:1),ox+dx))+'px';el.style.top=Math.max(0,fl?oy+dy:Math.min(sbx.clientHeight-el.offsetHeight,oy+dy))+'px'};
 el.onpointerup=el.onpointercancel=()=>el.classList.remove('drag');
 el.onclick=()=>{if(!mv)el.classList.toggle('f');mv=false}});
-const SPOT=[['.hero',300,'r'],['#pick',40,'l'],['#prices',60,'r'],['#prices',720,'l'],['#how',20,'r'],['#branches',160,'l'],['#team',60,'r'],['#docs',40,'l'],['#faq',20,'r'],['#signup',20,'l']];
+const SPOT=[['.hero',280,'r'],['#pick',40,'l'],['#prices',40,'r'],['#prices',700,'l'],['#how',0,'r'],['#how',320,'l'],['#branches',120,'r'],['#branches',620,'l'],['#team',40,'r'],['#docs',40,'l'],['#faq',20,'r'],['#signup',20,'l']];
 const stf=document.createElement('div');stf.className='stkf';document.body.append(stf);
 const wide=matchMedia('(min-width:1024px)');
 function placeStk(){if(!wide.matches){stks.forEach(el=>{sbx.append(el);el.setAttribute('style',el.dataset.st);delete el.dataset.d});return}
