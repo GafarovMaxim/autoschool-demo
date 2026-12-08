@@ -9,318 +9,295 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
-    :root {
-    --bg: #0b1724;
-    --card: #122130;
-    --card-2: #202e3c;
-    --line: rgba(255,255,255,.09);
-    --text: #ffffff;
-    --muted: #a0a6ac;
-    --accent: #ffea00;
-    --accent-2: #ffd000;
-    --grad: linear-gradient(90deg, #ffea00 0%, #ffd000 100%);
-    --logo-bg: transparent;
-    --grad-soft: linear-gradient(90deg, #ffea00 0%, #ffd000 100%);
-    --accent-text: #ffea00;
-    --accent2-text: #ffd000;
-    --on-accent: #000000;
-    --glow: rgba(255,234,0,0.28);
-    --tag-new: rgba(255,208,0,0.2);
-    --tag-mine: rgba(255,234,0,0.2);
-    --field: #59646e;
-    --text3: #889098;
-    --sheet: #253341;
-    --danger: #ff7a8a;
-    --ok: #6ee7a0;
-    --head: 'Montserrat', sans-serif;
-    --case: uppercase;
-  }
-  .logo.logo-img { width: auto; min-width: 42px; max-width: 120px; padding: 4px 8px; background: var(--logo-bg); box-shadow: none; }
-  .chip.on, .dchip.on, .tile.mine, .logo { color: var(--on-accent); }
-  .logo.logo-img img { max-height: 34px; max-width: 104px; object-fit: contain; display: block; }
-
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-         background-image: radial-gradient(120% 60% at 100% 0%, transparent, transparent 60%), radial-gradient(90% 50% at 0% 100%, transparent, transparent 60%);
-         background-attachment: fixed; min-height: 100vh; }
-  header { padding: 18px 16px 6px; display: flex; align-items: center; gap: 12px; }
-  .logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center;
-          font: 700 24px var(--head); box-shadow: 0 6px 20px var(--glow); }
-  .brand b { display: block; font: 700 19px/1.05 var(--head); text-transform: var(--case); letter-spacing: .3px; }
-  .brand span { color: var(--muted); font-size: 12px; }
-  h1 { font: 700 26px/1.1 var(--head); text-transform: var(--case); margin: 12px 16px 4px; }
-  h1 em { font-style: normal; background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: var(--muted); margin: 0 16px 12px; }
-  nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 10px 16px; background: var(--bg);
-        backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); overflow-x: auto; }
-  nav button, .chip { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 8px 14px;
-        border-radius: 999px; font: 500 14px var(--head); text-transform: var(--case); letter-spacing: .4px; cursor: pointer; }
-  nav { scrollbar-width: none; } nav::-webkit-scrollbar { display: none; }
-  nav button { flex: 1 1 0; padding: 8px 6px; font-size: 13px; letter-spacing: .2px; }
-  nav button.on, .chip.on { background: var(--grad); border-color: transparent; }
-  main { padding: 12px 16px 96px; }
-  section { display: none; } section.on { display: block; }
-  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-  .chip { text-transform: none; font-family: inherit; font-weight: 600; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
-  .card h3 { margin: 0 0 4px; font: 700 18px var(--head); text-transform: var(--case); letter-spacing: .3px; }
-  .price { font: 700 24px var(--head); background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .muted { color: var(--muted); font-size: 13px; }
-  .note { border-left: 3px solid var(--accent-2); padding: 8px 10px; background: var(--card-2); border-radius: 8px; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
-  .row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-  .tel { color: var(--text); text-decoration: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
-  .btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 15px; background: var(--grad); color: var(--on-accent);
-         font: 700 16px var(--head); text-transform: var(--case); letter-spacing: .5px; cursor: pointer; box-shadow: 0 8px 24px var(--glow); }
-  .btn.small { display: inline-block; width: auto; padding: 8px 14px; font-size: 13px; box-shadow: none; margin-top: 10px; }
-  label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
-  input, select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 16px; }
-  input:focus, select:focus { outline: 2px solid var(--accent); }
-  .consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: var(--muted); font-size: 13px; }
-  .consent input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--accent-2); }
-  .error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 8px 0; }
-  a { color: var(--accent-text); }
-  nav button { flex: none; padding: 8px 12px; }
-  .person { display: flex; gap: 12px; align-items: center; }
-  .photo { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none; background: var(--card-2);
-           display: grid; place-items: center; font: 700 26px var(--head); color: var(--accent); }
-  .photo.big { width: 100%; height: 220px; border-radius: 12px; margin-bottom: 10px; }
-  .date { font: 700 15px var(--head); text-transform: var(--case); color: var(--accent-text); }
-  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--card-2); color: var(--muted); }
-  .tag.new { background: var(--tag-new); color: var(--accent2-text); } .tag.mine { background: var(--tag-mine); color: var(--accent-text); }
-  .line { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
-  .line:first-child { border-top: 0; }
-  .card.line { padding: 12px 14px; border-top: 1px solid var(--line); }
-  .ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  h2 { font: 700 18px var(--head); text-transform: var(--case); margin: 18px 0 8px; }
-  .ticket { display: flex; justify-content: space-between; align-items: center; }
-  .ticket b { font: 700 40px/1 var(--head); background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tag.warn { background: var(--tag-new); color: var(--accent2-text); }
-  .day { font: 700 14px var(--head); text-transform: var(--case); color: var(--muted); margin: 14px 0 6px; }
-  .acts { display: flex; gap: 6px; flex-wrap: wrap; }
-  /* Переключатель ролей — только в тестовом режиме (python server.py --dev) */
-  #dev { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
-  #dev .menu { display: none; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
-  #dev.open .menu { display: flex; }
-  #dev .menu button.on { background: var(--grad); border-color: transparent; color: var(--on-accent); }
-  /* Сетка практики: неделя -> дни -> часовые окна */
-  .weekbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; }
-  .weekbar b { font: 700 15px var(--head); text-transform: var(--case); }
-  .weekbar .ghost { width: 40px; height: 36px; font-size: 18px; color: var(--text); }
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 12px; }
-  .dchip { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 0; border-radius: 12px; border: 1px solid var(--line);
-           background: var(--card); color: var(--text); cursor: pointer; font-size: 11px; }
-  .dchip b { font: 700 17px var(--head); } .dchip small { color: var(--muted); font-size: 10px; }
-  .dchip.on { background: var(--grad); border-color: transparent; } .dchip.on small { color: var(--on-accent); }
-  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; border-radius: 12px; cursor: pointer;
-          border: 1px solid var(--line); background: var(--card); color: var(--text); text-align: left; min-height: 58px; }
-  .tile b { font: 700 16px var(--head); } .tile small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
-  .tile.free { border-color: var(--accent); }
-  .tile.mine { background: var(--grad); border-color: transparent; } .tile.mine small { color: var(--on-accent); }
-  .tile.busy, .tile.past { opacity: .45; }
-  .tile.off { border-style: dashed; color: var(--muted); }
-  .wide { grid-column: 1 / -1; width: 100%; margin-top: 10px; }
-  .num { font: 700 40px/1 var(--head); background: var(--card-2); border: 1px dashed var(--accent); color: var(--accent-text); border-radius: 12px;
-         padding: 4px 12px; cursor: pointer; min-width: 64px; }
-  .change { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
-  .change select { margin: 0; }
-  details > summary { cursor: pointer; color: var(--accent-text); margin-top: 10px; list-style: none; }
-  details > summary::-webkit-details-marker { display: none; }
-  details > summary h3 { display: inline; color: var(--text); }
-  details > summary::after { content: " ▾"; } details[open] > summary::after { content: " ▴"; }
-  .enroll select, .enroll input, .more select { margin-bottom: 6px; }
-  .log { max-height: 260px; overflow-y: auto; }
-  .plus { color: var(--ok); } .minus { color: var(--accent2-text); }
-  #contacts .card { border-color: var(--accent); }
-  /* Своё меню действий и уведомления: системные confirm/alert в Telegram и встроенных браузерах часто не показываются */
-  .backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
-  .sheet { width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--line); border-radius: 20px 20px 0 0;
-           padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; animation: up .18s ease-out; }
-  .sheet h3 { margin: 0; font: 700 19px var(--head); text-transform: var(--case); }
-  .sheet p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
-  .sheet .btn { box-shadow: none; }
-  .sheet .btn.danger { background: var(--danger); }
-  .sheet .btn.plain { background: var(--card-2); border: 1px solid var(--line); }
-  @keyframes up { from { transform: translateY(40px); opacity: 0; } }
-  /* Дизайн с холста Claude Design: нижнее меню с иконками, кнопки и поля от 44px, плашки статусов */
-  body { background-image: none; }
-  nav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0;
-        padding: 6px 2px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); border-bottom: 0; backdrop-filter: none; }
-  nav button, nav button.on { flex: none; min-height: 52px; padding: 0 2px; border: 0; border-radius: 0; background: transparent; color: var(--muted);
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 12px -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-        text-transform: none; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  nav button.on { color: var(--text); font-weight: 600; } nav button.on svg { stroke: var(--accent-text); }
-  main { padding-bottom: 150px; }
-  .chip, .ghost, .tel { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
-  .chip { border-color: var(--line); } .ghost { color: var(--text); border-color: var(--field); background: var(--card-2); padding: 0 14px; }
-  .tel { border-color: var(--field); background: var(--card-2); }
-  .btn { min-height: 48px; box-shadow: 0 8px 24px var(--glow); } .btn.small { min-height: 44px; padding: 0 16px; box-shadow: none; }
-  input, select { border-color: var(--field); min-height: 48px; }
-  .card h3, h2 { letter-spacing: .3px; }
-  .note { border: 1px solid rgba(251,191,36,.4); background: rgba(251,191,36,.1); color: var(--text); border-radius: 12px; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-  .tag { border-radius: 8px; padding: 0 10px; height: 28px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; border: 0; font-size: 12px; }
-  .tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  button.tag { cursor: pointer; }
-  .tag.work { background: rgba(251,191,36,.15); color: #fbbf24; } .tag.student { background: rgba(110,231,160,.15); color: var(--ok); }
-  .tile { min-height: 64px; padding: 8px 10px; justify-content: center; }
-  .tile.free { border: 1.5px solid var(--accent); } .tile.off { border: 1.5px dashed var(--field); background: transparent; }
-  .tile b { font-size: 18px; } .tile small { font-size: 12px; }
-  .dchip { min-height: 60px; justify-content: center; font-size: 12px; } .dchip small { font-size: 11px; }
-  .weekbar .ghost { width: 44px; height: 44px; justify-content: center; padding: 0; }
-  .num { min-height: 48px; }
-  .steps { display: flex; gap: 8px; align-items: center; }
-  .steps .ghost { width: 44px; justify-content: center; padding: 0; font-size: 22px; }
-  .plan { margin: 4px 0 8px; } .plan .line { padding: 6px 0; font-size: 14px; }
-  .plus { color: var(--ok); }
-  .sheet { background: var(--sheet); border: 0; box-shadow: 0 -8px 24px rgba(0,0,0,.4); padding-top: 12px; }
-  .sheet::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--field); align-self: center; margin-bottom: 4px; }
-  .sheet .btn.danger { background: var(--danger); }
-  .sheet .btn.plain { background: transparent; border: 0; color: var(--accent-text); }
-  #dev { bottom: calc(84px + env(safe-area-inset-bottom)); }
-  #dev > .chip { background: var(--card-2); border-color: var(--field); }
-  .toast { bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
-  .toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 40; max-width: calc(100% - 32px); background: var(--sheet);
-           border: 1px solid var(--accent); color: var(--text); padding: 12px 16px; border-radius: 14px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+:root {
+--bg: #0b1724;
+--card: #122130;
+--card-2: #202e3c;
+--line: rgba(255,255,255,.09);
+--text: #ffffff;
+--muted: #a0a6ac;
+--accent: #ffea00;
+--accent-2: #ffd000;
+--grad: linear-gradient(90deg, #ffea00 0%, #ffd000 100%);
+--logo-bg: transparent;
+--grad-soft: linear-gradient(90deg, #ffea00 0%, #ffd000 100%);
+--accent-text: #ffea00;
+--accent2-text: #ffd000;
+--on-accent: #000000;
+--glow: rgba(255,234,0,0.28);
+--tag-new: rgba(255,208,0,0.2);
+--tag-mine: rgba(255,234,0,0.2);
+--field: #59646e;
+--text3: #889098;
+--sheet: #253341;
+--danger: #ff7a8a;
+--ok: #6ee7a0;
+--head: 'Montserrat', sans-serif;
+--case: uppercase;
+}
+.logo.logo-img { width: auto; min-width: 42px; max-width: 120px; padding: 4px 8px; background: var(--logo-bg); box-shadow: none; }
+.chip.on, .dchip.on, .tile.mine, .logo { color: var(--on-accent); }
+.logo.logo-img img { max-height: 34px; max-width: 104px; object-fit: contain; display: block; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+background-image: radial-gradient(120% 60% at 100% 0%, transparent, transparent 60%), radial-gradient(90% 50% at 0% 100%, transparent, transparent 60%);
+background-attachment: fixed; min-height: 100vh; }
+header { padding: 18px 16px 6px; display: flex; align-items: center; gap: 12px; }
+.logo { width: 42px; height: 42px; border-radius: 12px; background: var(--grad); display: grid; place-items: center;
+font: 700 24px var(--head); box-shadow: 0 6px 20px var(--glow); }
+.brand b { display: block; font: 700 19px/1.05 var(--head); text-transform: var(--case); letter-spacing: .3px; }
+.brand span { color: var(--muted); font-size: 12px; }
+h1 { font: 700 26px/1.1 var(--head); text-transform: var(--case); margin: 12px 16px 4px; }
+h1 em { font-style: normal; background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.lead { color: var(--muted); margin: 0 16px 12px; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; padding: 10px 16px; background: var(--bg);
+backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); overflow-x: auto; }
+nav button, .chip { flex: none; border: 1px solid var(--line); background: var(--card); color: var(--text); padding: 8px 14px;
+border-radius: 999px; font: 500 14px var(--head); text-transform: var(--case); letter-spacing: .4px; cursor: pointer; }
+nav { scrollbar-width: none; } nav::-webkit-scrollbar { display: none; }
+nav button { flex: 1 1 0; padding: 8px 6px; font-size: 13px; letter-spacing: .2px; }
+nav button.on, .chip.on { background: var(--grad); border-color: transparent; }
+main { padding: 12px 16px 96px; }
+section { display: none; } section.on { display: block; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip { text-transform: none; font-family: inherit; font-weight: 600; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+.card h3 { margin: 0 0 4px; font: 700 18px var(--head); text-transform: var(--case); letter-spacing: .3px; }
+.price { font: 700 24px var(--head); background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.muted { color: var(--muted); font-size: 13px; }
+.note { border-left: 3px solid var(--accent-2); padding: 8px 10px; background: var(--card-2); border-radius: 8px; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+.row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tel { color: var(--text); text-decoration: none; border: 1px solid var(--accent); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.btn { display: block; width: 100%; border: 0; border-radius: 999px; padding: 15px; background: var(--grad); color: var(--on-accent);
+font: 700 16px var(--head); text-transform: var(--case); letter-spacing: .5px; cursor: pointer; box-shadow: 0 8px 24px var(--glow); }
+.btn.small { display: inline-block; width: auto; padding: 8px 14px; font-size: 13px; box-shadow: none; margin-top: 10px; }
+label { display: block; margin: 12px 0 6px; color: var(--muted); font-size: 13px; }
+input, select { width: 100%; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); color: var(--text); font-size: 16px; }
+input:focus, select:focus { outline: 2px solid var(--accent); }
+.consent { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; color: var(--muted); font-size: 13px; }
+.consent input { width: 20px; height: 20px; flex: none; margin-top: 1px; accent-color: var(--accent-2); }
+.error { color: var(--danger); font-size: 13px; min-height: 18px; margin: 8px 0; }
+a { color: var(--accent-text); }
+nav button { flex: none; padding: 8px 12px; }
+.person { display: flex; gap: 12px; align-items: center; }
+.photo { width: 72px; height: 72px; border-radius: 14px; object-fit: cover; flex: none; background: var(--card-2);
+display: grid; place-items: center; font: 700 26px var(--head); color: var(--accent); }
+.photo.big { width: 100%; height: 220px; border-radius: 12px; margin-bottom: 10px; }
+.date { font: 700 15px var(--head); text-transform: var(--case); color: var(--accent-text); }
+.tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--card-2); color: var(--muted); }
+.tag.new { background: var(--tag-new); color: var(--accent2-text); } .tag.mine { background: var(--tag-mine); color: var(--accent-text); }
+.line { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.line:first-child { border-top: 0; }
+.card.line { padding: 12px 14px; border-top: 1px solid var(--line); }
+.ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 6px 10px; cursor: pointer; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+h2 { font: 700 18px var(--head); text-transform: var(--case); margin: 18px 0 8px; }
+.ticket { display: flex; justify-content: space-between; align-items: center; }
+.ticket b { font: 700 40px/1 var(--head); background: var(--grad-soft); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.tag.warn { background: var(--tag-new); color: var(--accent2-text); }
+.day { font: 700 14px var(--head); text-transform: var(--case); color: var(--muted); margin: 14px 0 6px; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; }
+#dev { position: fixed; right: 12px; bottom: 12px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+#dev .menu { display: none; flex-direction: column; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px; }
+#dev.open .menu { display: flex; }
+#dev .menu button.on { background: var(--grad); border-color: transparent; color: var(--on-accent); }
+.weekbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; }
+.weekbar b { font: 700 15px var(--head); text-transform: var(--case); }
+.weekbar .ghost { width: 40px; height: 36px; font-size: 18px; color: var(--text); }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 12px; }
+.dchip { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 0; border-radius: 12px; border: 1px solid var(--line);
+background: var(--card); color: var(--text); cursor: pointer; font-size: 11px; }
+.dchip b { font: 700 17px var(--head); } .dchip small { color: var(--muted); font-size: 10px; }
+.dchip.on { background: var(--grad); border-color: transparent; } .dchip.on small { color: var(--on-accent); }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.tile { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; border-radius: 12px; cursor: pointer;
+border: 1px solid var(--line); background: var(--card); color: var(--text); text-align: left; min-height: 58px; }
+.tile b { font: 700 16px var(--head); } .tile small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.tile.free { border-color: var(--accent); }
+.tile.mine { background: var(--grad); border-color: transparent; } .tile.mine small { color: var(--on-accent); }
+.tile.busy, .tile.past { opacity: .45; }
+.tile.off { border-style: dashed; color: var(--muted); }
+.wide { grid-column: 1 / -1; width: 100%; margin-top: 10px; }
+.num { font: 700 40px/1 var(--head); background: var(--card-2); border: 1px dashed var(--accent); color: var(--accent-text); border-radius: 12px;
+padding: 4px 12px; cursor: pointer; min-width: 64px; }
+.change { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.change select { margin: 0; }
+details > summary { cursor: pointer; color: var(--accent-text); margin-top: 10px; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary h3 { display: inline; color: var(--text); }
+details > summary::after { content: " ▾"; } details[open] > summary::after { content: " ▴"; }
+.enroll select, .enroll input, .more select { margin-bottom: 6px; }
+.log { max-height: 260px; overflow-y: auto; }
+.plus { color: var(--ok); } .minus { color: var(--accent2-text); }
+#contacts .card { border-color: var(--accent); }
+.backdrop { position: fixed; inset: 0; z-index: 30; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { width: 100%; max-width: 520px; background: var(--card); border: 1px solid var(--line); border-radius: 20px 20px 0 0;
+padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; animation: up .18s ease-out; }
+.sheet h3 { margin: 0; font: 700 19px var(--head); text-transform: var(--case); }
+.sheet p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.sheet .btn { box-shadow: none; }
+.sheet .btn.danger { background: var(--danger); }
+.sheet .btn.plain { background: var(--card-2); border: 1px solid var(--line); }
+@keyframes up { from { transform: translateY(40px); opacity: 0; } }
+body { background-image: none; }
+nav { position: fixed; top: auto; bottom: 0; left: 0; right: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0;
+padding: 6px 2px calc(10px + env(safe-area-inset-bottom)); background: var(--card); border-top: 1px solid var(--line); border-bottom: 0; backdrop-filter: none; }
+nav button, nav button.on { flex: none; min-height: 52px; padding: 0 2px; border: 0; border-radius: 0; background: transparent; color: var(--muted);
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font: 500 12px -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+text-transform: none; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+nav button.on { color: var(--text); font-weight: 600; } nav button.on svg { stroke: var(--accent-text); }
+main { padding-bottom: 150px; }
+.chip, .ghost, .tel { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.chip { border-color: var(--line); } .ghost { color: var(--text); border-color: var(--field); background: var(--card-2); padding: 0 14px; }
+.tel { border-color: var(--field); background: var(--card-2); }
+.btn { min-height: 48px; box-shadow: 0 8px 24px var(--glow); } .btn.small { min-height: 44px; padding: 0 16px; box-shadow: none; }
+input, select { border-color: var(--field); min-height: 48px; }
+.card h3, h2 { letter-spacing: .3px; }
+.note { border: 1px solid rgba(251,191,36,.4); background: rgba(251,191,36,.1); color: var(--text); border-radius: 12px; display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tag { border-radius: 8px; padding: 0 10px; height: 28px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; border: 0; font-size: 12px; }
+.tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+button.tag { cursor: pointer; }
+.tag.work { background: rgba(251,191,36,.15); color: #fbbf24; } .tag.student { background: rgba(110,231,160,.15); color: var(--ok); }
+.tile { min-height: 64px; padding: 8px 10px; justify-content: center; }
+.tile.free { border: 1.5px solid var(--accent); } .tile.off { border: 1.5px dashed var(--field); background: transparent; }
+.tile b { font-size: 18px; } .tile small { font-size: 12px; }
+.dchip { min-height: 60px; justify-content: center; font-size: 12px; } .dchip small { font-size: 11px; }
+.weekbar .ghost { width: 44px; height: 44px; justify-content: center; padding: 0; }
+.num { min-height: 48px; }
+.steps { display: flex; gap: 8px; align-items: center; }
+.steps .ghost { width: 44px; justify-content: center; padding: 0; font-size: 22px; }
+.plan { margin: 4px 0 8px; } .plan .line { padding: 6px 0; font-size: 14px; }
+.plus { color: var(--ok); }
+.sheet { background: var(--sheet); border: 0; box-shadow: 0 -8px 24px rgba(0,0,0,.4); padding-top: 12px; }
+.sheet::before { content: ""; width: 36px; height: 4px; border-radius: 2px; background: var(--field); align-self: center; margin-bottom: 4px; }
+.sheet .btn.danger { background: var(--danger); }
+.sheet .btn.plain { background: transparent; border: 0; color: var(--accent-text); }
+#dev { bottom: calc(84px + env(safe-area-inset-bottom)); }
+#dev > .chip { background: var(--card-2); border-color: var(--field); }
+.toast { bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
+.toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 40; max-width: calc(100% - 32px); background: var(--sheet);
+border: 1px solid var(--accent); color: var(--text); padding: 12px 16px; border-radius: 14px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
 </style>
 </head>
 <body>
 <header>
-  <div class="logo logo-img"><img src="https://status72.ru/wp-content/uploads/2024/04/logo.png" alt="" onerror="this.parentNode.classList.remove('logo-img');this.parentNode.textContent='С'"></div>
-  <div class="brand"><b>Статус</b><span id="who">status72.ru · Тюмень</span></div>
+<div class="logo logo-img"><img src="https://status72.ru/wp-content/uploads/2024/04/logo.png" alt="" onerror="this.parentNode.classList.remove('logo-img');this.parentNode.textContent='С'"></div>
+<div class="brand"><b>Статус</b><span id="who">status72.ru · Тюмень</span></div>
 </header>
 <h1 id="title">Обучение вождению в автошколе от 30 000₽</h1>
 <p class="lead" id="lead">Цены, филиалы и запись на обучение — в одном месте.</p>
 <nav id="nav"></nav>
-
 <main>
-  <!-- Клиент -->
-  <section id="prices">
-    <div class="chips" id="cats"></div>
-    <div id="note"></div>
-    <div id="tariffs"></div>
-  </section>
-
-  <section id="branches">
-    <input id="branch-search" placeholder="Улица или название филиала" aria-label="Поиск филиала">
-    <div id="branch-list" style="margin-top:12px"></div>
-  </section>
-
-  <section id="theory">
-    <p class="muted">Теория идёт в группах: выберите филиал и дату старта. Записаться в группу — через заявку.</p>
-    <input id="theory-search" placeholder="Филиал" aria-label="Поиск по филиалу">
-    <div id="theory-list" style="margin-top:12px"></div>
-  </section>
-
-  <section id="instructors">
-    <p class="muted">Инструктора вы выбираете сами — любого.</p>
-    <div id="instructor-list"></div>
-  </section>
-
-  <section id="signup">
-    <div id="contacts"></div>
-    <form id="form" novalidate>
-      <label for="name">Имя</label>
-      <input id="name" autocomplete="given-name" maxlength="60" required>
-      <label for="phone">Телефон</label>
-      <input id="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" maxlength="20" required>
-      <label for="category">Категория</label>
-      <select id="category"></select>
-      <label for="tariff">Тариф</label>
-      <select id="tariff"></select>
-      <label for="branch">Филиал</label>
-      <select id="branch"></select>
-      <div class="consent">
-        <input type="checkbox" id="consent">
-        <!-- ЧЕРНОВИК текста согласия: автошкола должна утвердить его и дать ссылку на свою политику обработки данных -->
-        <span>Согласен на обработку моих имени и телефона автошколой «Статус» для связи по записи на обучение. Отозвать согласие и удалить заявку можно командой /delete в боте.</span>
-      </div>
-      <div class="error" id="error" role="alert"></div>
-      <button class="btn" type="submit">Отправить заявку</button>
-      <p class="muted" style="margin-top:10px">После отправки администратор свяжется с вами. Паспорт и другие документы присылать не нужно.</p>
-    </form>
-  </section>
-
-  <!-- Ученик -->
-  <section id="cabinet"><div id="cabinet-body"></div></section>
-  <section id="s-grid"><div id="s-grid-body"></div></section>
-
-  <!-- Инструктор -->
-  <section id="i-grid">
-    <details class="card" id="range-card">
-      <summary><h3>Открыть окна на период</h3></summary>
-      <div class="grid2">
-        <div><label for="r-from">С даты</label><input id="r-from" type="date"></div>
-        <div><label for="r-to">По дату</label><input id="r-to" type="date"></div>
-      </div>
-      <label>Дни недели</label><div class="chips" id="r-days"></div>
-      <div class="grid2">
-        <div><label for="r-start">С</label><input id="r-start" type="time" value="10:00" step="3600"></div>
-        <div><label for="r-end">До</label><input id="r-end" type="time" value="18:00" step="3600"></div>
-      </div>
-      <label for="r-place">Место (необязательно)</label><input id="r-place" placeholder="Автодром, город…" maxlength="80">
-      <div class="error" id="r-error"></div>
-      <button class="btn small" id="r-add" type="button">Открыть окна</button>
-    </details>
-    <div id="i-grid-body"></div>
-  </section>
-  <section id="i-students"><div id="i-students-list"></div></section>
-
-  <!-- Менеджер -->
-  <section id="m-leads"><div id="leads-list"></div></section>
-  <section id="m-students">
-    <p class="muted">Талоны меняются кнопками −/+ или нажатием на число. Запись тратит талон; отмена позже чем за 24 часа — талон сгорает.</p>
-    <div id="students-list"></div>
-  </section>
-  <section id="m-practice">
-    <label for="p-instructor">Инструктор</label><select id="p-instructor"></select>
-    <p class="muted">Окна открывает инструктор, ученики записываются сами. Здесь — только просмотр.</p>
-    <div id="p-grid"></div>
-  </section>
-  <section id="m-theory">
-    <div class="card">
-      <h3>Новая группа</h3>
-      <label for="t-branch">Филиал</label><select id="t-branch"></select>
-      <div class="grid2">
-        <div><label for="t-start">Старт</label><input id="t-start" type="date"></div>
-        <div><label for="t-days">Дни и время</label><input id="t-days" placeholder="ПН и СР в 18:30" maxlength="80"></div>
-      </div>
-      <div class="error" id="t-error"></div>
-      <button class="btn small" id="t-add" type="button">Добавить группу</button>
-    </div>
-    <div id="m-theory-list"></div>
-  </section>
-  <section id="m-staff">
-    <div class="card">
-      <h3>Пригласить инструктора</h3>
-      <p class="muted">Создайте ссылку и отправьте её инструктору. Он откроет её в Telegram — бот сам даст ему доступ. Ссылка одноразовая и действует сутки.</p>
-      <label for="s-name">Инструктор</label><select id="s-name"></select>
-      <div class="error" id="s-error"></div>
-      <button class="btn small" id="s-add" type="button">Создать ссылку</button>
-      <div id="s-link"></div>
-    </div>
-    <div id="staff-list"></div>
-  </section>
+<section id="prices">
+<div class="chips" id="cats"></div>
+<div id="note"></div>
+<div id="tariffs"></div>
+</section>
+<section id="branches">
+<input id="branch-search" placeholder="Улица или название филиала" aria-label="Поиск филиала">
+<div id="branch-list" style="margin-top:12px"></div>
+</section>
+<section id="theory">
+<p class="muted">Теория идёт в группах: выберите филиал и дату старта. Записаться в группу — через заявку.</p>
+<input id="theory-search" placeholder="Филиал" aria-label="Поиск по филиалу">
+<div id="theory-list" style="margin-top:12px"></div>
+</section>
+<section id="instructors">
+<p class="muted">Инструктора вы выбираете сами — любого.</p>
+<div id="instructor-list"></div>
+</section>
+<section id="signup">
+<div id="contacts"></div>
+<form id="form" novalidate>
+<label for="name">Имя</label>
+<input id="name" autocomplete="given-name" maxlength="60" required>
+<label for="phone">Телефон</label>
+<input id="phone" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00" maxlength="20" required>
+<label for="category">Категория</label>
+<select id="category"></select>
+<label for="tariff">Тариф</label>
+<select id="tariff"></select>
+<label for="branch">Филиал</label>
+<select id="branch"></select>
+<div class="consent">
+<input type="checkbox" id="consent">
+<span>Согласен на обработку моих имени и телефона автошколой «Статус» для связи по записи на обучение. Отозвать согласие и удалить заявку можно командой /delete в боте.</span>
+</div>
+<div class="error" id="error" role="alert"></div>
+<button class="btn" type="submit">Отправить заявку</button>
+<p class="muted" style="margin-top:10px">После отправки администратор свяжется с вами. Паспорт и другие документы присылать не нужно.</p>
+</form>
+</section>
+<section id="cabinet"><div id="cabinet-body"></div></section>
+<section id="s-grid"><div id="s-grid-body"></div></section>
+<section id="i-grid">
+<details class="card" id="range-card">
+<summary><h3>Открыть окна на период</h3></summary>
+<div class="grid2">
+<div><label for="r-from">С даты</label><input id="r-from" type="date"></div>
+<div><label for="r-to">По дату</label><input id="r-to" type="date"></div>
+</div>
+<label>Дни недели</label><div class="chips" id="r-days"></div>
+<div class="grid2">
+<div><label for="r-start">С</label><input id="r-start" type="time" value="10:00" step="3600"></div>
+<div><label for="r-end">До</label><input id="r-end" type="time" value="18:00" step="3600"></div>
+</div>
+<label for="r-place">Место (необязательно)</label><input id="r-place" placeholder="Автодром, город…" maxlength="80">
+<div class="error" id="r-error"></div>
+<button class="btn small" id="r-add" type="button">Открыть окна</button>
+</details>
+<div id="i-grid-body"></div>
+</section>
+<section id="i-students"><div id="i-students-list"></div></section>
+<section id="m-leads"><div id="leads-list"></div></section>
+<section id="m-students">
+<p class="muted">Талоны меняются кнопками −/+ или нажатием на число. Запись тратит талон; отмена позже чем за 24 часа — талон сгорает.</p>
+<div id="students-list"></div>
+</section>
+<section id="m-practice">
+<label for="p-instructor">Инструктор</label><select id="p-instructor"></select>
+<p class="muted">Окна открывает инструктор, ученики записываются сами. Здесь — только просмотр.</p>
+<div id="p-grid"></div>
+</section>
+<section id="m-theory">
+<div class="card">
+<h3>Новая группа</h3>
+<label for="t-branch">Филиал</label><select id="t-branch"></select>
+<div class="grid2">
+<div><label for="t-start">Старт</label><input id="t-start" type="date"></div>
+<div><label for="t-days">Дни и время</label><input id="t-days" placeholder="ПН и СР в 18:30" maxlength="80"></div>
+</div>
+<div class="error" id="t-error"></div>
+<button class="btn small" id="t-add" type="button">Добавить группу</button>
+</div>
+<div id="m-theory-list"></div>
+</section>
+<section id="m-staff">
+<div class="card">
+<h3>Пригласить инструктора</h3>
+<p class="muted">Создайте ссылку и отправьте её инструктору. Он откроет её в Telegram — бот сам даст ему доступ. Ссылка одноразовая и действует сутки.</p>
+<label for="s-name">Инструктор</label><select id="s-name"></select>
+<div class="error" id="s-error"></div>
+<button class="btn small" id="s-add" type="button">Создать ссылку</button>
+<div id="s-link"></div>
+</div>
+<div id="staff-list"></div>
+</section>
 </main>
-
 <script>
 const tg = window.Telegram && Telegram.WebApp;
 if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#0b1724"); tg.setBackgroundColor("#0b1724"); } catch (e) {} }
-// Тестовый вход: ?dev=<chat_id> или переключатель ролей; сервер принимает его только в режиме --dev и только с этого компьютера
 const DEV = new URLSearchParams(location.search).get("dev") || (() => { try { return localStorage.getItem("devUser"); } catch (e) { return null; } })();
 const OPEN_FROM_MENU = "Откройте приложение кнопкой «Приложение» слева от поля ввода в чате с ботом — так оно узнает вас и отправит заявку.";
-// Подпись Telegram и выбранная тестовая роль: в режиме --demo сервер примет роль только от ведущего показа
 const AUTH = {...(tg && tg.initData ? {"X-Init-Data": tg.initData} : {}), ...(DEV ? {"X-Dev-User": DEV} : {})};
-
 const $ = id => document.getElementById(id);
-// Текст только через textContent: данные в разметку как HTML не вставляем
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function btn(text, cls, onclick) { const b = el("button", cls || "btn small", text); b.type = "button"; b.onclick = onclick; return b; }
 async function api(path, body) {
-  const r = await fetch(path, body ? {method: "POST", headers: {...AUTH, "Content-Type": "application/json"}, body: JSON.stringify(body)} : {headers: AUTH});
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || "Ошибка " + r.status);
-  return j;
+const r = await fetch(path, body ? {method: "POST", headers: {...AUTH, "Content-Type": "application/json"}, body: JSON.stringify(body)} : {headers: AUTH});
+const j = await r.json().catch(() => ({}));
+if (!r.ok) throw new Error(j.error || "Ошибка " + r.status);
+return j;
 }
 const MONTHS = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
 const WD = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
@@ -331,542 +308,512 @@ const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")
 const addHour = s => { const d = new Date(s.replace(" ", "T")); d.setHours(d.getHours() + 1); return String(d.getHours()).padStart(2, "0") + ":00"; };
 const hoursLeft = s => (new Date(s.replace(" ", "T")) - new Date()) / 3600e3;
 const hrs = m => (m || 60) / 60;
-
-// Меню действий снизу: sheet("Заголовок", "пояснение", [{label, cls, run}]) — кнопка «Закрыть» добавляется сама
 function sheet(title, text, actions, onCancel) {
-  const bg = el("div", "backdrop"), box = el("div", "sheet"), close = () => bg.remove(), cancel = () => { close(); onCancel && onCancel(); };
-  bg.onclick = e => { if (e.target === bg) cancel(); };
-  box.append(el("h3", "", title));
-  if (text) box.append(el("p", "", text));
-  (actions || []).forEach(a => box.append(btn(a.label, "btn " + (a.cls || ""), () => { close(); a.run(); })));
-  box.append(btn(actions && actions.length ? "Отмена" : "Понятно", "btn plain", cancel));
-  bg.append(box); document.body.append(bg);
+const bg = el("div", "backdrop"), box = el("div", "sheet"), close = () => bg.remove(), cancel = () => { close(); onCancel && onCancel(); };
+bg.onclick = e => { if (e.target === bg) cancel(); };
+box.append(el("h3", "", title));
+if (text) box.append(el("p", "", text));
+(actions || []).forEach(a => box.append(btn(a.label, "btn " + (a.cls || ""), () => { close(); a.run(); })));
+box.append(btn(actions && actions.length ? "Отмена" : "Понятно", "btn plain", cancel));
+bg.append(box); document.body.append(bg);
 }
 const ask = (title, text, ok = "Да", cls = "") => new Promise(res => sheet(title, text, [{label: ok, cls, run: () => res(true)}], () => res(false)));
 let toastTimer;
 function toast(msg) {
-  document.querySelectorAll(".toast").forEach(x => x.remove());
-  const t = el("div", "toast", msg); t.setAttribute("role", "status"); document.body.append(t);
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3500);
+document.querySelectorAll(".toast").forEach(x => x.remove());
+const t = el("div", "toast", msg); t.setAttribute("role", "status"); document.body.append(t);
+clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3500);
 }
-
 const TABS = {
-  client: [["prices", "Цены"], ["branches", "Филиалы"], ["instructors", "Инструкторы"], ["signup", "Заявка"]],
-  student: [["cabinet", "Кабинет"], ["s-grid", "Расписание"]],
-  instructor: [["i-grid", "Расписание"], ["i-students", "Ученики"]],
-  manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["m-staff", "Доступы"]],
+client: [["prices", "Цены"], ["branches", "Филиалы"], ["instructors", "Инструкторы"], ["signup", "Заявка"]],
+student: [["cabinet", "Кабинет"], ["s-grid", "Расписание"]],
+instructor: [["i-grid", "Расписание"], ["i-students", "Ученики"]],
+manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["m-staff", "Доступы"]],
 };
-// Иконки нижнего меню (контуры в стиле Lucide)
 const ICON = {
-  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
-  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
-  book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
-  wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3M14 12h7"/>',
-  form: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
-  home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
-  cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
-  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
-  key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
-  phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
+pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+book: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12H3M14 12h7"/>',
+form: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+home: '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
+cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
+phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
 };
 const TAB_ICON = {prices: "tag", branches: "pin", theory: "book", instructors: "wheel", signup: "form", cabinet: "home", "s-grid": "cal",
-  "i-grid": "cal", "i-students": "users", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key"};
+"i-grid": "cal", "i-students": "users", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key"};
 const svg = (name, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 const EMPTY_OK = {instructors: 1, branches: 1};
 const ROLE_NAMES = {client: "Клиент", student: "Ученик", manager: "Менеджер", instructor: "Инструктор"};
 function setNav(roleName) {
-  $("nav").replaceChildren(...TABS[roleName].filter(([id]) => !(id in EMPTY_OK) || (data?.[id] || []).length).map(([id, label]) => {
-    const b = el("button"); b.type = "button"; b.innerHTML = svg(TAB_ICON[id]); b.append(label); b.dataset.tab = id; b.onclick = () => showTab(id); return b;
-  }));
-  showTab(TABS[roleName][0][0]);
+$("nav").replaceChildren(...TABS[roleName].filter(([id]) => !(id in EMPTY_OK) || (data?.[id] || []).length).map(([id, label]) => {
+const b = el("button"); b.type = "button"; b.innerHTML = svg(TAB_ICON[id]); b.append(label); b.dataset.tab = id; b.onclick = () => showTab(id); return b;
+}));
+showTab(TABS[roleName][0][0]);
 }
 function showTab(id) {
-  document.querySelectorAll("nav button").forEach(x => { x.classList.toggle("on", x.dataset.tab === id); x.toggleAttribute("aria-current", x.dataset.tab === id); });
-  document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
-  window.scrollTo(0, 0);
+document.querySelectorAll("nav button").forEach(x => { x.classList.toggle("on", x.dataset.tab === id); x.toggleAttribute("aria-current", x.dataset.tab === id); });
+document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+window.scrollTo(0, 0);
 }
-
 let data, me = {role: "client"};
 (async () => {
-  try { data = await api("api/data"); } catch (e) { data = await fetch("data.json").then(r => r.json()).catch(() => null); }  // без сервера — статичные данные
-  if (!data) { document.querySelector("main").prepend(el("p", "error", "Не удалось загрузить данные. Откройте приложение ещё раз.")); return; }
-  try { me = await api("api/me"); } catch (e) {}
-  // Открыто в Telegram, но без подписи (не кнопкой меню): роль не узнать — подсказываем, а не молча показываем клиента
-  if (tg && tg.platform !== "unknown" && !tg.initData) document.querySelector("main").prepend(el("div", "note", OPEN_FROM_MENU));
-  renderClient();
-  if (me.role === "student") renderStudent();
-  if (me.role === "instructor") renderInstructor();
-  if (me.role === "manager") renderManager();
-  setNav(me.role);
-  if (me.dev) devSwitcher();
+try { data = await api("api/data"); } catch (e) { data = await fetch("data.json").then(r => r.json()).catch(() => null); }  // без сервера — статичные данные
+if (!data) { document.querySelector("main").prepend(el("p", "error", "Не удалось загрузить данные. Откройте приложение ещё раз.")); return; }
+try { me = await api("api/me"); } catch (e) {}
+if (tg && tg.platform !== "unknown" && !tg.initData) document.querySelector("main").prepend(el("div", "note", OPEN_FROM_MENU));
+renderClient();
+if (me.role === "student") renderStudent();
+if (me.role === "instructor") renderInstructor();
+if (me.role === "manager") renderManager();
+setNav(me.role);
+if (me.dev) devSwitcher();
 })();
-
-// Перезагрузка без ?dev= (он перебил бы выбор), но с #-частью: в ней Telegram передаёт подпись
 function reload() { history.replaceState(null, "", location.pathname + location.hash); location.reload(); }
 function devSwitcher() {
-  const box = el("div"); box.id = "dev";
-  const menu = el("div", "menu");
-  Object.entries(me.dev).forEach(([r, id]) => menu.append(btn(ROLE_NAMES[r], "chip" + (r === me.role ? " on" : ""), () => {
-    try { localStorage.setItem("devUser", id); } catch (e) {}
-    reload();
-  })));
-  menu.append(btn("↺ Сбросить демо", "chip", async () => {
-    if (await ask("Сбросить демо?", "Заявки, ученики, окна и талоны тестовой базы вернутся к исходным примерам.", "Сбросить", "danger")) {
-      await api("api/demo/reset", {}); reload();
-    }
-  }));
-  box.append(menu, btn("Роль: " + ROLE_NAMES[me.role], "chip", () => box.classList.toggle("open")));
-  document.body.append(box);
+const box = el("div"); box.id = "dev";
+const menu = el("div", "menu");
+Object.entries(me.dev).forEach(([r, id]) => menu.append(btn(ROLE_NAMES[r], "chip" + (r === me.role ? " on" : ""), () => {
+try { localStorage.setItem("devUser", id); } catch (e) {}
+reload();
+})));
+menu.append(btn("↺ Сбросить демо", "chip", async () => {
+if (await ask("Сбросить демо?", "Заявки, ученики, окна и талоны тестовой базы вернутся к исходным примерам.", "Сбросить", "danger")) {
+await api("api/demo/reset", {}); reload();
 }
-
-// ---------- Клиент ----------
+}));
+box.append(menu, btn("Роль: " + ROLE_NAMES[me.role], "chip", () => box.classList.toggle("open")));
+document.body.append(box);
+}
 function photo(i, big) {
-  const box = el("div", "photo" + (big ? " big" : ""), i.name[0]);  // заглушка: первая буква имени
-  if (!i.photo) return box;
-  const img = el("img", "photo" + (big ? " big" : "")); img.alt = i.name; img.loading = "lazy"; img.src = i.photo;
-  img.onerror = () => img.replaceWith(box);
-  return img;
+const box = el("div", "photo" + (big ? " big" : ""), i.name[0]);  // заглушка: первая буква имени
+if (!i.photo) return box;
+const img = el("img", "photo" + (big ? " big" : "")); img.alt = i.name; img.loading = "lazy"; img.src = i.photo;
+img.onerror = () => img.replaceWith(box);
+return img;
 }
 function instructorCard(i) {
-  const c = el("div", "card"), p = el("div", "person"), t = el("div");
-  t.append(el("h3", "", i.name), el("div", "muted", i.about));
-  p.append(photo(i), t); c.append(p); return c;
+const c = el("div", "card"), p = el("div", "person"), t = el("div");
+t.append(el("h3", "", i.name), el("div", "muted", i.about));
+p.append(photo(i), t); c.append(p); return c;
 }
 function renderClient() {
-  const cats = Object.keys(data.categories);
-  cats.forEach((c, i) => {
-    const chip = el("button", "chip" + (i ? "" : " on"), data.categories[c]);
-    chip.onclick = () => { document.querySelectorAll("#cats .chip").forEach(x => x.classList.remove("on")); chip.classList.add("on"); showCategory(c); };
-    $("cats").append(chip);
-    $("category").append(new Option(data.categories[c], c));
-  });
-  showCategory(cats[0]);
-  fillTariffs();
-  $("category").onchange = fillTariffs;
-  $("branch").append(new Option("Подберу потом", ""));
-  data.branches.forEach(b => $("branch").append(new Option(`${b.name} — ${b.address}`, b.name)));
-  showBranches("");
-  $("branch-search").oninput = e => showBranches(e.target.value);
-  showTheory("");
-  $("theory-search").oninput = e => showTheory(e.target.value);
-  $("instructor-list").replaceChildren(...data.instructors.map(instructorCard));
-  showContacts();
+const cats = Object.keys(data.categories);
+cats.forEach((c, i) => {
+const chip = el("button", "chip" + (i ? "" : " on"), data.categories[c]);
+chip.onclick = () => { document.querySelectorAll("#cats .chip").forEach(x => x.classList.remove("on")); chip.classList.add("on"); showCategory(c); };
+$("cats").append(chip);
+$("category").append(new Option(data.categories[c], c));
+});
+showCategory(cats[0]);
+fillTariffs();
+$("category").onchange = fillTariffs;
+$("branch").append(new Option("Подберу потом", ""));
+data.branches.forEach(b => $("branch").append(new Option(`${b.name} — ${b.address}`, b.name)));
+showBranches("");
+$("branch-search").oninput = e => showBranches(e.target.value);
+showTheory("");
+$("theory-search").oninput = e => showTheory(e.target.value);
+$("instructor-list").replaceChildren(...data.instructors.map(instructorCard));
+showContacts();
 }
 function showContacts() {
-  const m = data.manager || {}, c = el("div", "card contact");
-  c.append(el("h3", "", "Менеджер автошколы" + (m.test ? " (тест)" : "")), el("div", "muted", "Ответит на вопросы и поможет с записью."));
-  const row = el("div", "row");
-  if (m.phone) { const a = el("a", "tel", "📞 " + m.phone); a.href = "tel:" + m.phone.replace(/[^\d+]/g, ""); row.append(a); }
-  if (m.tg) row.append(link("✈️ " + m.tg, "https://t.me/" + m.tg.replace(/^@/, "")));
-  if (!m.phone && !m.tg) row.append(btn("📞 Телефоны филиалов", "ghost", () => showTab("branches")));
-  c.append(row);
-  $("contacts").replaceChildren(c);
+const m = data.manager || {}, c = el("div", "card contact");
+c.append(el("h3", "", "Менеджер автошколы" + (m.test ? " (тест)" : "")), el("div", "muted", "Ответит на вопросы и поможет с записью."));
+const row = el("div", "row");
+if (m.phone) { const a = el("a", "tel", "📞 " + m.phone); a.href = "tel:" + m.phone.replace(/[^\d+]/g, ""); row.append(a); }
+if (m.tg) row.append(link("✈️ " + m.tg, "https://t.me/" + m.tg.replace(/^@/, "")));
+if (!m.phone && !m.tg) row.append(btn("📞 Телефоны филиалов", "ghost", () => showTab("branches")));
+c.append(row);
+$("contacts").replaceChildren(c);
 }
-
 function showCategory(c) {
-  $("note").replaceChildren(...(data.price_note[c] ? [el("div", "note", data.price_note[c])] : []));
-  $("tariffs").replaceChildren(...data.tariffs.filter(t => t.category === c).map(t => {
-    const card = el("div", "card");
-    card.append(el("h3", "", t.name), el("div", "price", t.price), el("p", "muted", t.details),
-      btn("Записаться", "", () => { $("category").value = c; fillTariffs(); $("tariff").value = t.name; showTab("signup"); }));
-    return card;
-  }));
+$("note").replaceChildren(...(data.price_note[c] ? [el("div", "note", data.price_note[c])] : []));
+$("tariffs").replaceChildren(...data.tariffs.filter(t => t.category === c).map(t => {
+const card = el("div", "card");
+card.append(el("h3", "", t.name), el("div", "price", t.price), el("p", "muted", t.details),
+btn("Записаться", "", () => { $("category").value = c; fillTariffs(); $("tariff").value = t.name; showTab("signup"); }));
+return card;
+}));
 }
 function fillTariffs() {
-  const c = $("category").value;
-  $("tariff").replaceChildren(new Option("Подберу с администратором", ""), ...data.tariffs.filter(t => t.category === c).map(t => new Option(`${t.name} — ${t.price}`, t.name)));
+const c = $("category").value;
+$("tariff").replaceChildren(new Option("Подберу с администратором", ""), ...data.tariffs.filter(t => t.category === c).map(t => new Option(`${t.name} — ${t.price}`, t.name)));
 }
 function link(text, href, cls) { const a = el("a", cls || "tel", text); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; }
 function showBranches(q) {
-  q = q.trim().toLowerCase();
-  $("branch-list").replaceChildren(...data.branches.filter(b => !q || (b.name + " " + b.address).toLowerCase().includes(q)).map(b => {
-    const card = el("div", "card");
-    card.append(el("h3", "", b.name), el("div", "muted", b.address));
-    b.schedule.forEach(s => card.append(el("div", "", "🗓 " + s)));
-    const row = el("div", "row");
-    b.phones.forEach(p => { const a = el("a", "tel", "📞 " + p); a.href = "tel:" + p.replace(/[^\d+]/g, ""); row.append(a); });
-    if (b.map) { row.append(link("🗺 На карте", b.map)); row.append(link("🚗 Маршрут", b.map.replace("?text=", "?rtt=auto&rtext=~"))); }
-    card.append(row);
-    if (me.role === "client") card.append(btn("Записаться сюда", "", () => { $("branch").value = b.name; showTab("signup"); }));
-    return card;
-  }));
+q = q.trim().toLowerCase();
+$("branch-list").replaceChildren(...data.branches.filter(b => !q || (b.name + " " + b.address).toLowerCase().includes(q)).map(b => {
+const card = el("div", "card");
+card.append(el("h3", "", b.name), el("div", "muted", b.address));
+b.schedule.forEach(s => card.append(el("div", "", "🗓 " + s)));
+const row = el("div", "row");
+b.phones.forEach(p => { const a = el("a", "tel", "📞 " + p); a.href = "tel:" + p.replace(/[^\d+]/g, ""); row.append(a); });
+if (b.map) { row.append(link("🗺 На карте", b.map)); row.append(link("🚗 Маршрут", b.map.replace("?text=", "?rtt=auto&rtext=~"))); }
+card.append(row);
+if (me.role === "client") card.append(btn("Записаться сюда", "", () => { $("branch").value = b.name; showTab("signup"); }));
+return card;
+}));
 }
 function showTheory(q) {
-  q = q.trim().toLowerCase();
-  const rows = (data.theory || []).filter(t => !q || t.branch.toLowerCase().includes(q));
-  $("theory-list").replaceChildren(...(rows.length ? rows.map(t => {
-    const c = el("div", "card"); c.append(el("div", "date", dayLabel(t.start)), el("h3", "", t.branch), el("div", "", "🗓 " + t.days));
-    return c;
-  }) : [el("p", "muted", "Расписание теории пока не загружено.")]));
+q = q.trim().toLowerCase();
+const rows = (data.theory || []).filter(t => !q || t.branch.toLowerCase().includes(q));
+$("theory-list").replaceChildren(...(rows.length ? rows.map(t => {
+const c = el("div", "card"); c.append(el("div", "date", dayLabel(t.start)), el("h3", "", t.branch), el("div", "", "🗓 " + t.days));
+return c;
+}) : [el("p", "muted", "Расписание теории пока не загружено.")]));
 }
-
 $("form").onsubmit = e => {
-  e.preventDefault();
-  const name = $("name").value.trim(), phone = normPhone($("phone").value);
-  const err = !name || name.length < 2 ? "Напишите, как к вам обращаться." : !phone ? "Проверьте телефон: нужен российский номер из 10 цифр после +7." :
-              !$("consent").checked ? "Без согласия на обработку данных мы не сможем связаться с вами." : "";
-  $("error").textContent = err;
-  if (err) return;
-  const lead = { type: "lead", v: 1, name, phone, category: $("category").value, tariff: $("tariff").value, branch: $("branch").value, consent: true };
-  if (tg && tg.initData) {  // открыто кнопкой меню бота: заявка уходит на сервер с подписью Telegram
-    api("api/lead", lead).then(r => { $("form").reset(); fillTariffs(); sheet(`Заявка №${r.id} отправлена`, "Администратор позвонит по указанному номеру. Подтверждение пришло в чат с ботом."); })
-      .catch(x => { $("error").textContent = x.message; });
-    return;
-  }
-  if (!me.dev) { $("error").textContent = OPEN_FROM_MENU; return; }
-  // тестовый режим: заявка сразу в базу — её видно в роли «Менеджер»
-  api("api/demo/lead", lead).then(r => { $("form").reset(); fillTariffs(); sheet(`Заявка №${r.id} отправлена`, "В Telegram бот ответил бы клиенту и прислал карточку менеджеру. Переключитесь на роль «Менеджер» — заявка уже там."); })
-    .catch(x => { $("error").textContent = x.message; });
+e.preventDefault();
+const name = $("name").value.trim(), phone = normPhone($("phone").value);
+const err = !name || name.length < 2 ? "Напишите, как к вам обращаться." : !phone ? "Проверьте телефон: нужен российский номер из 10 цифр после +7." :
+!$("consent").checked ? "Без согласия на обработку данных мы не сможем связаться с вами." : "";
+$("error").textContent = err;
+if (err) return;
+const lead = { type: "lead", v: 1, name, phone, category: $("category").value, tariff: $("tariff").value, branch: $("branch").value, consent: true };
+if (tg && tg.initData) {  // открыто кнопкой меню бота: заявка уходит на сервер с подписью Telegram
+api("api/lead", lead).then(r => { $("form").reset(); fillTariffs(); sheet(`Заявка №${r.id} отправлена`, "Администратор позвонит по указанному номеру. Подтверждение пришло в чат с ботом."); })
+.catch(x => { $("error").textContent = x.message; });
+return;
+}
+if (!me.dev) { $("error").textContent = OPEN_FROM_MENU; return; }
+api("api/demo/lead", lead).then(r => { $("form").reset(); fillTariffs(); sheet(`Заявка №${r.id} отправлена`, "В Telegram бот ответил бы клиенту и прислал карточку менеджеру. Переключитесь на роль «Менеджер» — заявка уже там."); })
+.catch(x => { $("error").textContent = x.message; });
 };
-// Телефон: 10 цифр после +7 или 8; приводим к +7XXXXXXXXXX
 function normPhone(s) {
-  let d = s.replace(/\D/g, "");
-  if (d.length === 11 && (d[0] === "7" || d[0] === "8")) d = d.slice(1);
-  return d.length === 10 ? "+7" + d : "";
+let d = s.replace(/\D/g, "");
+if (d.length === 11 && (d[0] === "7" || d[0] === "8")) d = d.slice(1);
+return d.length === 10 ? "+7" + d : "";
 }
-
-// ---------- Сетка практики: неделя, дни, часовые окна ----------
-// opts: cells (окна с сервера), hours (какие часы показывать: "all" — 7–21 для инструктора, иначе только открытые),
-//       tile(cell) -> {cls, sub}, onTap(cell, starts), footer(day) -> элементы под окнами дня
 function makeGrid(box, opts) {
-  const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
-  const st = box._grid || (box._grid = {week: monday(new Date()), day: iso(new Date())});
-  const draw = () => {
-    const days = [...Array(7)].map((_, i) => { const d = new Date(st.week); d.setDate(d.getDate() + i); return d; });
-    const byStart = Object.fromEntries(opts.cells().map(c => [c.starts, c]));
-    const bar = el("div", "weekbar");
-    const shift = n => { st.week.setDate(st.week.getDate() + 7 * n); st.day = iso(st.week); draw(); };
-    const last = days[6];
-    bar.append(btn("‹", "ghost", () => shift(-1)), el("b", "", `${days[0].getDate()} ${MONTHS[days[0].getMonth()]} — ${last.getDate()} ${MONTHS[last.getMonth()]}`), btn("›", "ghost", () => shift(1)));
-    const chips = el("div", "days");
-    days.forEach((d, i) => {
-      const key = iso(d), n = opts.cells().filter(c => c.starts.startsWith(key) && opts.count(c)).length;
-      const b = btn("", "dchip" + (key === st.day ? " on" : ""), () => { st.day = key; draw(); });
-      b.append(el("span", "", WD[i]), el("b", "", String(d.getDate())), el("small", "", n ? String(n) : "·"));
-      chips.append(b);
-    });
-    const tiles = el("div", "tiles");
-    const hours = opts.allHours ? [...Array(15)].map((_, i) => `${st.day} ${String(7 + i).padStart(2, "0")}:00`)
-                                : opts.cells().filter(c => c.starts.startsWith(st.day)).map(c => c.starts);
-    [...new Set(hours)].sort().forEach(s => {
-      const c = byStart[s], past = hoursLeft(s) <= 0, t = c ? opts.tile(c) : {cls: "off", sub: "закрыто"};
-      const b = btn("", "tile " + (past ? "past" : t.cls), () => past ? sheet(when(s), "Это время уже прошло.") : opts.onTap(c, s));
-      b.append(el("b", "", s.slice(11)), el("small", "", past ? "прошло" : t.sub));
-      tiles.append(b);
-    });
-    if (!tiles.children.length) tiles.append(el("p", "muted wide", opts.empty));
-    box.replaceChildren(...(opts.hint ? [el("p", "muted", opts.hint)] : []), bar, chips, tiles, ...(opts.footer ? opts.footer(st.day) : []));
-  };
-  box._draw = draw;
-  draw();
+const monday = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const st = box._grid || (box._grid = {week: monday(new Date()), day: iso(new Date())});
+const draw = () => {
+const days = [...Array(7)].map((_, i) => { const d = new Date(st.week); d.setDate(d.getDate() + i); return d; });
+const byStart = Object.fromEntries(opts.cells().map(c => [c.starts, c]));
+const bar = el("div", "weekbar");
+const shift = n => { st.week.setDate(st.week.getDate() + 7 * n); st.day = iso(st.week); draw(); };
+const last = days[6];
+bar.append(btn("‹", "ghost", () => shift(-1)), el("b", "", `${days[0].getDate()} ${MONTHS[days[0].getMonth()]} — ${last.getDate()} ${MONTHS[last.getMonth()]}`), btn("›", "ghost", () => shift(1)));
+const chips = el("div", "days");
+days.forEach((d, i) => {
+const key = iso(d), n = opts.cells().filter(c => c.starts.startsWith(key) && opts.count(c)).length;
+const b = btn("", "dchip" + (key === st.day ? " on" : ""), () => { st.day = key; draw(); });
+b.append(el("span", "", WD[i]), el("b", "", String(d.getDate())), el("small", "", n ? String(n) : "·"));
+chips.append(b);
+});
+const tiles = el("div", "tiles");
+const hours = opts.allHours ? [...Array(15)].map((_, i) => `${st.day} ${String(7 + i).padStart(2, "0")}:00`)
+: opts.cells().filter(c => c.starts.startsWith(st.day)).map(c => c.starts);
+[...new Set(hours)].sort().forEach(s => {
+const c = byStart[s], past = hoursLeft(s) <= 0, t = c ? opts.tile(c) : {cls: "off", sub: "закрыто"};
+const b = btn("", "tile " + (past ? "past" : t.cls), () => past ? sheet(when(s), "Это время уже прошло.") : opts.onTap(c, s));
+b.append(el("b", "", s.slice(11)), el("small", "", past ? "прошло" : t.sub));
+tiles.append(b);
+});
+if (!tiles.children.length) tiles.append(el("p", "muted wide", opts.empty));
+box.replaceChildren(...(opts.hint ? [el("p", "muted", opts.hint)] : []), bar, chips, tiles, ...(opts.footer ? opts.footer(st.day) : []));
+};
+box._draw = draw;
+draw();
 }
-
-// ---------- Ученик ----------
 function myLessons() {  // окна одного занятия склеиваем: 10:00–12:00
-  const out = {};
-  me.lessons.filter(l => l.mine).forEach(l => { (out[l.lesson] = out[l.lesson] || {lesson: l.lesson, starts: l.starts, place: l.place, end: l.starts}).end = l.starts; });
-  return Object.values(out).sort((a, b) => a.starts < b.starts ? -1 : 1);
+const out = {};
+me.lessons.filter(l => l.mine).forEach(l => { (out[l.lesson] = out[l.lesson] || {lesson: l.lesson, starts: l.starts, place: l.place, end: l.starts}).end = l.starts; });
+return Object.values(out).sort((a, b) => a.starts < b.starts ? -1 : 1);
 }
 function renderStudent() {
-  const s = me.student, mins = s.minutes || 60;
-  $("who").textContent = "Кабинет ученика";
-  $("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: s.name}));
-  $("lead").textContent = [`Категория ${s.category || "—"}`, s.tariff, s.branch].filter(Boolean).join(" · ");
-  const body = [];
-  const tk = el("div", "card"), tr = el("div", "ticket"), tl = el("div");
-  tl.append(el("h3", "", "Талоны на вождение"), el("div", "muted", `Одно занятие (${hrs(mins)} ч) — один талон. Отмена позже чем за 24 часа: талон сгорает.`));
-  tr.append(tl, el("b", "", String(s.tickets))); tk.append(tr, btn("Записаться на вождение", "btn small", () => showTab("s-grid")));
-  body.push(tk);
-  if (me.debt) body.push(el("div", "note", `К оплате по договору: ${rub(me.debt)}. Вопросы по оплате — к менеджеру.`));
-  body.push(el("h2", "", "Ближайшие занятия"));
-  const mine = myLessons(), mc = el("div", "card");
-  mc.append(...(mine.length ? mine.map(l => {
-    const line = el("div", "line"), left = el("div");
-    left.append(el("div", "date", `${when(l.starts)}–${addHour(l.end)}`), el("div", "muted", l.place || ""));
-    if (hoursLeft(l.starts) < 24) left.append(el("span", "tag warn", "талон не вернётся"));
-    line.append(left, btn("Отменить", "ghost", () => cancelLesson(l)));
-    return line;
-  }) : [el("div", "muted", "Пока нет занятий. Выберите время во вкладке «Расписание».")]));
-  body.push(mc);
-  const asked = kind => (me.requests || []).find(r => r.kind === kind);
-  // инструктор
-  body.push(el("h2", "", "Ваш инструктор"));
-  const inst = data.instructors.find(i => i.name === s.instructor) || {name: s.instructor, about: ""};
-  const ic = instructorCard(inst);
-  ic.append(changeBox("instructor", "Сменить инструктора", data.instructors.filter(i => i.name !== s.instructor).map(i => [i.name, i.name]), asked("instructor")));
-  body.push(ic);
-  // теория
-  body.push(el("h2", "", "Теория"));
-  const tc = el("div", "card");
-  tc.append(...(me.theory ? [el("div", "date", dayLabel(me.theory.start)), el("h3", "", me.theory.branch), el("div", "", "🗓 " + me.theory.days)]
-                          : [el("div", "muted", "Группу теории назначит менеджер.")]));
-  const groups = (data.theory || []).filter(t => !me.theory || t.id !== me.theory.id).map(t => { const v = `${t.branch}: ${dayLabel(t.start).toLowerCase()}, ${t.days}`; return [v, v]; });
-  tc.append(changeBox("branch", "Сменить филиал", groups, asked("branch")));
-  body.push(tc);
-  $("cabinet-body").replaceChildren(...body);
-  renderStudentGrid();
+const s = me.student, mins = s.minutes || 60;
+$("who").textContent = "Кабинет ученика";
+$("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: s.name}));
+$("lead").textContent = [`Категория ${s.category || "—"}`, s.tariff, s.branch].filter(Boolean).join(" · ");
+const body = [];
+const tk = el("div", "card"), tr = el("div", "ticket"), tl = el("div");
+tl.append(el("h3", "", "Талоны на вождение"), el("div", "muted", `Одно занятие (${hrs(mins)} ч) — один талон. Отмена позже чем за 24 часа: талон сгорает.`));
+tr.append(tl, el("b", "", String(s.tickets))); tk.append(tr, btn("Записаться на вождение", "btn small", () => showTab("s-grid")));
+body.push(tk);
+if (me.debt) body.push(el("div", "note", `К оплате по договору: ${rub(me.debt)}. Вопросы по оплате — к менеджеру.`));
+body.push(el("h2", "", "Ближайшие занятия"));
+const mine = myLessons(), mc = el("div", "card");
+mc.append(...(mine.length ? mine.map(l => {
+const line = el("div", "line"), left = el("div");
+left.append(el("div", "date", `${when(l.starts)}–${addHour(l.end)}`), el("div", "muted", l.place || ""));
+if (hoursLeft(l.starts) < 24) left.append(el("span", "tag warn", "талон не вернётся"));
+line.append(left, btn("Отменить", "ghost", () => cancelLesson(l)));
+return line;
+}) : [el("div", "muted", "Пока нет занятий. Выберите время во вкладке «Расписание».")]));
+body.push(mc);
+const asked = kind => (me.requests || []).find(r => r.kind === kind);
+body.push(el("h2", "", "Ваш инструктор"));
+const inst = data.instructors.find(i => i.name === s.instructor) || {name: s.instructor, about: ""};
+const ic = instructorCard(inst);
+ic.append(changeBox("instructor", "Сменить инструктора", data.instructors.filter(i => i.name !== s.instructor).map(i => [i.name, i.name]), asked("instructor")));
+body.push(ic);
+body.push(el("h2", "", "Теория"));
+const tc = el("div", "card");
+tc.append(...(me.theory ? [el("div", "date", dayLabel(me.theory.start)), el("h3", "", me.theory.branch), el("div", "", "🗓 " + me.theory.days)]
+: [el("div", "muted", "Группу теории назначит менеджер.")]));
+const groups = (data.theory || []).filter(t => !me.theory || t.id !== me.theory.id).map(t => { const v = `${t.branch}: ${dayLabel(t.start).toLowerCase()}, ${t.days}`; return [v, v]; });
+tc.append(changeBox("branch", "Сменить филиал", groups, asked("branch")));
+body.push(tc);
+$("cabinet-body").replaceChildren(...body);
+renderStudentGrid();
 }
-// Небольшая кнопка «Сменить…»: выбор и просьба менеджеру (сам ученик ничего не меняет)
 function changeBox(kind, label, options, pending) {
-  const box = el("div", "change");
-  if (pending) { box.append(el("span", "tag mine", "Просьба отправлена менеджеру: " + pending.value)); return box; }
-  box.append(btn(label, "ghost", () => {
-    const sel = el("select"); options.forEach(([v, t]) => sel.append(new Option(t, v)));
-    box.replaceChildren(sel, btn("Отправить просьбу", "btn small", async () => {
-      try { me = {...me, ...(await api("api/ask", {kind, value: sel.value}))}; renderStudent(); } catch (e) { toast(e.message); }
-    }), btn("Отмена", "ghost", renderStudent));
-  }));
-  return box;
+const box = el("div", "change");
+if (pending) { box.append(el("span", "tag mine", "Просьба отправлена менеджеру: " + pending.value)); return box; }
+box.append(btn(label, "ghost", () => {
+const sel = el("select"); options.forEach(([v, t]) => sel.append(new Option(t, v)));
+box.replaceChildren(sel, btn("Отправить просьбу", "btn small", async () => {
+try { me = {...me, ...(await api("api/ask", {kind, value: sel.value}))}; renderStudent(); } catch (e) { toast(e.message); }
+}), btn("Отмена", "ghost", renderStudent));
+}));
+return box;
 }
 function renderStudentGrid() {
-  const n = hrs(me.student.minutes);
-  makeGrid($("s-grid-body"), {
-    hint: `Нажмите на окно: свободное — записаться, своё — отменить. Занятие длится ${n} ч${n > 1 ? " и займёт " + n + " окна подряд" : ""}.`,
-    cells: () => me.lessons, count: c => !c.busy && !c.mine, empty: "В этот день у инструктора нет открытых окон.",
-    tile: c => c.mine ? {cls: "mine", sub: "ваше"} : c.busy ? {cls: "busy", sub: "занято"} : {cls: "free", sub: "свободно"},
-    onTap: c => {
-      if (c.mine) return cancelLesson(myLessons().find(l => l.lesson === c.lesson));
-      if (c.busy) return sheet(when(c.starts), "Это окно уже занял другой ученик. Выберите свободное.");
-      if (!me.student.tickets) return sheet(when(c.starts), "Талоны закончились — обратитесь к менеджеру, он добавит их.");
-      sheet(when(c.starts), `Занятие ${n} ч${n > 1 ? ` — займёт ${n} окна подряд` : ""}${c.place ? ", " + c.place : ""}. Спишется 1 талон, останется ${me.student.tickets - 1}.`,
-            [{label: "Записаться", run: () => bookCell(c, n)}]);
-    },
-  });
+const n = hrs(me.student.minutes);
+makeGrid($("s-grid-body"), {
+hint: `Нажмите на окно: свободное — записаться, своё — отменить. Занятие длится ${n} ч${n > 1 ? " и займёт " + n + " окна подряд" : ""}.`,
+cells: () => me.lessons, count: c => !c.busy && !c.mine, empty: "В этот день у инструктора нет открытых окон.",
+tile: c => c.mine ? {cls: "mine", sub: "ваше"} : c.busy ? {cls: "busy", sub: "занято"} : {cls: "free", sub: "свободно"},
+onTap: c => {
+if (c.mine) return cancelLesson(myLessons().find(l => l.lesson === c.lesson));
+if (c.busy) return sheet(when(c.starts), "Это окно уже занял другой ученик. Выберите свободное.");
+if (!me.student.tickets) return sheet(when(c.starts), "Талоны закончились — обратитесь к менеджеру, он добавит их.");
+sheet(when(c.starts), `Занятие ${n} ч${n > 1 ? ` — займёт ${n} окна подряд` : ""}${c.place ? ", " + c.place : ""}. Спишется 1 талон, останется ${me.student.tickets - 1}.`,
+[{label: "Записаться", run: () => bookCell(c, n)}]);
+},
+});
 }
 async function bookCell(c, n) {
-  try {
-    const r = await api("api/practice/book", {id: c.id}); me = {...me, ...r}; renderStudent();
-    toast(r.ok ? `Готово: вы записаны на ${when(c.starts)}.` : n > 1 ? `Не получилось: нужно ${n} свободных окна подряд с этого времени.` : "Это окно уже заняли — выберите другое.");
-  } catch (e) { toast(e.message); }
+try {
+const r = await api("api/practice/book", {id: c.id}); me = {...me, ...r}; renderStudent();
+toast(r.ok ? `Готово: вы записаны на ${when(c.starts)}.` : n > 1 ? `Не получилось: нужно ${n} свободных окна подряд с этого времени.` : "Это окно уже заняли — выберите другое.");
+} catch (e) { toast(e.message); }
 }
 async function cancelLesson(l) {
-  const late = hoursLeft(l.starts) < 24;
-  if (!await ask(`Отменить ${when(l.starts)}?`, late ? "До занятия меньше 24 часов: занятие отменится, а талон сгорит." : "Талон вернётся на счёт.",
-                 "Отменить занятие", late ? "danger" : "")) return;
-  try {
-    const r = await api("api/practice/cancel", {lesson: l.lesson}); me = {...me, ...r}; renderStudent();
-    toast(r.result === "refund" ? "Занятие отменено, талон вернулся." : r.result === "burned" ? "Занятие отменено, талон сгорел." : "Это занятие уже нельзя отменить.");
-  } catch (e) { toast(e.message); }
+const late = hoursLeft(l.starts) < 24;
+if (!await ask(`Отменить ${when(l.starts)}?`, late ? "До занятия меньше 24 часов: занятие отменится, а талон сгорит." : "Талон вернётся на счёт.",
+"Отменить занятие", late ? "danger" : "")) return;
+try {
+const r = await api("api/practice/cancel", {lesson: l.lesson}); me = {...me, ...r}; renderStudent();
+toast(r.result === "refund" ? "Занятие отменено, талон вернулся." : r.result === "burned" ? "Занятие отменено, талон сгорел." : "Это занятие уже нельзя отменить.");
+} catch (e) { toast(e.message); }
 }
-
-// ---------- Инструктор ----------
 let closeWholeDay;
 function renderInstructor() {
-  $("who").textContent = "Кабинет инструктора";
-  $("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: me.instructor.split(" ")[0]}));
-  $("lead").textContent = "Откройте окна — ученики запишутся сами.";
-  const today = new Date(), later = new Date(); later.setDate(later.getDate() + 13);
-  $("r-from").value = iso(today); $("r-to").value = iso(later);
-  WD.forEach((d, i) => { const c = el("button", "chip" + (i < 5 ? " on" : ""), d); c.type = "button"; c.dataset.wd = i; c.onclick = () => c.classList.toggle("on"); $("r-days").append(c); });
-  $("r-add").onclick = async () => {
-    try {
-      const weekdays = [...document.querySelectorAll("#r-days .chip.on")].map(c => +c.dataset.wd);
-      const r = await api("api/slots/range", {from: $("r-from").value, to: $("r-to").value, weekdays, start: $("r-start").value, end: $("r-end").value, place: $("r-place").value.trim()});
-      me = {...me, ...r}; $("r-error").textContent = `Открыто окон: ${r.added}.`; $("i-grid-body")._draw(); showInstructorStudents();
-    } catch (e) { $("r-error").textContent = e.message; }
-  };
-  closeWholeDay = async day => {
-    const booked = me.lessons.filter(l => l.starts.startsWith(day) && l.student).length;
-    if (await ask("Закрыть весь день?", booked ? `Занятых окон: ${booked}. Эти занятия отменятся, талоны ученикам вернутся.` : "Все открытые окна этого дня закроются.", "Закрыть день", booked ? "danger" : ""))
-      act("api/slots/close-day", {day}, "День закрыт");
-  };
-  const act = async (path, body, done) => { try { me = {...me, ...(await api(path, body))}; $("i-grid-body")._draw(); showInstructorStudents(); toast(done); } catch (e) { toast(e.message); } };
-  makeGrid($("i-grid-body"), {
-    cells: () => me.lessons, count: c => true, allHours: true, empty: "",
-    hint: "Нажмите на любое окно — откроется меню: открыть, закрыть или отменить занятие.",
-    tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
-    onTap: (c, s) => {
-      const day = s.slice(0, 10), closeDay = {label: "Закрыть весь день", cls: "plain", run: () => closeWholeDay(day)};
-      const openUntil = h => ({label: `Открыть с ${s.slice(11)} до ${h}:00`, cls: "plain", run: () =>
-        act("api/slots/range", {from: day, to: day, weekdays: [(new Date(day).getDay() + 6) % 7], start: s.slice(11), end: h + ":00", place: $("r-place").value.trim()}, `Открыты окна до ${h}:00`)});
-      const hour = +s.slice(11, 13);
-      if (!c) return sheet(when(s), "Окно закрыто: ученики его не видят.", [{label: "Открыть окно", run: () => act("api/slots", {starts: s, place: $("r-place").value.trim()}, "Окно открыто")},
-                                                                         ...(hour < 18 ? [openUntil(18)] : []), closeDay]);
-      if (!c.student) return sheet(when(s), "Свободное окно: ученики могут записаться." + (c.place ? " Место: " + c.place + "." : ""),
-                                   [{label: "Закрыть окно", run: () => act("api/slots/delete", {id: c.id}, "Окно закрыто")}, closeDay]);
-      sheet(when(s), `Занятие с учеником ${c.student_name || ""}. При форс-мажоре его можно отменить — талон ученику вернётся.`,
-            [{label: "Отменить занятие", cls: "danger", run: () => act("api/slots/delete", {id: c.id}, "Занятие отменено, талон вернулся ученику")}, closeDay]);
-    },
-    footer: day => [btn("Закрыть весь день", "ghost wide", () => closeWholeDay(day))],
-  });
-  showInstructorStudents();
+$("who").textContent = "Кабинет инструктора";
+$("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: me.instructor.split(" ")[0]}));
+$("lead").textContent = "Откройте окна — ученики запишутся сами.";
+const today = new Date(), later = new Date(); later.setDate(later.getDate() + 13);
+$("r-from").value = iso(today); $("r-to").value = iso(later);
+WD.forEach((d, i) => { const c = el("button", "chip" + (i < 5 ? " on" : ""), d); c.type = "button"; c.dataset.wd = i; c.onclick = () => c.classList.toggle("on"); $("r-days").append(c); });
+$("r-add").onclick = async () => {
+try {
+const weekdays = [...document.querySelectorAll("#r-days .chip.on")].map(c => +c.dataset.wd);
+const r = await api("api/slots/range", {from: $("r-from").value, to: $("r-to").value, weekdays, start: $("r-start").value, end: $("r-end").value, place: $("r-place").value.trim()});
+me = {...me, ...r}; $("r-error").textContent = `Открыто окон: ${r.added}.`; $("i-grid-body")._draw(); showInstructorStudents();
+} catch (e) { $("r-error").textContent = e.message; }
+};
+closeWholeDay = async day => {
+const booked = me.lessons.filter(l => l.starts.startsWith(day) && l.student).length;
+if (await ask("Закрыть весь день?", booked ? `Занятых окон: ${booked}. Эти занятия отменятся, талоны ученикам вернутся.` : "Все открытые окна этого дня закроются.", "Закрыть день", booked ? "danger" : ""))
+act("api/slots/close-day", {day}, "День закрыт");
+};
+const act = async (path, body, done) => { try { me = {...me, ...(await api(path, body))}; $("i-grid-body")._draw(); showInstructorStudents(); toast(done); } catch (e) { toast(e.message); } };
+makeGrid($("i-grid-body"), {
+cells: () => me.lessons, count: c => true, allHours: true, empty: "",
+hint: "Нажмите на любое окно — откроется меню: открыть, закрыть или отменить занятие.",
+tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
+onTap: (c, s) => {
+const day = s.slice(0, 10), closeDay = {label: "Закрыть весь день", cls: "plain", run: () => closeWholeDay(day)};
+const openUntil = h => ({label: `Открыть с ${s.slice(11)} до ${h}:00`, cls: "plain", run: () =>
+act("api/slots/range", {from: day, to: day, weekdays: [(new Date(day).getDay() + 6) % 7], start: s.slice(11), end: h + ":00", place: $("r-place").value.trim()}, `Открыты окна до ${h}:00`)});
+const hour = +s.slice(11, 13);
+if (!c) return sheet(when(s), "Окно закрыто: ученики его не видят.", [{label: "Открыть окно", run: () => act("api/slots", {starts: s, place: $("r-place").value.trim()}, "Окно открыто")},
+...(hour < 18 ? [openUntil(18)] : []), closeDay]);
+if (!c.student) return sheet(when(s), "Свободное окно: ученики могут записаться." + (c.place ? " Место: " + c.place + "." : ""),
+[{label: "Закрыть окно", run: () => act("api/slots/delete", {id: c.id}, "Окно закрыто")}, closeDay]);
+sheet(when(s), `Занятие с учеником ${c.student_name || ""}. При форс-мажоре его можно отменить — талон ученику вернётся.`,
+[{label: "Отменить занятие", cls: "danger", run: () => act("api/slots/delete", {id: c.id}, "Занятие отменено, талон вернулся ученику")}, closeDay]);
+},
+footer: day => [btn("Закрыть весь день", "ghost wide", () => closeWholeDay(day))],
+});
+showInstructorStudents();
 }
 function showInstructorStudents() {
-  const next = {};
-  me.lessons.filter(l => l.student).forEach(l => { if (!next[l.student_name]) next[l.student_name] = l.starts; });
-  $("i-students-list").replaceChildren(...(me.students.length ? me.students.map(s => {
-    const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
-    left.append(el("h3", "", s.name), el("div", "muted", `Категория ${s.category || "—"} · занятие ${hrs(s.minutes)} ч`),
-                el("div", "muted", next[s.name] ? "Ближайшее: " + when(next[s.name]) : "Записей пока нет"));
-    head.append(left, el("b", "", String(s.tickets))); c.append(head); return c;
-  }) : [el("p", "muted", "Учеников пока нет: их закрепляет менеджер.")]));
+const next = {};
+me.lessons.filter(l => l.student).forEach(l => { if (!next[l.student_name]) next[l.student_name] = l.starts; });
+$("i-students-list").replaceChildren(...(me.students.length ? me.students.map(s => {
+const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
+left.append(el("h3", "", s.name), el("div", "muted", `Категория ${s.category || "—"} · занятие ${hrs(s.minutes)} ч`),
+el("div", "muted", next[s.name] ? "Ближайшее: " + when(next[s.name]) : "Записей пока нет"));
+head.append(left, el("b", "", String(s.tickets))); c.append(head); return c;
+}) : [el("p", "muted", "Учеников пока нет: их закрепляет менеджер.")]));
 }
-
-// ---------- Менеджер ----------
 const STATUS = {new: "Новая", work: "В работе", student: "Записан", refused: "Отказ"};
 let mgr = {leads: [], students: []};
 const open = new Set();  // раскрытые карточки учеников
 async function renderManager() {
-  $("who").textContent = "Меню менеджера";
-  $("title").replaceChildren("Меню ", Object.assign(el("em"), {textContent: "менеджера"}));
-  $("lead").textContent = "Заявки, ученики, оплата и талоны, расписание.";
-  data.branches.forEach(b => $("t-branch").append(new Option(b.name, b.name)));
-  data.instructors.forEach(i => { $("p-instructor").append(new Option(i.name, i.name)); $("s-name").append(new Option(i.name, i.name)); });
-  $("p-instructor").onchange = loadPractice;
-  $("t-add").onclick = async () => {
-    try { data.theory = (await api("api/theory", {branch: $("t-branch").value, start: $("t-start").value, days: $("t-days").value.trim()})).theory; $("t-error").textContent = ""; $("t-days").value = ""; showManagerTheory(); }
-    catch (e) { $("t-error").textContent = e.message; }
-  };
-  $("s-add").onclick = async () => {
-    try {
-      const r = await api("api/staff/invite", {instructor: $("s-name").value});
-      const inp = el("input"); inp.value = r.link; inp.readOnly = true; inp.onclick = () => inp.select();
-      $("s-link").replaceChildren(el("label", "", `Ссылка для ${$("s-name").value} (действует ${r.hours} ч):`), inp,
-        btn("Скопировать", "ghost", () => navigator.clipboard.writeText(r.link).then(() => toast("Ссылка скопирована")).catch(() => inp.select())));
-      $("s-error").textContent = "";
-    } catch (e) { $("s-error").textContent = e.message; }
-  };
-  await loadLeads();
-  showManagerTheory();
-  loadPractice();
-  showStaff((await api("api/staff")).staff);
+$("who").textContent = "Меню менеджера";
+$("title").replaceChildren("Меню ", Object.assign(el("em"), {textContent: "менеджера"}));
+$("lead").textContent = "Заявки, ученики, оплата и талоны, расписание.";
+data.branches.forEach(b => $("t-branch").append(new Option(b.name, b.name)));
+data.instructors.forEach(i => { $("p-instructor").append(new Option(i.name, i.name)); $("s-name").append(new Option(i.name, i.name)); });
+$("p-instructor").onchange = loadPractice;
+$("t-add").onclick = async () => {
+try { data.theory = (await api("api/theory", {branch: $("t-branch").value, start: $("t-start").value, days: $("t-days").value.trim()})).theory; $("t-error").textContent = ""; $("t-days").value = ""; showManagerTheory(); }
+catch (e) { $("t-error").textContent = e.message; }
+};
+$("s-add").onclick = async () => {
+try {
+const r = await api("api/staff/invite", {instructor: $("s-name").value});
+const inp = el("input"); inp.value = r.link; inp.readOnly = true; inp.onclick = () => inp.select();
+$("s-link").replaceChildren(el("label", "", `Ссылка для ${$("s-name").value} (действует ${r.hours} ч):`), inp,
+btn("Скопировать", "ghost", () => navigator.clipboard.writeText(r.link).then(() => toast("Ссылка скопирована")).catch(() => inp.select())));
+$("s-error").textContent = "";
+} catch (e) { $("s-error").textContent = e.message; }
+};
+await loadLeads();
+showManagerTheory();
+loadPractice();
+showStaff((await api("api/staff")).staff);
 }
 function showStaff(staff) {
-  $("staff-list").replaceChildren(...(staff.length ? staff.map(s => {
-    const c = el("div", "card line"), left = el("div");
-    left.append(el("h3", "", s.instructor), el("div", "muted", "Вошёл в приложение · chat_id " + s.chat_id));
-    c.append(left, btn("Убрать доступ", "ghost", async () => { if (await ask("Убрать доступ?", `${s.instructor} больше не увидит свою сетку, пока вы не пришлёте новую ссылку.`, "Убрать доступ", "danger")) showStaff((await api("api/staff/delete", {chat_id: s.chat_id})).staff); }));
-    return c;
-  }) : [el("p", "muted", "Ни один инструктор пока не вошёл. Создайте ссылку выше.")]));
+$("staff-list").replaceChildren(...(staff.length ? staff.map(s => {
+const c = el("div", "card line"), left = el("div");
+left.append(el("h3", "", s.instructor), el("div", "muted", "Вошёл в приложение · chat_id " + s.chat_id));
+c.append(left, btn("Убрать доступ", "ghost", async () => { if (await ask("Убрать доступ?", `${s.instructor} больше не увидит свою сетку, пока вы не пришлёте новую ссылку.`, "Убрать доступ", "danger")) showStaff((await api("api/staff/delete", {chat_id: s.chat_id})).staff); }));
+return c;
+}) : [el("p", "muted", "Ни один инструктор пока не вошёл. Создайте ссылку выше.")]));
 }
 async function loadLeads() {
-  mgr = await api("api/leads");
-  showStudents();
-  $("leads-list").replaceChildren(...(mgr.leads.length ? mgr.leads.map(l => {
-    const c = el("div", "card");
-    // Статус — плашка; нажатие открывает меню смены статуса
-    const badge = btn(STATUS[l.status] || l.status, "tag " + l.status, () => sheet(`Заявка №${l.id}`, "Сменить статус:",
-      Object.entries(STATUS).filter(([k]) => k !== l.status).map(([k, v]) => ({label: v, cls: "plain", run: () => api("api/leads/status", {id: l.id, status: k}).then(loadLeads)}))));
-    badge.setAttribute("aria-label", `Статус: ${STATUS[l.status] || l.status}. Нажмите, чтобы сменить`);
-    const head = el("div", "line"); head.append(el("h3", "", `№${l.id} ${l.name}`), badge);
-    const call = el("a", "tel"); call.innerHTML = svg("phone", 16); call.append(l.phone); call.href = "tel:" + l.phone;
-    c.append(head, el("div", "muted", [l.category && "Категория " + l.category, l.tariff, l.branch, l.created.replace("T", " ")].filter(Boolean).join(" · ")));
-    const row = el("div", "row"); row.append(call); c.append(row);
-    if (l.status !== "student") c.append(enrollForm(l));
-    return c;
-  }) : [el("p", "muted", "Заявок пока нет.")]));
+mgr = await api("api/leads");
+showStudents();
+$("leads-list").replaceChildren(...(mgr.leads.length ? mgr.leads.map(l => {
+const c = el("div", "card");
+const badge = btn(STATUS[l.status] || l.status, "tag " + l.status, () => sheet(`Заявка №${l.id}`, "Сменить статус:",
+Object.entries(STATUS).filter(([k]) => k !== l.status).map(([k, v]) => ({label: v, cls: "plain", run: () => api("api/leads/status", {id: l.id, status: k}).then(loadLeads)}))));
+badge.setAttribute("aria-label", `Статус: ${STATUS[l.status] || l.status}. Нажмите, чтобы сменить`);
+const head = el("div", "line"); head.append(el("h3", "", `№${l.id} ${l.name}`), badge);
+const call = el("a", "tel"); call.innerHTML = svg("phone", 16); call.append(l.phone); call.href = "tel:" + l.phone;
+c.append(head, el("div", "muted", [l.category && "Категория " + l.category, l.tariff, l.branch, l.created.replace("T", " ")].filter(Boolean).join(" · ")));
+const row = el("div", "row"); row.append(call); c.append(row);
+if (l.status !== "student") c.append(enrollForm(l));
+return c;
+}) : [el("p", "muted", "Заявок пока нет.")]));
 }
-// Заявка -> ученик: тариф определяет талоны и длительность занятия; если на сайте числа занятий нет — менеджер вводит его
 function enrollForm(l) {
-  const box = el("details", "enroll"); box.append(el("summary", "", "Записать в ученики"));
-  const cat = el("select"); Object.keys(data.categories).forEach(k => cat.append(new Option(data.categories[k], k))); cat.value = l.category || "B";
-  const tar = el("select"), info = el("div", "muted"), tk = el("input"); tk.type = "number"; tk.min = 0; tk.placeholder = "Талонов";
-  const fill = () => {
-    tar.replaceChildren(...data.tariffs.filter(t => t.category === cat.value).map(t => new Option(`${t.name} — ${t.price}`, t.name)));
-    if ([...tar.options].some(o => o.value === l.tariff)) tar.value = l.tariff;
-    show();
-  };
-  const sched = el("div", "plan");
-  const show = () => {
-    const t = data.tariffs.find(x => x.category === cat.value && x.name === tar.value);
-    tk.style.display = t && t.lessons ? "none" : "";
-    info.textContent = t && t.lessons ? `Талонов по тарифу: ${t.lessons}, занятие ${hrs(t.minutes)} ч.` : "На сайте нет числа занятий для этого тарифа — укажите талоны.";
-    // График рассрочки как на сервере (school.payment_plan): 5 000 ₽ сразу, остаток двумя платежами через 30 и 60 дней
-    const price = t ? +String(t.price).replace(/\D/g, "") : 0, rest = price - 5000, half = Math.ceil(rest / 2);
-    sched.replaceChildren(...(plan.checked && rest > 0 ? [["Сегодня", 5000], ["Через 30 дней", half], ["Через 60 дней", rest - half]]
-      .map(([w, s]) => { const r = el("div", "line"); r.append(el("span", "muted", w), el("b", "", rub(s))); return r; }) : []));
-  };
-  cat.onchange = fill; tar.onchange = show;
-  const inst = el("select"); data.instructors.forEach(i => inst.append(new Option(i.name, i.name)));
-  const grp = el("select"); grp.append(new Option("Группа теории — потом", ""));
-  (data.theory || []).filter(t => !l.branch || t.branch === l.branch).forEach(t => grp.append(new Option(`${t.branch}: ${dayLabel(t.start)}, ${t.days}`, t.id)));
-  const inst_l = el("label", "consent"), plan = el("input"); plan.type = "checkbox"; plan.onchange = show;
-  inst_l.append(plan, el("span", "", "Рассрочка: 1-й взнос 5 000 ₽, остаток равными платежами за 2 месяца"));
-  box.append(el("label", "", "Категория и тариф"), cat, tar, info, tk, el("label", "", "Инструктор"), inst, el("label", "", "Группа теории"), grp, inst_l, sched,
-    btn("Сделать учеником", "", () => api("api/students", {lead_id: l.id, category: cat.value, tariff: tar.value, instructor: inst.value,
-      theory_id: grp.value ? +grp.value : null, tickets: tk.style.display === "none" ? null : tk.value, installment: plan.checked}).then(loadLeads).catch(e => toast(e.message))));
-  fill();
-  return box;
+const box = el("details", "enroll"); box.append(el("summary", "", "Записать в ученики"));
+const cat = el("select"); Object.keys(data.categories).forEach(k => cat.append(new Option(data.categories[k], k))); cat.value = l.category || "B";
+const tar = el("select"), info = el("div", "muted"), tk = el("input"); tk.type = "number"; tk.min = 0; tk.placeholder = "Талонов";
+const fill = () => {
+tar.replaceChildren(...data.tariffs.filter(t => t.category === cat.value).map(t => new Option(`${t.name} — ${t.price}`, t.name)));
+if ([...tar.options].some(o => o.value === l.tariff)) tar.value = l.tariff;
+show();
+};
+const sched = el("div", "plan");
+const show = () => {
+const t = data.tariffs.find(x => x.category === cat.value && x.name === tar.value);
+tk.style.display = t && t.lessons ? "none" : "";
+info.textContent = t && t.lessons ? `Талонов по тарифу: ${t.lessons}, занятие ${hrs(t.minutes)} ч.` : "На сайте нет числа занятий для этого тарифа — укажите талоны.";
+const price = t ? +String(t.price).replace(/\D/g, "") : 0, rest = price - 5000, half = Math.ceil(rest / 2);
+sched.replaceChildren(...(plan.checked && rest > 0 ? [["Сегодня", 5000], ["Через 30 дней", half], ["Через 60 дней", rest - half]]
+.map(([w, s]) => { const r = el("div", "line"); r.append(el("span", "muted", w), el("b", "", rub(s))); return r; }) : []));
+};
+cat.onchange = fill; tar.onchange = show;
+const inst = el("select"); data.instructors.forEach(i => inst.append(new Option(i.name, i.name)));
+const grp = el("select"); grp.append(new Option("Группа теории — потом", ""));
+(data.theory || []).filter(t => !l.branch || t.branch === l.branch).forEach(t => grp.append(new Option(`${t.branch}: ${dayLabel(t.start)}, ${t.days}`, t.id)));
+const inst_l = el("label", "consent"), plan = el("input"); plan.type = "checkbox"; plan.onchange = show;
+inst_l.append(plan, el("span", "", "Рассрочка: 1-й взнос 5 000 ₽, остаток равными платежами за 2 месяца"));
+box.append(el("label", "", "Категория и тариф"), cat, tar, info, tk, el("label", "", "Инструктор"), inst, el("label", "", "Группа теории"), grp, inst_l, sched,
+btn("Сделать учеником", "", () => api("api/students", {lead_id: l.id, category: cat.value, tariff: tar.value, instructor: inst.value,
+theory_id: grp.value ? +grp.value : null, tickets: tk.style.display === "none" ? null : tk.value, installment: plan.checked}).then(loadLeads).catch(e => toast(e.message))));
+fill();
+return box;
 }
 function showStudents() {
-  $("students-list").replaceChildren(...(mgr.students.length ? mgr.students.map(studentCard) : [el("p", "muted", "Учеников пока нет: сделайте учеником кого-то из заявок.")]));
+$("students-list").replaceChildren(...(mgr.students.length ? mgr.students.map(studentCard) : [el("p", "muted", "Учеников пока нет: сделайте учеником кого-то из заявок.")]));
 }
 function studentCard(s) {
-  const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
-  left.append(el("h3", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff, s.instructor, s.branch].filter(Boolean).join(" · ")),
-              el("div", "muted", s.price ? `Оплата: ${s.parts > 1 ? "рассрочка" : "сразу"} · ${s.debt ? "осталось " + rub(s.debt) : "оплачено"}` : "Стоимость не указана"));
-  const editTickets = value => {  // число талонов: −/+ или нажатие на число — новое значение и причина
-    const v = el("input"); v.type = "number"; v.min = 0; v.value = Math.max(0, value);
-    const why = el("input"); why.placeholder = "Причина (докупил, ошибка…)"; why.maxLength = 80;
-    edit.replaceChildren(el("label", "", "Талонов теперь"), v, why, btn("Сохранить", "btn small", async () => {
-      try { const r = await api("api/students/tickets", {chat_id: s.chat_id, value: +v.value, reason: why.value.trim()}); mgr.students = r.students; open.add(s.chat_id); showStudents(); }
-      catch (e) { toast(e.message); }
-    }), btn("Отмена", "ghost", showStudents));
-    v.focus();
-  };
-  const num = btn(String(s.tickets), "num", () => editTickets(s.tickets));
-  num.title = "Изменить число талонов";
-  const steps = el("div", "steps"), minus = btn("−", "ghost", () => editTickets(s.tickets - 1)), plus = btn("+", "ghost", () => editTickets(s.tickets + 1));
-  minus.setAttribute("aria-label", "Минус талон"); plus.setAttribute("aria-label", "Плюс талон");
-  steps.append(minus, num, plus);
-  head.append(left, steps); c.append(head);
-  const edit = el("div"); c.append(edit);
-  (s.requests || []).forEach(r => {
-    const n = el("div", "note"); n.append((r.kind === "branch" ? "Просит сменить группу теории: " : "Просит сменить инструктора: ") + r.value + " ",
-      btn("Готово", "ghost", async () => { mgr.students = (await api("api/requests/done", {id: r.id})).students; showStudents(); }));
-    c.append(n);
-  });
-  const more = el("details", "more"); more.open = open.has(s.chat_id);
-  more.ontoggle = () => { more.open ? (open.add(s.chat_id), fillMore(s, more)) : open.delete(s.chat_id); };
-  more.append(el("summary", "", "История талонов, оплата, инструктор и группа"));
-  if (more.open) fillMore(s, more);
-  c.append(more);
-  return c;
+const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
+left.append(el("h3", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff, s.instructor, s.branch].filter(Boolean).join(" · ")),
+el("div", "muted", s.price ? `Оплата: ${s.parts > 1 ? "рассрочка" : "сразу"} · ${s.debt ? "осталось " + rub(s.debt) : "оплачено"}` : "Стоимость не указана"));
+const editTickets = value => {  // число талонов: −/+ или нажатие на число — новое значение и причина
+const v = el("input"); v.type = "number"; v.min = 0; v.value = Math.max(0, value);
+const why = el("input"); why.placeholder = "Причина (докупил, ошибка…)"; why.maxLength = 80;
+edit.replaceChildren(el("label", "", "Талонов теперь"), v, why, btn("Сохранить", "btn small", async () => {
+try { const r = await api("api/students/tickets", {chat_id: s.chat_id, value: +v.value, reason: why.value.trim()}); mgr.students = r.students; open.add(s.chat_id); showStudents(); }
+catch (e) { toast(e.message); }
+}), btn("Отмена", "ghost", showStudents));
+v.focus();
+};
+const num = btn(String(s.tickets), "num", () => editTickets(s.tickets));
+num.title = "Изменить число талонов";
+const steps = el("div", "steps"), minus = btn("−", "ghost", () => editTickets(s.tickets - 1)), plus = btn("+", "ghost", () => editTickets(s.tickets + 1));
+minus.setAttribute("aria-label", "Минус талон"); plus.setAttribute("aria-label", "Плюс талон");
+steps.append(minus, num, plus);
+head.append(left, steps); c.append(head);
+const edit = el("div"); c.append(edit);
+(s.requests || []).forEach(r => {
+const n = el("div", "note"); n.append((r.kind === "branch" ? "Просит сменить группу теории: " : "Просит сменить инструктора: ") + r.value + " ",
+btn("Готово", "ghost", async () => { mgr.students = (await api("api/requests/done", {id: r.id})).students; showStudents(); }));
+c.append(n);
+});
+const more = el("details", "more"); more.open = open.has(s.chat_id);
+more.ontoggle = () => { more.open ? (open.add(s.chat_id), fillMore(s, more)) : open.delete(s.chat_id); };
+more.append(el("summary", "", "История талонов, оплата, инструктор и группа"));
+if (more.open) fillMore(s, more);
+c.append(more);
+return c;
 }
 async function fillMore(s, box) {
-  const h = await api("api/students/history", {chat_id: s.chat_id});
-  const body = el("div");
-  body.append(el("div", "day", "Оплата"));
-  body.append(...(h.payments.length ? h.payments.map(p => {
-    const line = el("label", "consent"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!p.paid;
-    cb.onchange = async () => { mgr.students = (await api("api/students/payment", {chat_id: s.chat_id, id: p.id, paid: cb.checked})).students; showStudents(); };
-    line.append(cb, el("span", "", `${p.due.split("-").reverse().join(".")} — ${rub(p.amount)}` + (p.paid ? ` · оплачено ${p.paid.split("-").reverse().join(".")}` : "")));
-    return line;
-  }) : [el("div", "muted", "Платежей нет.")]));
-  body.append(el("div", "day", "История талонов"));
-  const log = el("div", "log");
-  log.append(...(h.log.length ? h.log.map(r => {
-    const line = el("div", "line"); const d = r.at.slice(8, 10) + "." + r.at.slice(5, 7) + " " + r.at.slice(11);
-    line.append(el("div", "muted", `${d} · ${r.reason}`), el("b", r.delta > 0 ? "plus" : r.delta < 0 ? "minus" : "", (r.delta > 0 ? "+" : "") + r.delta + ` → ${r.balance}`));
-    return line;
-  }) : [el("div", "muted", "Изменений пока нет.")]));
-  body.append(log, el("div", "day", "Инструктор и группа"));
-  const inst = el("select"); data.instructors.forEach(i => inst.append(new Option(i.name, i.name))); inst.value = s.instructor;
-  const grp = el("select"); grp.append(new Option("Группа без изменений", ""));
-  (data.theory || []).forEach(t => grp.append(new Option(`${t.branch}: ${dayLabel(t.start)}, ${t.days}`, t.id)));
-  body.append(inst, grp, btn("Сохранить", "btn small", async () => {
-    mgr.students = (await api("api/students/update", {chat_id: s.chat_id, instructor: inst.value, theory_id: grp.value ? +grp.value : null})).students; showStudents();
-  }));
-  box.replaceChildren(box.querySelector("summary"), body);
+const h = await api("api/students/history", {chat_id: s.chat_id});
+const body = el("div");
+body.append(el("div", "day", "Оплата"));
+body.append(...(h.payments.length ? h.payments.map(p => {
+const line = el("label", "consent"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!p.paid;
+cb.onchange = async () => { mgr.students = (await api("api/students/payment", {chat_id: s.chat_id, id: p.id, paid: cb.checked})).students; showStudents(); };
+line.append(cb, el("span", "", `${p.due.split("-").reverse().join(".")} — ${rub(p.amount)}` + (p.paid ? ` · оплачено ${p.paid.split("-").reverse().join(".")}` : "")));
+return line;
+}) : [el("div", "muted", "Платежей нет.")]));
+body.append(el("div", "day", "История талонов"));
+const log = el("div", "log");
+log.append(...(h.log.length ? h.log.map(r => {
+const line = el("div", "line"); const d = r.at.slice(8, 10) + "." + r.at.slice(5, 7) + " " + r.at.slice(11);
+line.append(el("div", "muted", `${d} · ${r.reason}`), el("b", r.delta > 0 ? "plus" : r.delta < 0 ? "minus" : "", (r.delta > 0 ? "+" : "") + r.delta + ` → ${r.balance}`));
+return line;
+}) : [el("div", "muted", "Изменений пока нет.")]));
+body.append(log, el("div", "day", "Инструктор и группа"));
+const inst = el("select"); data.instructors.forEach(i => inst.append(new Option(i.name, i.name))); inst.value = s.instructor;
+const grp = el("select"); grp.append(new Option("Группа без изменений", ""));
+(data.theory || []).forEach(t => grp.append(new Option(`${t.branch}: ${dayLabel(t.start)}, ${t.days}`, t.id)));
+body.append(inst, grp, btn("Сохранить", "btn small", async () => {
+mgr.students = (await api("api/students/update", {chat_id: s.chat_id, instructor: inst.value, theory_id: grp.value ? +grp.value : null})).students; showStudents();
+}));
+box.replaceChildren(box.querySelector("summary"), body);
 }
 function showManagerTheory() {
-  $("m-theory-list").replaceChildren(...(data.theory || []).map(t => {
-    const c = el("div", "card"); const head = el("div", "line");
-    head.append(el("div", "date", dayLabel(t.start)), btn("Удалить", "ghost", async () => { if (await ask("Удалить группу?", `${t.branch}, ${dayLabel(t.start).toLowerCase()}, ${t.days}`, "Удалить", "danger")) { data.theory = (await api("api/theory/delete", {id: t.id})).theory; showManagerTheory(); } }));
-    c.append(head, el("h3", "", t.branch), el("div", "", "🗓 " + t.days)); return c;
-  }));
+$("m-theory-list").replaceChildren(...(data.theory || []).map(t => {
+const c = el("div", "card"); const head = el("div", "line");
+head.append(el("div", "date", dayLabel(t.start)), btn("Удалить", "ghost", async () => { if (await ask("Удалить группу?", `${t.branch}, ${dayLabel(t.start).toLowerCase()}, ${t.days}`, "Удалить", "danger")) { data.theory = (await api("api/theory/delete", {id: t.id})).theory; showManagerTheory(); } }));
+c.append(head, el("h3", "", t.branch), el("div", "", "🗓 " + t.days)); return c;
+}));
 }
 let practice = [];
 async function loadPractice() {
-  practice = (await api("api/practice/list", {instructor: $("p-instructor").value})).lessons;
-  const box = $("p-grid");
-  if (box._draw) return box._draw();
-  makeGrid(box, {
-    cells: () => practice, count: c => !!c.student, empty: "В этот день у инструктора нет открытых окон.",
-    tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
-    onTap: (c, s) => sheet(when(s), !c ? "Окно не открыто инструктором." : c.student ? `Занятие: ${c.student_name || "ученик"}${c.place ? ", " + c.place : ""}.` : "Свободное окно — ученики могут записаться. Окна ведёт инструктор, менеджер их только видит."),
-  });
+practice = (await api("api/practice/list", {instructor: $("p-instructor").value})).lessons;
+const box = $("p-grid");
+if (box._draw) return box._draw();
+makeGrid(box, {
+cells: () => practice, count: c => !!c.student, empty: "В этот день у инструктора нет открытых окон.",
+tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
+onTap: (c, s) => sheet(when(s), !c ? "Окно не открыто инструктором." : c.student ? `Занятие: ${c.student_name || "ученик"}${c.place ? ", " + c.place : ""}.` : "Свободное окно — ученики могут записаться. Окна ведёт инструктор, менеджер их только видит."),
+});
 }
 </script>
 </body>

@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 Максим Гафаров. Все права защищены. Демонстрационный концепт; копирование и использование без письменного договора с автором запрещено. -->
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex, nofollow">
@@ -13,7 +14,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:16px}
+body{overflow-x:clip;font-family:Onest,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;font-size:16px}
 a{color:inherit}img{max-width:100%;display:block}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:#000;font-weight:700;border:0;border-radius:999px;padding:16px 26px;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit;transition:background .2s,transform .2s}
@@ -42,32 +43,46 @@ header.sh{box-shadow:0 6px 24px rgba(0,0,0,.06)}
 .hero{padding:28px 0 24px;position:relative;overflow:hidden}
 .hero .wrap{position:relative}
 .hero h1{font-size:clamp(40px,8.4vw,112px);line-height:1.04;letter-spacing:-.045em;font-weight:800;max-width:11.5em;position:relative;z-index:1}
-/* highlight sits under the letters only, not over the line above */
-/* inline-block box: the highlight covers whole letters and never reaches the line above */
 .hero h1 mark{color:inherit;background:linear-gradient(var(--lime),var(--lime)) 0 0/100% 100% no-repeat;display:inline-block;line-height:.92;padding:.06em .12em .16em;margin:0 -.04em;border-radius:.16em;white-space:nowrap;animation:mk 1s .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes mk{from{background-size:0 100%}}
 .hero p.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:560px;margin:24px 0;position:relative;z-index:1}
 .hero .acts{display:flex;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
-/* ignition: turn the key, the dashboard lights up with the school's facts */
-.ign{display:flex;align-items:center;gap:20px;width:100%;margin:24px 0 0;padding:18px 20px;border:0;border-radius:24px;background:radial-gradient(circle at 20% 30%,#2a2a2a,#0d0d0d 70%);color:#fff;font:inherit;text-align:left;cursor:pointer;position:relative;z-index:2;box-shadow:0 20px 40px rgba(0,0,0,.18)}
-.lock{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,#3a3a3a,#161616 70%);box-shadow:inset 0 0 0 3px #444,inset 0 0 0 8px #1c1c1c,inset 0 0 0 10px #555;display:grid;place-items:center;position:relative}
-.lock::before,.lock::after{position:absolute;font-size:9px;font-weight:700;color:#777;letter-spacing:.06em}
-.lock::before{content:"OFF";top:13px;left:12px}.lock::after{content:"ON";top:13px;right:14px;transition:color .3s}
-.key{width:26px;height:64px;display:block;transform:rotate(-35deg);transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
-.key svg{width:100%;height:100%;fill:var(--lime);filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
-.ign:hover .key{transform:rotate(-25deg)}
-.ign.on .key{transform:rotate(40deg)}.ign.on .lock::after{color:var(--lime)}
-.ind{display:grid;gap:7px;font-size:14px;line-height:1.2}
-.ind i{font-style:normal;color:#5a5a5a;display:flex;align-items:center;gap:10px;transition:color .3s}
-.ind i::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#333;transition:background .3s,box-shadow .3s}
-.ind b{font-weight:800}
-.ign.on .ind i{color:#fff}.ign.on .ind b{color:var(--lime)}
-.ign.on .ind i::before{background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.ign.on .ind i:nth-child(2),.ign.on .ind i:nth-child(2)::before{transition-delay:.12s}
-.ign.on .ind i:nth-child(3),.ign.on .ind i:nth-child(3)::before{transition-delay:.24s}
-.ign.on .ind i:nth-child(4),.ign.on .ind i:nth-child(4)::before{transition-delay:.36s}
-.ign.on .ind i:nth-child(5),.ign.on .ind i:nth-child(5)::before{transition-delay:.48s}
-/* traffic-light package picker */
+.stkb{position:relative;height:300px;margin-top:20px;z-index:2}
+.stk{position:absolute;width:84px;height:84px;padding:0;border:0;background:none;cursor:grab;touch-action:none;perspective:600px;transform:rotate(var(--r));transition:transform .2s,--p .3s;font:inherit;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
+.stk:hover{transform:rotate(var(--r)) scale(1.06)}
+.stk.drag{cursor:grabbing;transform:rotate(0) scale(1.1);transition:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.stk>span{display:block;width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.stk.f>span{transform:rotateY(180deg)}
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.stk{--e:calc(var(--c) - var(--p)*.07)}
+.stk:hover{--p:1}
+.stk .fr,.stk .bk,.stk .peel{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.stk svg{display:block;width:100%;height:100%}
+.stk .peel{filter:brightness(0) invert(.86);transform-origin:0 0}
+.pd .fr{clip-path:polygon(0 0,100% 0,100% calc(var(--e)*100% - 100%),calc(var(--e)*100% - 100%) 100%,0 100%)}
+.pd .peel{clip-path:polygon(100% calc(var(--e)*100% - 100%),100% 100%,calc(var(--e)*100% - 100%) 100%);transform:translate(calc(var(--e)*100%),calc(var(--e)*100%)) matrix(0,-1,-1,0,0,0)}
+.pb .fr{clip-path:polygon(0 0,100% 0,100% calc(var(--e)*100%),0 calc(var(--e)*100%))}
+.pb .peel{clip-path:polygon(0 calc(var(--e)*100%),100% calc(var(--e)*100%),100% 100%,0 100%);transform:translateY(calc(var(--e)*200%)) scaleY(-1)}
+.pr .fr{clip-path:polygon(0 0,calc(var(--e)*100%) 0,calc(var(--e)*100%) 100%,0 100%)}
+.pr .peel{clip-path:polygon(calc(var(--e)*100%) 0,100% 0,100% 100%,calc(var(--e)*100%) 100%);transform:translateX(calc(var(--e)*200%)) scaleX(-1)}
+.stk .bk{transform:rotateY(180deg);background:#000;border-radius:18%;color:#fff;display:grid;place-content:center;text-align:center;font-style:normal;font-size:10px;font-weight:600;line-height:1.15;padding:6px}
+.stk .bk b{display:block;color:var(--lime);font-size:18px;font-weight:800;margin-bottom:2px}
+.stkf{position:absolute;left:0;top:0;width:100%;height:0;z-index:15}
+.stkf .stk{animation:fl 7s ease-in-out infinite}
+.stkf .stk:nth-child(2n){animation-duration:9s;animation-delay:-3s}
+.stkf .stk:nth-child(3n){animation-delay:-5s}
+.stkf .stk.drag{animation-play-state:paused}
+@keyframes fl{50%{translate:0 -14px}}
+.tmap{display:none;background:var(--card);border-radius:var(--r);padding:12px;margin-bottom:12px}
+.tmap svg{display:block;width:100%;height:auto}
+.tmap .riv{fill:none;stroke:#d6e8f7;stroke-width:22;stroke-linecap:round}
+.tmap .pt{cursor:pointer}
+.tmap .pt circle{fill:#fff;stroke:#000;stroke-width:3;transition:fill .2s}
+.tmap .pt:hover circle{fill:var(--lime-s)}
+.tmap .pt.on circle{fill:var(--lime)}
+.tmap .pt text{font-size:17px;font-weight:700;fill:#000;display:none}
+#nav{transition:transform .7s cubic-bezier(.4,0,.2,1)}
+#nav path{fill:#000;stroke:var(--lime);stroke-width:3;stroke-linejoin:round}
 .pick{background:#000;color:#fff;border-radius:var(--r);padding:24px;display:grid;gap:22px}
 .tl{display:flex;gap:10px;background:#1a1a1a;border-radius:999px;padding:10px;justify-self:start;align-self:start}
 .tl i{width:28px;height:28px;border-radius:50%;background:#2e2e2e;transition:background .3s,box-shadow .3s}
@@ -196,224 +211,219 @@ footer b{color:#000;font-size:22px;display:block}
 .mobbar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
 .mobbar .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 @media(min-width:720px){
- .wrap{padding:0 32px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .steps{grid-template-columns:repeat(2,1fr)}
- .team{grid-template-columns:repeat(4,1fr)}
- .bento{grid-template-columns:repeat(2,1fr)}
- .bx.big{grid-row:span 2}
- .docs{grid-template-columns:repeat(2,1fr)}
- .tiles{margin:0 0 20px;padding:4px 0;overflow:visible}
- .ign{width:auto;display:inline-flex}
- .blist{margin:0;padding:2px 0 6px}
+.wrap{padding:0 32px}
+.grid{grid-template-columns:repeat(2,1fr)}
+.steps{grid-template-columns:repeat(2,1fr)}
+.team{grid-template-columns:repeat(4,1fr)}
+.bento{grid-template-columns:repeat(2,1fr)}
+.bx.big{grid-row:span 2}
+.docs{grid-template-columns:repeat(2,1fr)}
+.tiles{margin:0 0 20px;padding:4px 0;overflow:visible}
+.tmap{display:block}.tmap .pt text{display:block}
+.blist{margin:0;padding:2px 0 6px}
 }
 @media(min-width:1024px){
- section{padding:88px 0}
- .hdr nav,.hdr .ph{display:flex}
- .hero{padding:48px 0 32px}
- .ign{position:absolute;right:32px;top:calc(clamp(40px,8.4vw,112px)*3.12 + 60px);margin:0;padding:24px 28px;gap:26px}
- .lock{width:110px;height:110px}.key{width:30px;height:76px}.ind{font-size:15px;gap:9px}
- .pick{grid-template-columns:auto 1fr;padding:44px 52px;gap:52px}
- .tl{flex-direction:column;padding:14px;gap:14px}.tl i{width:46px;height:46px}
- .grid{grid-template-columns:repeat(3,1fr)}
- .steps{grid-template-columns:repeat(4,1fr)}
- .bento{grid-template-columns:1.3fr 1fr 1fr}
- .bw{grid-template-columns:340px 1fr;gap:16px;align-items:start}
- .blist{flex-direction:column;overflow:visible}
- .blist button{padding:14px 20px}
- .blist button[aria-selected=true]::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-12px;border:12px solid transparent;border-left-color:var(--lime);border-right:0}
- .bpanel{padding:36px;position:sticky;top:88px}
- .sch{grid-template-columns:repeat(2,1fr)}
- .cta{grid-template-columns:1.1fr 1fr;padding:56px;align-items:center}
- .foot{grid-template-columns:2fr 1fr 1fr}
- .mobbar{display:none}
- footer{padding-bottom:60px}
- .faqwrap,.docw{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start}
+section{padding:88px 0}
+.hdr nav,.hdr .ph{display:flex}
+.hero{padding:48px 0 32px}
+.stkb{display:none}
+.stk{width:100px;height:100px}.stk .bk{font-size:11px}.stk .bk b{font-size:22px}
+.tmap{padding:20px 28px;margin-bottom:16px}
+.pick{grid-template-columns:auto 1fr;padding:44px 52px;gap:52px}
+.tl{flex-direction:column;padding:14px;gap:14px}.tl i{width:46px;height:46px}
+.grid{grid-template-columns:repeat(3,1fr)}
+.steps{grid-template-columns:repeat(4,1fr)}
+.bento{grid-template-columns:1.3fr 1fr 1fr}
+.bw{grid-template-columns:340px 1fr;gap:16px;align-items:start}
+.blist{flex-direction:column;overflow:visible}
+.blist button{padding:14px 20px}
+.blist button[aria-selected=true]::after{content:"";position:absolute;right:-12px;top:50%;margin-top:-12px;border:12px solid transparent;border-left-color:var(--lime);border-right:0}
+.bpanel{padding:36px;position:sticky;top:88px}
+.sch{grid-template-columns:repeat(2,1fr)}
+.cta{grid-template-columns:1.1fr 1fr;padding:56px;align-items:center}
+.foot{grid-template-columns:2fr 1fr 1fr}
+.mobbar{display:none}
+footer{padding-bottom:60px}
+.faqwrap,.docw{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start}
 }
 </style>
 </head>
 <body>
-<div style="background:#141821;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:5px 12px;text-align:center">Концепт редизайна · не официальный сайт</div>
+<div style="background:#141821;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:5px 12px;text-align:center">Концепт редизайна · не официальный сайт · © Максим Гафаров, 2026</div>
 <header id="hdr"><div class="wrap hdr">
- <a href="#top"><img src="https://glavdor.pro/static/img/logo.svg" alt="Главная дорога, автошкола"></a>
- <nav><a href="#prices">Цены</a><a href="#how">Как учимся</a><a href="#branches">Филиалы</a><a href="#team">Команда</a><a href="#docs">Документы</a><a href="#faq">Вопросы</a></nav>
- <a class="ph" href="tel:+73452575445">+7 3452 575-445</a>
- <a class="btn" href="#signup">Записаться</a>
+<a href="#top"><img src="https://glavdor.pro/static/img/logo.svg" alt="Главная дорога, автошкола"></a>
+<nav><a href="#prices">Цены</a><a href="#how">Как учимся</a><a href="#branches">Филиалы</a><a href="#team">Команда</a><a href="#docs">Документы</a><a href="#faq">Вопросы</a></nav>
+<a class="ph" href="tel:+73452575445">+7 3452 575-445</a>
+<a class="btn" href="#signup">Записаться</a>
 </div><div class="prog" id="prog"></div></header>
-
 <main id="top">
 <section class="hero"><div class="wrap">
- <span class="tag rv">ТОП-20 автошкол РФ по версии Союза автошкол России</span>
- <h1 class="rv" style="margin-top:18px">Автошкола, где&nbsp;заботятся, чтобы вы <mark>сдали экзамен</mark></h1>
- <p class="lead rv">Права категорий A, B, C, D, E в Тюмени. 9 филиалов по городу, теория онлайн или в классе, рассрочка на весь период обучения.</p>
- <div class="acts rv"><a class="btn" href="#signup">Записаться на обучение <span class="ar">→</span></a><a class="btn ghost" href="#pick">Подобрать пакет</a></div>
- <button class="ign" id="ign" type="button" aria-pressed="false" aria-label="Повернуть ключ: факты об автошколе">
-  <span class="lock"><span class="key"><svg viewBox="0 0 40 100" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="6" fill="#111"/><path d="M15 36h10v54l-5 8-5-8z"/><path d="M25 58h6v6h-6zm0 12h4v6h-4z"/></svg></span></span>
-  <span class="ind"><i><span><b>ТОП-20</b> автошкол России</span></i><i><span><b>9</b> филиалов в Тюмени</span></i><i><span><b>2–2,5</b> месяца до прав</span></i><i><span><b>A–E</b> все категории</span></i><i><span>Рассрочка на всё обучение</span></i></span>
- </button>
-
- <div class="bento">
-  <div class="bx big rv"><span class="tag" style="color:#000">по версии Союза автошкол России</span><h3 style="margin-top:16px">Главная дорога входит в ТОП-20 автошкол РФ</h3><p>Подтверждено комплексной проверкой педагогического состава и анонимным опросом курсантов.</p>
-   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v6h10v6c0 8-6 14-13 15-2 5-5 8-9 9v7h9v5H21v-5h9v-7c-4-1-7-4-9-9C14 32 8 26 8 18v-6h10V6zm-5 11v1c0 5 3 9 7 10-1-3-2-7-2-11h-5zm38 0h-5c0 4-1 8-2 11 4-1 7-5 7-10v-1zM17 57h30v5H17z"/></svg></div>
-  <div class="bx rv"><h3>Самый высокий процент сдачи экзаменов в Тюмени</h3>
-   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14c8-6 32-6 40 0l-3 9H15l-3-9zm5 11h30v4c0 9-7 16-15 16s-15-7-15-16v-4zm-9 33c2-8 9-12 15-12l9 7 9-7c6 0 13 4 15 12H8z"/><circle cx="32" cy="16" r="3" fill="#fff"/></svg></div>
-  <div class="bx rv"><h3>Главную дорогу рекомендует 2ГИС</h3>
-   <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Onest,sans-serif" font-size="38" font-weight="800" fill="#fff">2</text></svg></div>
-  <div class="bx rv"><span class="num">9</span><h3 style="font-size:22px">филиалов по городу</h3><p>от Республики до Московского тракта</p>
-   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c-11 0-20 9-20 20 0 15 20 36 20 36s20-21 20-36C52 13 43 4 32 4zm0 28a8 8 0 110-16 8 8 0 010 16z"/></svg></div>
-  <div class="bx rv"><span class="num">2–2,5</span><h3 style="font-size:22px">месяца в среднем</h3><p>При желании — за 1,5 месяца</p>
-   <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 100 56 28 28 0 000-56zm3 30H29V14h6v14h12v6z"/></svg></div>
- </div>
+<span class="tag rv">ТОП-20 автошкол РФ по версии Союза автошкол России</span>
+<h1 class="rv" style="margin-top:18px">Автошкола, где&nbsp;заботятся, чтобы вы <mark>сдали экзамен</mark></h1>
+<p class="lead rv">Права категорий A, B, C, D, E в Тюмени. 9 филиалов по городу, теория онлайн или в классе, рассрочка на весь период обучения.</p>
+<div class="acts rv"><a class="btn" href="#signup">Записаться на обучение <span class="ar">→</span></a><a class="btn ghost" href="#pick">Подобрать пакет</a></div>
+<div class="stkb" id="stk">
+<button class="stk pb" type="button" style="left:2%;top:0%;--r:-8deg;--c:0.82" aria-label="Знак: ТОП-20 автошкол России"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/></svg></i><i class="bk"><b>ТОП-20</b>автошкол России</i></span></button>
+<button class="stk pb" type="button" style="left:28%;top:4%;--r:6deg;--c:0.72" aria-label="Знак: 9 филиалов в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 16h80L50 88z" fill="#fff" stroke="#d6001c" stroke-width="10" stroke-linejoin="round"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 16h80L50 88z" fill="#fff" stroke="#d6001c" stroke-width="10" stroke-linejoin="round"/></svg></i><i class="bk"><b>9</b>филиалов в Тюмени</i></span></button>
+<button class="stk pd" type="button" style="left:54%;top:0%;--r:-4deg;--c:1.56" aria-label="Знак: % сдачи самый высокий в Тюмени"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h40l26 26v40L70 96H30L4 70V30z" fill="#d6001c" stroke="#fff" stroke-width="4"/><text x="50" y="59" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="25" fill="#fff">STOP</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M30 4h40l26 26v40L70 96H30L4 70V30z" fill="#d6001c" stroke="#fff" stroke-width="4"/><text x="50" y="59" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="25" fill="#fff">STOP</text></svg></i><i class="bk"><b>% сдачи</b>самый высокий в Тюмени</i></span></button>
+<button class="stk pd" type="button" style="left:78%;top:4%;--r:10deg;--c:1.5" aria-label="Знак: 2–2,5 месяца до прав"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d6001c" stroke-width="10"/><text x="50" y="62" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="34" fill="#111">60</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="#fff" stroke="#d6001c" stroke-width="10"/><text x="50" y="62" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="34" fill="#111">60</text></svg></i><i class="bk"><b>2–2,5</b>месяца до прав</i></span></button>
+<button class="stk pd" type="button" style="left:10%;top:36%;--r:-10deg;--c:1.66" aria-label="Знак: A–E все категории"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="62" fill="#fff">P</text></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="12" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><text x="50" y="72" text-anchor="middle" font-weight="800" font-family="Arial,sans-serif" font-size="62" fill="#fff">P</text></svg></i><i class="bk"><b>A–E</b>все категории</i></span></button>
+<button class="stk pd" type="button" style="left:38%;top:38%;--r:8deg;--c:1.5" aria-label="Знак: −3 000 ₽ спеццена на пакеты B"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d6001c" stroke="#fff" stroke-width="3"/><rect x="18" y="41" width="64" height="18" fill="#fff"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#d6001c" stroke="#fff" stroke-width="3"/><rect x="18" y="41" width="64" height="18" fill="#fff"/></svg></i><i class="bk"><b>−3 000 ₽</b>спеццена на пакеты B</i></span></button>
+<button class="stk pd" type="button" style="left:66%;top:34%;--r:-6deg;--c:1.5" aria-label="Знак: Онлайн или теория в классе"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M50 18 70 42H57v40H43V42H30z" fill="#fff"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#1d5fc4" stroke="#fff" stroke-width="3"/><path d="M50 18 70 42H57v40H43V42H30z" fill="#fff"/></svg></i><i class="bk"><b>Онлайн</b>или теория в классе</i></span></button>
+<button class="stk pd" type="button" style="left:0%;top:70%;--r:7deg;--c:1.62" aria-label="Знак: Рассрочка на весь период обучения"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 86H6z" fill="#fff" stroke="#d6001c" stroke-width="9" stroke-linejoin="round"/><path d="M42 76V58q0-12 12-12h6" fill="none" stroke="#111" stroke-width="7"/><path d="M58 36 70 46 58 56z" fill="#111"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 86H6z" fill="#fff" stroke="#d6001c" stroke-width="9" stroke-linejoin="round"/><path d="M42 76V58q0-12 12-12h6" fill="none" stroke="#111" stroke-width="7"/><path d="M58 36 70 46 58 56z" fill="#111"/></svg></i><i class="bk"><b>Рассрочка</b>на весь период обучения</i></span></button>
+<button class="stk pd" type="button" style="left:26%;top:68%;--r:-9deg;--c:1.66" aria-label="Знак: Без очереди на экзамен в пакете «Премиум»"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><rect x="44" y="36" width="12" height="46" fill="#fff"/><rect x="26" y="24" width="48" height="12" fill="#d6001c"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="6" y="6" width="88" height="88" rx="10" fill="#1d5fc4" stroke="#fff" stroke-width="4"/><rect x="44" y="36" width="12" height="46" fill="#fff"/><rect x="26" y="24" width="48" height="12" fill="#d6001c"/></svg></i><i class="bk"><b>Без очереди</b>на экзамен в пакете «Премиум»</i></span></button>
+<button class="stk pb" type="button" style="left:52%;top:72%;--r:5deg;--c:0.82" aria-label="Знак: 1,5 мес. если учиться ускоренно"><span><i class="fr"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/><path d="M30 62 62 30M36 70 70 36M46 76 76 46" stroke="#222" stroke-width="3"/></svg></i><i class="peel"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="17" y="17" width="66" height="66" rx="6" transform="rotate(45 50 50)" fill="#fff" stroke="#222" stroke-width="2"/><rect x="31" y="31" width="38" height="38" rx="3" transform="rotate(45 50 50)" fill="#ffd200" stroke="#222" stroke-width="1.5"/><path d="M30 62 62 30M36 70 70 36M46 76 76 46" stroke="#222" stroke-width="3"/></svg></i><i class="bk"><b>1,5 мес.</b>если учиться ускоренно</i></span></button>
+</div>
+<div class="bento">
+<div class="bx big rv"><span class="tag" style="color:#000">по версии Союза автошкол России</span><h3 style="margin-top:16px">Главная дорога входит в ТОП-20 автошкол РФ</h3><p>Подтверждено комплексной проверкой педагогического состава и анонимным опросом курсантов.</p>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 6h28v6h10v6c0 8-6 14-13 15-2 5-5 8-9 9v7h9v5H21v-5h9v-7c-4-1-7-4-9-9C14 32 8 26 8 18v-6h10V6zm-5 11v1c0 5 3 9 7 10-1-3-2-7-2-11h-5zm38 0h-5c0 4-1 8-2 11 4-1 7-5 7-10v-1zM17 57h30v5H17z"/></svg></div>
+<div class="bx rv"><h3>Самый высокий процент сдачи экзаменов в Тюмени</h3>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 14c8-6 32-6 40 0l-3 9H15l-3-9zm5 11h30v4c0 9-7 16-15 16s-15-7-15-16v-4zm-9 33c2-8 9-12 15-12l9 7 9-7c6 0 13 4 15 12H8z"/><circle cx="32" cy="16" r="3" fill="#fff"/></svg></div>
+<div class="bx rv"><h3>Главную дорогу рекомендует 2ГИС</h3>
+<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><text x="32" y="45" text-anchor="middle" font-family="Onest,sans-serif" font-size="38" font-weight="800" fill="#fff">2</text></svg></div>
+<div class="bx rv"><span class="num">9</span><h3 style="font-size:22px">филиалов по городу</h3><p>от Республики до Московского тракта</p>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c-11 0-20 9-20 20 0 15 20 36 20 36s20-21 20-36C52 13 43 4 32 4zm0 28a8 8 0 110-16 8 8 0 010 16z"/></svg></div>
+<div class="bx rv"><span class="num">2–2,5</span><h3 style="font-size:22px">месяца в среднем</h3><p>При желании — за 1,5 месяца</p>
+<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4a28 28 0 100 56 28 28 0 000-56zm3 30H29V14h6v14h12v6z"/></svg></div>
+</div>
 </div></section>
-
 <section id="pick" style="padding-bottom:0"><div class="wrap">
- <h2 class="rv">Подберём пакет за три шага</h2>
- <div class="pick rv"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><div id="pk" aria-live="polite"></div></div>
+<h2 class="rv">Подберём пакет за три шага</h2>
+<div class="pick rv"><div class="tl" aria-hidden="true"><i></i><i></i><i></i></div><div id="pk" aria-live="polite"></div></div>
 </div></section>
-
 <section id="prices"><div class="wrap">
- <h2 class="rv">Пакеты обучения</h2>
- <div class="tiles rv" role="tablist" aria-label="Категория">
-  <button class="tile" role="tab" data-cat="A" aria-selected="false"><b>A</b><span>мото</span><em>от 7 900 ₽</em></button>
-  <button class="tile" role="tab" data-cat="B" aria-selected="true"><b>B</b><span>легковой</span><em>от 16 500 ₽</em></button>
-  <button class="tile" role="tab" data-cat="C" aria-selected="false"><b>C</b><span>грузовой</span><em>от 22 000 ₽</em></button>
-  <button class="tile" role="tab" data-cat="D" aria-selected="false"><b>D</b><span>автобус</span><em>от 22 000 ₽</em></button>
-  <button class="tile" role="tab" data-cat="E" aria-selected="false"><b>E</b><span>прицеп</span><em>от 22 000 ₽</em></button>
- </div>
-
- <div data-panel="B">
-  <div class="ptitle"><h3>Категория B · 6 пакетов</h3><span>Спеццена — при подписке на группу ВК и оплате наличными администратору</span></div>
-  <div class="grid">
-   <article class="tariff"><h3>Акционный</h3><div class="price">16 500 ₽</div><div class="spec">Спеццена <b>13 500 ₽</b></div>
-    <div class="kpi"><div><b>24 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div>
-    <ul><li>Полный курс теории</li><li>Скидка на медсправку</li><li>Рассрочка на период обучения</li></ul><a class="btn" href="#signup" data-pick="B · Акционный">Выбрать</a></article>
-   <article class="tariff"><h3>Ускоренный</h3><div class="price">20 500 ₽</div><div class="spec">Спеццена <b>17 500 ₽</b></div>
-    <div class="kpi"><div><b>40 ч</b><span>практики</span></div><div><b>2</b><span>выхода на экзамен</span></div></div>
-    <ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · Ускоренный">Выбрать</a></article>
-   <article class="tariff hit"><span class="tag badge" style="color:#000">Популярный</span><h3>Базовый</h3><div class="price">24 500 ₽</div><div class="spec">Спеццена <b>21 500 ₽</b></div>
-    <div class="kpi"><div><b>56 ч</b><span>практики</span></div><div><b>3</b><span>выхода на экзамен</span></div></div>
-    <ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · Базовый">Выбрать</a></article>
-   <article class="tariff"><h3>С нуля!</h3><div class="price">33 500 ₽</div><div class="spec">Спеццена <b>30 500 ₽</b></div>
-    <div class="kpi"><div><b>64 ч</b><span>практики</span></div><div><b>3</b><span>выхода на экзамен</span></div></div>
-    <ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · С нуля!">Выбрать</a></article>
-   <article class="tariff"><h3>Ты точно сдашь!</h3><div class="price">42 500 ₽</div><div class="spec">Спеццена <b>39 500 ₽</b></div>
-    <div class="kpi"><div><b>78 ч</b><span>практики</span></div><div><b>4</b><span>выхода на экзамен</span></div></div>
-    <ul><li>Литература в подарок</li><li>Видеоанализ экзаменационных маршрутов</li><li>Поддержка на экзаменах ГИБДД</li></ul><a class="btn" href="#signup" data-pick="B · Ты точно сдашь!">Выбрать</a></article>
-   <article class="tariff"><h3>Премиум</h3><div class="price">52 500 ₽</div><div class="spec">Спеццена <b>49 500 ₽</b></div>
-    <div class="kpi"><div><b>56 ч</b><span>практики</span></div><div><b>∞</b><span>все пересдачи бесплатно</span></div></div>
-    <ul><li>Выход на экзамен без очереди</li><li>Видеоанализ маршрутов, литература</li><li>Рассрочка на весь период</li></ul><a class="btn" href="#signup" data-pick="B · Премиум">Выбрать</a></article>
-  </div>
-  <p class="note">Индивидуальная теория — +12 500 ₽ к любому пакету. Отдельно оплачиваются медосмотр, госпошлина и, по желанию, литература.</p>
- </div>
-
- <div data-panel="A" hidden>
-  <div class="ptitle"><h3>Категория A · мотоцикл</h3><span>Цена со скидкой</span></div>
-  <div class="grid">
-   <article class="tariff"><h3>Акционный</h3><div class="price">7 900 ₽</div><div class="spec">вместо 10 900 ₽</div><div class="kpi"><div><b>12 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="A · Акционный">Выбрать</a></article>
-   <article class="tariff hit"><h3>Стандарт</h3><div class="price">9 900 ₽</div><div class="spec">вместо 12 900 ₽</div><div class="kpi"><div><b>18 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="A · Стандарт">Выбрать</a></article>
-  </div>
- </div>
- <div data-panel="C" hidden>
-  <div class="ptitle"><h3>Категория C · грузовой</h3><span>Цена со скидкой</span></div>
-  <div class="grid">
-   <article class="tariff"><h3>Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>4</b><span>практических занятия</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="C · Акционный">Выбрать</a></article>
-   <article class="tariff hit"><h3>Стандарт</h3><div class="price">34 000 ₽</div><div class="spec">вместо 37 000 ₽</div><div class="kpi"><div><b>8</b><span>практических занятий</span></div><div><b>2</b><span>выхода на экзамен</span></div></div><a class="btn" href="#signup" data-pick="C · Стандарт">Выбрать</a></article>
-  </div>
- </div>
- <div data-panel="D" hidden>
-  <div class="ptitle"><h3>Категория D · автобус</h3><span>Цена со скидкой</span></div>
-  <div class="grid">
-   <article class="tariff"><h3>Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>16 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="D · Акционный">Выбрать</a></article>
-   <article class="tariff hit"><h3>Стандарт</h3><div class="price">31 500 ₽</div><div class="spec">вместо 34 500 ₽</div><div class="kpi"><div><b>32 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="D · Стандарт">Выбрать</a></article>
-  </div>
- </div>
- <div data-panel="E" hidden>
-  <div class="ptitle"><h3>Категория E · с прицепом</h3><span>Цена со скидкой</span></div>
-  <div class="grid">
-   <article class="tariff"><h3>CE · Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>12 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="CE · Акционный">Выбрать</a></article>
-   <article class="tariff hit"><h3>CE · Стандарт</h3><div class="price">38 500 ₽</div><div class="spec">вместо 41 500 ₽</div><div class="kpi"><div><b>32 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="CE · Стандарт">Выбрать</a></article>
-   <article class="tariff"><h3>BE · Стандарт</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>16 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="BE · Стандарт">Выбрать</a></article>
-  </div>
- </div>
- <div class="incl" id="incl" hidden><b>Во все пакеты входит:</b> полный курс теории, первоначальный взнос 1000 ₽, скидка на медсправку, сопровождение на экзаменах ГИБДД, рассрочка. Спеццена — при подписке на группу ВК и оплате наличными у администратора.</div>
- <p class="note">Цены на сайте не являются публичной офертой.</p>
+<h2 class="rv">Пакеты обучения</h2>
+<div class="tiles rv" role="tablist" aria-label="Категория">
+<button class="tile" role="tab" data-cat="A" aria-selected="false"><b>A</b><span>мото</span><em>от 7 900 ₽</em></button>
+<button class="tile" role="tab" data-cat="B" aria-selected="true"><b>B</b><span>легковой</span><em>от 16 500 ₽</em></button>
+<button class="tile" role="tab" data-cat="C" aria-selected="false"><b>C</b><span>грузовой</span><em>от 22 000 ₽</em></button>
+<button class="tile" role="tab" data-cat="D" aria-selected="false"><b>D</b><span>автобус</span><em>от 22 000 ₽</em></button>
+<button class="tile" role="tab" data-cat="E" aria-selected="false"><b>E</b><span>прицеп</span><em>от 22 000 ₽</em></button>
+</div>
+<div data-panel="B">
+<div class="ptitle"><h3>Категория B · 6 пакетов</h3><span>Спеццена — при подписке на группу ВК и оплате наличными администратору</span></div>
+<div class="grid">
+<article class="tariff"><h3>Акционный</h3><div class="price">16 500 ₽</div><div class="spec">Спеццена <b>13 500 ₽</b></div>
+<div class="kpi"><div><b>24 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div>
+<ul><li>Полный курс теории</li><li>Скидка на медсправку</li><li>Рассрочка на период обучения</li></ul><a class="btn" href="#signup" data-pick="B · Акционный">Выбрать</a></article>
+<article class="tariff"><h3>Ускоренный</h3><div class="price">20 500 ₽</div><div class="spec">Спеццена <b>17 500 ₽</b></div>
+<div class="kpi"><div><b>40 ч</b><span>практики</span></div><div><b>2</b><span>выхода на экзамен</span></div></div>
+<ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · Ускоренный">Выбрать</a></article>
+<article class="tariff hit"><span class="tag badge" style="color:#000">Популярный</span><h3>Базовый</h3><div class="price">24 500 ₽</div><div class="spec">Спеццена <b>21 500 ₽</b></div>
+<div class="kpi"><div><b>56 ч</b><span>практики</span></div><div><b>3</b><span>выхода на экзамен</span></div></div>
+<ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · Базовый">Выбрать</a></article>
+<article class="tariff"><h3>С нуля!</h3><div class="price">33 500 ₽</div><div class="spec">Спеццена <b>30 500 ₽</b></div>
+<div class="kpi"><div><b>64 ч</b><span>практики</span></div><div><b>3</b><span>выхода на экзамен</span></div></div>
+<ul><li>Полный курс теории</li><li>Организация экзамена ГИБДД</li><li>Скидка на медсправку, рассрочка</li></ul><a class="btn" href="#signup" data-pick="B · С нуля!">Выбрать</a></article>
+<article class="tariff"><h3>Ты точно сдашь!</h3><div class="price">42 500 ₽</div><div class="spec">Спеццена <b>39 500 ₽</b></div>
+<div class="kpi"><div><b>78 ч</b><span>практики</span></div><div><b>4</b><span>выхода на экзамен</span></div></div>
+<ul><li>Литература в подарок</li><li>Видеоанализ экзаменационных маршрутов</li><li>Поддержка на экзаменах ГИБДД</li></ul><a class="btn" href="#signup" data-pick="B · Ты точно сдашь!">Выбрать</a></article>
+<article class="tariff"><h3>Премиум</h3><div class="price">52 500 ₽</div><div class="spec">Спеццена <b>49 500 ₽</b></div>
+<div class="kpi"><div><b>56 ч</b><span>практики</span></div><div><b>∞</b><span>все пересдачи бесплатно</span></div></div>
+<ul><li>Выход на экзамен без очереди</li><li>Видеоанализ маршрутов, литература</li><li>Рассрочка на весь период</li></ul><a class="btn" href="#signup" data-pick="B · Премиум">Выбрать</a></article>
+</div>
+<p class="note">Индивидуальная теория — +12 500 ₽ к любому пакету. Отдельно оплачиваются медосмотр, госпошлина и, по желанию, литература.</p>
+</div>
+<div data-panel="A" hidden>
+<div class="ptitle"><h3>Категория A · мотоцикл</h3><span>Цена со скидкой</span></div>
+<div class="grid">
+<article class="tariff"><h3>Акционный</h3><div class="price">7 900 ₽</div><div class="spec">вместо 10 900 ₽</div><div class="kpi"><div><b>12 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="A · Акционный">Выбрать</a></article>
+<article class="tariff hit"><h3>Стандарт</h3><div class="price">9 900 ₽</div><div class="spec">вместо 12 900 ₽</div><div class="kpi"><div><b>18 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="A · Стандарт">Выбрать</a></article>
+</div>
+</div>
+<div data-panel="C" hidden>
+<div class="ptitle"><h3>Категория C · грузовой</h3><span>Цена со скидкой</span></div>
+<div class="grid">
+<article class="tariff"><h3>Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>4</b><span>практических занятия</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="C · Акционный">Выбрать</a></article>
+<article class="tariff hit"><h3>Стандарт</h3><div class="price">34 000 ₽</div><div class="spec">вместо 37 000 ₽</div><div class="kpi"><div><b>8</b><span>практических занятий</span></div><div><b>2</b><span>выхода на экзамен</span></div></div><a class="btn" href="#signup" data-pick="C · Стандарт">Выбрать</a></article>
+</div>
+</div>
+<div data-panel="D" hidden>
+<div class="ptitle"><h3>Категория D · автобус</h3><span>Цена со скидкой</span></div>
+<div class="grid">
+<article class="tariff"><h3>Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>16 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="D · Акционный">Выбрать</a></article>
+<article class="tariff hit"><h3>Стандарт</h3><div class="price">31 500 ₽</div><div class="spec">вместо 34 500 ₽</div><div class="kpi"><div><b>32 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="D · Стандарт">Выбрать</a></article>
+</div>
+</div>
+<div data-panel="E" hidden>
+<div class="ptitle"><h3>Категория E · с прицепом</h3><span>Цена со скидкой</span></div>
+<div class="grid">
+<article class="tariff"><h3>CE · Акционный</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>12 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="CE · Акционный">Выбрать</a></article>
+<article class="tariff hit"><h3>CE · Стандарт</h3><div class="price">38 500 ₽</div><div class="spec">вместо 41 500 ₽</div><div class="kpi"><div><b>32 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="CE · Стандарт">Выбрать</a></article>
+<article class="tariff"><h3>BE · Стандарт</h3><div class="price">22 000 ₽</div><div class="spec">вместо 25 000 ₽</div><div class="kpi"><div><b>16 ч</b><span>практики</span></div><div><b>1</b><span>выход на экзамен</span></div></div><a class="btn" href="#signup" data-pick="BE · Стандарт">Выбрать</a></article>
+</div>
+</div>
+<div class="incl" id="incl" hidden><b>Во все пакеты входит:</b> полный курс теории, первоначальный взнос 1000 ₽, скидка на медсправку, сопровождение на экзаменах ГИБДД, рассрочка. Спеццена — при подписке на группу ВК и оплате наличными у администратора.</div>
+<p class="note">Цены на сайте не являются публичной офертой.</p>
 </div></section>
-
 <section id="how"><div class="wrap">
- <h2 class="rv">Как проходит обучение</h2>
- <div class="steps">
-  <div class="step rv"><h3>Обратитесь к нам</h3><p>Оставьте заявку на сайте или позвоните администратору. Можно прийти лично в один из филиалов.</p></div>
-  <div class="step rv"><h3>Теория и практика</h3><p>Теорию можно проходить онлайн или в учебных классах. На вождение записываетесь в приложении автошколы.</p></div>
-  <div class="step rv"><h3>Свидетельство</h3><p>После сдачи внутренних экзаменов получаете свидетельство из автошколы.</p></div>
-  <div class="step rv"><h3>Экзамены в ГИБДД</h3><p>В старших пакетах — поддержка на экзамене и видеоанализ экзаменационных маршрутов.</p></div>
- </div>
+<h2 class="rv">Как проходит обучение</h2>
+<div class="steps">
+<div class="step rv"><h3>Обратитесь к нам</h3><p>Оставьте заявку на сайте или позвоните администратору. Можно прийти лично в один из филиалов.</p></div>
+<div class="step rv"><h3>Теория и практика</h3><p>Теорию можно проходить онлайн или в учебных классах. На вождение записываетесь в приложении автошколы.</p></div>
+<div class="step rv"><h3>Свидетельство</h3><p>После сдачи внутренних экзаменов получаете свидетельство из автошколы.</p></div>
+<div class="step rv"><h3>Экзамены в ГИБДД</h3><p>В старших пакетах — поддержка на экзамене и видеоанализ экзаменационных маршрутов.</p></div>
+</div>
 </div></section>
-
 <section id="branches"><div class="wrap">
- <h2 class="rv">Расписание и адреса филиалов<span class="sm">Ближайшие группы теории, телефон и маршрут для каждого филиала.</span></h2>
- <div class="bw rv">
-  <div class="blist" id="blist" role="tablist" aria-label="Филиалы"></div>
-  <div class="bpanel" id="bpanel" role="tabpanel"></div>
- </div>
+<h2 class="rv">Расписание и адреса филиалов<span class="sm">Ближайшие группы теории, телефон и маршрут для каждого филиала.</span></h2>
+<div class="tmap rv"><svg id="tmap" viewBox="0 0 800 320" role="group" aria-label="Филиалы на схеме Тюмени"></svg></div>
+<div class="bw rv">
+<div class="blist" id="blist" role="tablist" aria-label="Филиалы"></div>
+<div class="bpanel" id="bpanel" role="tabpanel"></div>
+</div>
 </div></section>
-
 <section id="team"><div class="wrap">
- <h2 class="rv">Команда</h2>
- <div class="team">
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-2.jpg)"></div></div><div class="t"><h3>Анатолий Писцов</h3><p>Старший преподаватель теории</p><span class="chip">Лучший преподаватель ПДД России 2020</span></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-1.jpg)"></div></div><div class="t"><h3>Максим Долматов</h3><p>Директор по учебной части, преподаватель теории</p></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-3.jpg)"></div></div><div class="t"><h3>Дмитрий Журов</h3><p>Заместитель директора по учебной части</p></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/11.png)"></div></div><div class="t"><h3>Александр Исаков</h3><p>Инструктор · Renault Logan, МКПП</p><span class="chip">стаж 28 лет</span></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/8.png)"></div></div><div class="t"><h3>Евгений Набоков</h3><p>Инструктор · Hyundai Getz, МКПП</p><span class="chip">стаж 11 лет</span></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/7.png)"></div></div><div class="t"><h3>Акпан Валиханов</h3><p>Инструктор · Kia Rio, АКПП</p><span class="chip">стаж 9 лет</span></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-8.jpg)"></div></div><div class="t"><h3>Артём Григорьев</h3><p>Преподаватель</p></div></div>
-  <div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-9.jpg)"></div></div><div class="t"><h3>Иван Чекмарев</h3><p>Преподаватель</p></div></div>
- </div>
- <p class="note">Инструктора можно сменить во время обучения — через администратора филиала.</p>
+<h2 class="rv">Команда</h2>
+<div class="team">
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-2.jpg)"></div></div><div class="t"><h3>Анатолий Писцов</h3><p>Старший преподаватель теории</p><span class="chip">Лучший преподаватель ПДД России 2020</span></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-1.jpg)"></div></div><div class="t"><h3>Максим Долматов</h3><p>Директор по учебной части, преподаватель теории</p></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-3.jpg)"></div></div><div class="t"><h3>Дмитрий Журов</h3><p>Заместитель директора по учебной части</p></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/11.png)"></div></div><div class="t"><h3>Александр Исаков</h3><p>Инструктор · Renault Logan, МКПП</p><span class="chip">стаж 28 лет</span></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/8.png)"></div></div><div class="t"><h3>Евгений Набоков</h3><p>Инструктор · Hyundai Getz, МКПП</p><span class="chip">стаж 11 лет</span></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/img/instr/7.png)"></div></div><div class="t"><h3>Акпан Валиханов</h3><p>Инструктор · Kia Rio, АКПП</p><span class="chip">стаж 9 лет</span></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-8.jpg)"></div></div><div class="t"><h3>Артём Григорьев</h3><p>Преподаватель</p></div></div>
+<div class="p rv"><div class="phw"><div class="ph" style="background-image:url(https://glavdor.pro/static/img/team-9.jpg)"></div></div><div class="t"><h3>Иван Чекмарев</h3><p>Преподаватель</p></div></div>
+</div>
+<p class="note">Инструктора можно сменить во время обучения — через администратора филиала.</p>
 </div></section>
-
 <section id="docs"><div class="wrap docw">
- <h2 class="rv">Документы</h2>
- <div class="docs" id="docsList"></div>
+<h2 class="rv">Документы</h2>
+<div class="docs" id="docsList"></div>
 </div></section>
-
 <section id="faq"><div class="wrap faqwrap">
- <h2 class="rv">Частые вопросы</h2>
- <div class="rv">
-  <details open><summary>Какие документы нужны для поступления?</summary><p>Паспорт и СНИЛС. Несовершеннолетним — дополнительно свидетельство о рождении, паспорт родителя и присутствие родителя (или нотариальное согласие). Иностранным гражданам — паспорт, его нотариальный перевод и СНИЛС при наличии.</p></details>
-  <details><summary>Сколько длится обучение?</summary><p>В среднем 2–2,5 месяца, при желании — за 1,5 месяца. Срок зависит от того, как часто вы записываетесь на вождение.</p></details>
-  <details><summary>Что с медицинской справкой?</summary><p>Справку нужно принести на первое занятие по теории: без неё не допустят к практике и не зарегистрируют документы в ГИБДД. После договора даём скидку на медкомиссию.</p></details>
-  <details><summary>Как записаться на вождение?</summary><p>Через личный кабинет в приложении автошколы.</p></details>
-  <details><summary>Нужно ли платить инструктору отдельно?</summary><p>Нет, занятия входят в пакет. Если часов не хватило, дополнительные оформляются в любом филиале или дистанционно.</p></details>
-  <details><summary>Какие есть дополнительные расходы?</summary><p>Медосмотр в медцентре, госпошлина за водительское удостоверение и, по желанию, пакет учебной литературы.</p></details>
- </div>
+<h2 class="rv">Частые вопросы</h2>
+<div class="rv">
+<details open><summary>Какие документы нужны для поступления?</summary><p>Паспорт и СНИЛС. Несовершеннолетним — дополнительно свидетельство о рождении, паспорт родителя и присутствие родителя (или нотариальное согласие). Иностранным гражданам — паспорт, его нотариальный перевод и СНИЛС при наличии.</p></details>
+<details><summary>Сколько длится обучение?</summary><p>В среднем 2–2,5 месяца, при желании — за 1,5 месяца. Срок зависит от того, как часто вы записываетесь на вождение.</p></details>
+<details><summary>Что с медицинской справкой?</summary><p>Справку нужно принести на первое занятие по теории: без неё не допустят к практике и не зарегистрируют документы в ГИБДД. После договора даём скидку на медкомиссию.</p></details>
+<details><summary>Как записаться на вождение?</summary><p>Через личный кабинет в приложении автошколы.</p></details>
+<details><summary>Нужно ли платить инструктору отдельно?</summary><p>Нет, занятия входят в пакет. Если часов не хватило, дополнительные оформляются в любом филиале или дистанционно.</p></details>
+<details><summary>Какие есть дополнительные расходы?</summary><p>Медосмотр в медцентре, госпошлина за водительское удостоверение и, по желанию, пакет учебной литературы.</p></details>
+</div>
 </div></section>
-
 <section id="signup"><div class="wrap">
- <div class="cta rv">
-  <div><h2>Хочу учиться в Главной дороге</h2><p>Оставьте телефон — администратор перезвонит, подберёт пакет и ближайшую группу.</p></div>
-  <form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
-   <input required placeholder="Имя" autocomplete="name">
-   <input required type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
-   <select id="fpack" aria-label="Пакет"><option>Пакет — подберём вместе</option></select>
-   <select id="fbr" aria-label="Филиал"><option>Филиал — любой</option></select>
-   <button class="btn dark">Записаться <span class="ar">→</span></button>
-   <small>Нажимая на кнопку, вы соглашаетесь на обработку персональных данных</small>
-  </form>
-  <div class="ok">Демо-версия: заявка никуда не отправлена. На рабочем сайте здесь будет «Принято, мы вам перезвоним».</div>
- </div>
+<div class="cta rv">
+<div><h2>Хочу учиться в Главной дороге</h2><p>Оставьте телефон — администратор перезвонит, подберёт пакет и ближайшую группу.</p></div>
+<form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
+<input required placeholder="Имя" autocomplete="name">
+<input required type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+<select id="fpack" aria-label="Пакет"><option>Пакет — подберём вместе</option></select>
+<select id="fbr" aria-label="Филиал"><option>Филиал — любой</option></select>
+<button class="btn dark">Записаться <span class="ar">→</span></button>
+<small>Нажимая на кнопку, вы соглашаетесь на обработку персональных данных</small>
+</form>
+<div class="ok">Демо-версия: заявка никуда не отправлена. На рабочем сайте здесь будет «Принято, мы вам перезвоним».</div>
+</div>
 </div></section>
 </main>
-
 <footer><div class="wrap foot">
- <div><b>Главная дорога</b>ООО «Главная дорога», Тюмень. Цены на сайте не являются публичной офертой (ст. 437 ГК РФ). <a href="https://glavdor.pro/soo.html">Сведения об организации</a></div>
- <div><a href="tel:+73452575445"><b>+7 3452 575-445</b></a>Администратор: <a href="tel:+73452547503">+7 3452 54-75-03</a></div>
- <div><a href="mailto:glavdorauto@yandex.ru">glavdorauto@yandex.ru</a></div>
+<div><b>Главная дорога</b>ООО «Главная дорога», Тюмень. Цены на сайте не являются публичной офертой (ст. 437 ГК РФ). <a href="https://glavdor.pro/soo.html">Сведения об организации</a></div>
+<div><a href="tel:+73452575445"><b>+7 3452 575-445</b></a>Администратор: <a href="tel:+73452547503">+7 3452 54-75-03</a></div>
+<div><a href="mailto:glavdorauto@yandex.ru">glavdorauto@yandex.ru</a></div>
 </div></footer>
 <div class="mobbar"><a class="btn dark" href="tel:+73452575445">Позвонить</a><a class="btn" href="#signup">Записаться</a></div>
-
 <script>
-// Branch schedules copied from glavdor.pro home page (2026-12-05): [name, phone, 2gis, yandex, page, "date|days|time"...]
 const BR=[
 ["Республики, 94 к.1, оф. 301","39-45-13","https://go.2gis.com/el666","https://yandex.ru/maps/-/CCU7BBeW-A","https://glavdor.pro/respubliki94.html",["27.11.2026|Пт|18:00-20:30","10.12.2026|Вт, Чт|19:30-21:00","13.01.2027|Ср|18:00-20:30"]],
 ["Артамонова, 9","42-52-87","https://go.2gis.com/wvv9wv","https://yandex.ru/maps/-/CCU7BBBWXD","https://glavdor.pro/avtoshkola-mikroraiony.html",["24.11.2026|Вт, Чт|18:00-19:30","05.12.2026|Сб|10:00-12:00","11.12.2026|Пт|18:00-20:00"]],
@@ -430,48 +440,65 @@ const parse=s=>{const[d,m,y]=s.split('.').map(Number);return new Date(y,m-1,d)};
 function groups(rows){const g=rows.map(r=>{const[d,w,t]=r.split('|');return{dt:parse(d),w,t}}).sort((a,b)=>a.dt-b.dt);const nx=g.find(x=>x.dt>=today);g.forEach(x=>x.cls=x.dt<today?'past':x===nx?'next':'');return{g,nx}}
 const bl=document.getElementById('blist'),bp=document.getElementById('bpanel');
 bl.innerHTML=BR.map((b,i)=>{const{nx}=groups(b[5]);return`<button role="tab" aria-selected="${!i}" data-i="${i}">${b[0]}<small>${nx?'старт '+nx.dt.getDate()+' '+MON[nx.dt.getMonth()]:'старт — у администратора'}</small></button>`}).join('');
-function showBr(i){const b=BR[i],{g}=groups(b[5]);bl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.i==i));
- const ya=b[3]||'https://yandex.ru/maps/?text='+encodeURIComponent('Тюмень, '+b[0]);
- bp.innerHTML=`<h3>${b[0]}</h3><div class="bact"><a class="tel" href="tel:+73452${b[1].replace(/\D/g,'')}">☎ ${b[1]}</a><a href="${ya}" target="_blank" rel="noopener">Яндекс Карты ↗</a>${b[2]?`<a href="${b[2]}" target="_blank" rel="noopener">2ГИС ↗</a>`:''}${b[4]?`<a href="${b[4]}" target="_blank" rel="noopener">О филиале ↗</a>`:''}</div>
- <div class="sch">${g.map(x=>`<div class="gr ${x.cls}"><div class="d">${x.dt.getDate()}<small>${MON[x.dt.getMonth()]} ${x.dt.getFullYear()}</small></div><div class="w"><b>${x.w}</b><span>${x.t}</span></div><span class="st">${x.cls==='past'?'идёт':x.cls==='next'?'ближайшая':'набор'}</span></div>`).join('')}</div>`;
- bp.style.animation='none';bp.offsetHeight;bp.style.animation=''}
+const PT=[[410,190],[330,262],[615,160],[530,205],[575,262],[430,62],[90,200],[200,120],[300,165]];
+const tm=document.getElementById('tmap');
+tm.innerHTML='<path class="riv" d="M-10 95C140 70 250 150 370 135S600 60 810 100"/>'+BR.map((b,i)=>`<g class="pt" data-i="${i}" transform="translate(${PT[i]})"><title>${b[0]}</title><circle r="10"/><text x="16" y="6">${b[0].split(',')[0]}</text></g>`).join('')+'<g id="nav"><path d="M0-15 11 13 0 7-11 13z"/></g>';
+const navA=document.getElementById('nav');let navP=null,navR=0;
+function goNav(i){const[x,y]=PT[i];tm.querySelectorAll('.pt').forEach(g=>g.classList.toggle('on',g.dataset.i==i));
+if(navP&&navP!==PT[i])navR=Math.atan2(y-navP[1],x-navP[0])*180/Math.PI+90;navP=PT[i];navA.style.transform=`translate(${x}px,${y-30}px) rotate(${navR}deg)`}
+tm.onclick=e=>{const g=e.target.closest('.pt');if(g)showBr(+g.dataset.i)};
+function showBr(i){goNav(i);const b=BR[i],{g}=groups(b[5]);bl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-selected',x.dataset.i==i));
+const ya=b[3]||'https://yandex.ru/maps/?text='+encodeURIComponent('Тюмень, '+b[0]);
+bp.innerHTML=`<h3>${b[0]}</h3><div class="bact"><a class="tel" href="tel:+73452${b[1].replace(/\D/g,'')}">☎ ${b[1]}</a><a href="${ya}" target="_blank" rel="noopener">Яндекс Карты ↗</a>${b[2]?`<a href="${b[2]}" target="_blank" rel="noopener">2ГИС ↗</a>`:''}${b[4]?`<a href="${b[4]}" target="_blank" rel="noopener">О филиале ↗</a>`:''}</div>
+<div class="sch">${g.map(x=>`<div class="gr ${x.cls}"><div class="d">${x.dt.getDate()}<small>${MON[x.dt.getMonth()]} ${x.dt.getFullYear()}</small></div><div class="w"><b>${x.w}</b><span>${x.t}</span></div><span class="st">${x.cls==='past'?'идёт':x.cls==='next'?'ближайшая':'набор'}</span></div>`).join('')}</div>`;
+bp.style.animation='none';bp.offsetHeight;bp.style.animation=''}
 bl.onclick=e=>{const b=e.target.closest('button');if(b){showBr(+b.dataset.i);if(innerWidth<1024)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}};showBr(0);
-// category tiles = package selector; only the chosen category is shown
 const tiles=document.querySelectorAll('.tile'),incl=document.getElementById('incl');
 function showCat(c){tiles.forEach(t=>t.setAttribute('aria-selected',t.dataset.cat===c));document.querySelectorAll('[data-panel]').forEach(p=>{p.hidden=p.dataset.panel!==c;if(!p.hidden)p.querySelectorAll('.tariff').forEach((a,i)=>{a.style.animation='none';a.offsetHeight;a.style.animation='';a.style.animationDelay=i*60+'ms'})});incl.hidden=c==='B'}
 tiles.forEach(t=>t.onclick=()=>showCat(t.dataset.cat));
 const fpack=document.getElementById('fpack'),fbr=document.getElementById('fbr');
 document.querySelectorAll('[data-pick]').forEach(a=>{fpack.add(new Option(a.dataset.pick));a.addEventListener('click',()=>fpack.value=a.dataset.pick)});
 BR.forEach(b=>fbr.add(new Option(b[0])));
-// ignition key: click toggles the dashboard
-const ign=document.getElementById('ign');ign.onclick=()=>ign.setAttribute('aria-pressed',ign.classList.toggle('on'));
-// traffic-light picker: category -> priority -> branch; price and text are read from the package cards above
+const sbx=document.getElementById('stk'),stks=[...sbx.querySelectorAll('.stk')];let stz=20;
+stks.forEach(el=>{let sx,sy,ox,oy,mv=false;el.dataset.st=el.getAttribute('style');
+el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;mv=false;el.style.zIndex=++stz};
+el.onpointermove=e=>{if(!el.hasPointerCapture(e.pointerId))return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!mv&&Math.hypot(dx,dy)<5)return;mv=true;el.classList.add('drag');
+const fl=el.parentElement!==sbx,w=el.offsetWidth,W=fl?document.documentElement.clientWidth:sbx.clientWidth;el.dataset.d=1;
+el.style.left=Math.max(fl?-w*.4:0,Math.min(W-w*(fl?.6:1),ox+dx))+'px';el.style.top=Math.max(0,fl?oy+dy:Math.min(sbx.clientHeight-el.offsetHeight,oy+dy))+'px'};
+el.onpointerup=el.onpointercancel=()=>el.classList.remove('drag');
+el.onclick=()=>{if(!mv)el.classList.toggle('f');mv=false}});
+const SPOT=[['.hero',300,'r'],['#pick',40,'l'],['#prices',60,'r'],['#prices',720,'l'],['#how',20,'r'],['#branches',160,'l'],['#team',60,'r'],['#docs',40,'l'],['#faq',20,'r'],['#signup',20,'l']];
+const stf=document.createElement('div');stf.className='stkf';document.body.append(stf);
+const wide=matchMedia('(min-width:1024px)');
+function placeStk(){if(!wide.matches){stks.forEach(el=>{sbx.append(el);el.setAttribute('style',el.dataset.st);delete el.dataset.d});return}
+const cw=document.documentElement.clientWidth,wl=document.querySelector('.hero .wrap').getBoundingClientRect().left+32;
+stks.forEach((el,i)=>{stf.append(el);if(el.dataset.d)return;const[sel,dy,side]=SPOT[i],w=el.offsetWidth,x=Math.max(-w*.35,(wl-w)/2);
+el.style.left=(side==='l'?x:cw-w-x)+'px';el.style.top=document.querySelector(sel).getBoundingClientRect().top+scrollY+dy+'px'})}
+placeStk();wide.addEventListener('change',placeStk);addEventListener('resize',placeStk);addEventListener('load',placeStk);
 const PK={B:[['Сэкономить','Акционный'],['Быстрее получить права','Ускоренный'],['Оптимальный вариант','Базовый'],['Никогда не водил','С нуля!'],['Сдать с первого раза','Ты точно сдашь!'],['Максимум комфорта','Премиум']],
- A:[['Сэкономить','Акционный'],['Больше практики','Стандарт']],E:[['Сэкономить, CE','CE · Акционный'],['Больше практики, CE','CE · Стандарт'],['Прицеп к легковому, BE','BE · Стандарт']]};
+A:[['Сэкономить','Акционный'],['Больше практики','Стандарт']],E:[['Сэкономить, CE','CE · Акционный'],['Больше практики, CE','CE · Стандарт'],['Прицеп к легковому, BE','BE · Стандарт']]};
 PK.C=PK.D=PK.A;
 const CATN={B:'B — легковой',A:'A — мото',C:'C — грузовой',D:'D — автобус',E:'E — прицеп'};
 const pk=document.getElementById('pk'),tlL=[...document.querySelectorAll('.tl i')];let ps={};
 const pq=(st,t,o)=>`<div class="pq"><small>${st}</small><h3>${t}</h3><div class="opts">${o.map(([l,v])=>`<button type="button" data-v="${v}">${l}</button>`).join('')}</div></div>`;
 function pstep(n){tlL.forEach((l,i)=>l.classList.toggle('on',i===Math.min(n,2)));pk.dataset.n=n;
- if(n===0)return pk.innerHTML=pq('Шаг 1 из 3','Какая категория нужна?',Object.entries(CATN).map(([k,l])=>[l,k]));
- if(n===1)return pk.innerHTML=pq('Шаг 2 из 3','Что для вас важнее?',PK[ps.c]);
- if(n===2)return pk.innerHTML=pq('Шаг 3 из 3','Где удобнее заниматься теорией?',BR.map((b,i)=>[b[0],i]));
- const art=[...document.querySelectorAll(`[data-panel="${ps.c}"] .tariff`)].find(a=>a.querySelector('h3').textContent===ps.p);
- const b=BR[ps.b],{nx}=groups(b[5]),pick=art.querySelector('[data-pick]').dataset.pick;
- pk.innerHTML=`<div class="pq pres"><small>Ваш пакет · категория ${ps.c}</small><h3>${ps.p}</h3><div class="pp">${art.querySelector('.price').textContent}</div><p>${art.querySelector('.spec').textContent}</p><p>${b[0]}: ${nx?`ближайшая группа ${nx.dt.getDate()} ${MON[nx.dt.getMonth()]}, ${nx.w}, ${nx.t}`:'дату старта подскажет администратор'}</p><div class="opts"><a class="btn" href="#signup" id="pgo">Записаться <span class="ar">→</span></a><button type="button" data-r>Подобрать заново</button></div></div>`;
- document.getElementById('pgo').onclick=()=>{fpack.value=pick;fbr.value=b[0]};showCat(ps.c)}
+if(n===0)return pk.innerHTML=pq('Шаг 1 из 3','Какая категория нужна?',Object.entries(CATN).map(([k,l])=>[l,k]));
+if(n===1)return pk.innerHTML=pq('Шаг 2 из 3','Что для вас важнее?',PK[ps.c]);
+if(n===2)return pk.innerHTML=pq('Шаг 3 из 3','Где удобнее заниматься теорией?',BR.map((b,i)=>[b[0],i]));
+const art=[...document.querySelectorAll(`[data-panel="${ps.c}"] .tariff`)].find(a=>a.querySelector('h3').textContent===ps.p);
+const b=BR[ps.b],{nx}=groups(b[5]),pick=art.querySelector('[data-pick]').dataset.pick;
+pk.innerHTML=`<div class="pq pres"><small>Ваш пакет · категория ${ps.c}</small><h3>${ps.p}</h3><div class="pp">${art.querySelector('.price').textContent}</div><p>${art.querySelector('.spec').textContent}</p><p>${b[0]}: ${nx?`ближайшая группа ${nx.dt.getDate()} ${MON[nx.dt.getMonth()]}, ${nx.w}, ${nx.t}`:'дату старта подскажет администратор'}</p><div class="opts"><a class="btn" href="#signup" id="pgo">Записаться <span class="ar">→</span></a><button type="button" data-r>Подобрать заново</button></div></div>`;
+document.getElementById('pgo').onclick=()=>{fpack.value=pick;fbr.value=b[0]};showCat(ps.c)}
 pk.onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.hasAttribute('data-r')){ps={};return pstep(0)}
- const n=+pk.dataset.n,v=x.dataset.v;if(n===0)ps.c=v;else if(n===1)ps.p=v;else ps.b=+v;pstep(n+1)};
+const n=+pk.dataset.n,v=x.dataset.v;if(n===0)ps.c=v;else if(n===1)ps.p=v;else ps.b=+v;pstep(n+1)};
 pstep(0);
-// documents: links from glavdor.pro
 const D=[["Лицензия на образовательную деятельность","https://glavdor.pro/pdf/%D0%B2%D1%8B%D0%BF%D0%B8%D1%81%D0%BA%D0%B0-%D0%B8%D0%B7-%D1%80%D0%B5%D0%B5%D1%81%D1%82%D1%80%D0%B0-%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%B8%CC%86-%E2%84%96-%D0%BB035-01215-72-00189974.pdf"],["Заключение ГИБДД о соответствии","https://glavdor.pro/pdf/glavdor-zak.pdf"],["Свидетельство о регистрации","https://glavdor.pro/pdf/glavdor-inn.pdf"],["Устав ООО «Главная дорога»","https://glavdor.pro/pdf/glavdor-ustav.pdf"],["Заключение СЭС","https://glavdor.pro/pdf/%D0%B7%D0%B0%D0%BA%D0%BB%D1%8E%D1%87%D0%B5%D0%BD%D0%B8%D0%B5-%D1%81%D1%8D%D1%81.pdf"],["Шаблон договора с курсантом","https://glavdor.pro/pdf/2026/%D1%88%D0%B0%D0%B1%D0%BB%D0%BE%D0%BD-%D0%B4%D0%BE%D0%B3%D0%BE%D0%B2%D0%BE%D1%80-%D1%81-%D0%BA%D1%83%D1%80%D1%81%D0%B0%D0%BD%D1%82%D0%BE%D0%BC-2025%D0%B3-.docx","DOC"],["Положение о порядке оказания платных услуг","https://glavdor.pro/pdf/2026/%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BE-%D0%BF%D0%BE%D1%80%D1%8F%D0%B4%D0%BA%D0%B5-%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D1%85-%D0%BE%D0%B1%D1%80-%D1%83%D1%81%D0%BB%D1%83%D0%B3.pdf"],["Правила приёма, перевода и отчисления","https://glavdor.pro/pdf/2026/%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BE-%D0%BF%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%B0%D1%85-%D0%BF%D1%80%D0%B8%D0%B5%D0%BC%D0%B0-%D0%BF%D0%B5%D1%80%D0%B5%D0%B2%D0%BE%D0%B4%D0%B0-%D0%BE%D1%82%D1%87%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F-%D0%BE%D0%B1%D1%83%D1%87%D0%B0%D1%8E%D1%89%D0%B8%D1%85%D1%81%D1%8F.pdf"],["Мониторинг качества","https://glavdor.pro/pdf/2026/%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7-%D0%BA-%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8E-%D0%B2%D0%BD%D1%83%D1%82%D1%80-%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3%D0%B0-%D0%BA%D0%B0%D1%87%D0%B5%D1%81%D1%82%D0%B2%D0%B0-.pdf"],["Программа ДЮАШ (10–14 лет)","https://glavdor.pro/pdf/programma-obuchenia-10-14-g.pdf"],["Программа ДЮАШ (15–17 лет)","https://glavdor.pro/pdf/programma-obuchenia-15-17-let.pdf"],["Сведения об организации","https://glavdor.pro/soo.html","WEB"]];
 document.getElementById('docsList').innerHTML=D.map(d=>`<a class="doc rv" href="${d[1]}" target="_blank" rel="noopener"><i>${d[2]||'PDF'}</i><span>${d[0]}</span><b>↗</b></a>`).join('');
-// reveal on scroll, header shadow, reading progress, active nav item
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv,.step').forEach(e=>io.observe(e));
 const hdr=document.getElementById('hdr'),prog=document.getElementById('prog'),links=[...document.querySelectorAll('.hdr nav a')];
 addEventListener('scroll',()=>{hdr.classList.toggle('sh',scrollY>10);prog.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';
- let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
 </script>
 </body>
 </html>

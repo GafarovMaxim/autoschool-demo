@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- © 2026 Максим Гафаров. Все права защищены. Демонстрационный концепт; копирование и использование без письменного договора с автором запрещено. -->
 <html lang="ru">
 <head>
 <meta name="robots" content="noindex, nofollow">
@@ -31,7 +32,6 @@ section{scroll-margin-top:70px;padding:64px 0;position:relative}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-/* header */
 .top{background:var(--navy-d);color:#c8cbf0;font-size:13px}
 .top .wrap{display:flex;gap:18px;justify-content:space-between;padding-top:8px;padding-bottom:8px}
 .top b{color:#fff}
@@ -45,7 +45,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .hdr nav a{text-decoration:none;transition:color .2s}.hdr nav a:hover{color:var(--purple)}
 .hdr .tel{font-weight:800;text-decoration:none;white-space:nowrap}
 .prog{position:absolute;left:0;bottom:-1px;height:3px;background:var(--grad);width:0}
-/* hero */
 .hero{background:var(--grad);color:#fff;position:relative;overflow:hidden;padding:44px 0 0}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.18),transparent 40%),repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 2px,transparent 2px 22px)}
 .hgrid{display:grid;gap:36px;position:relative;z-index:1}
@@ -73,7 +72,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .road{position:relative;height:56px;margin-top:40px;background:#0b0f45;overflow:hidden}
 .road::before{content:"";position:absolute;left:0;right:-80px;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,#fff 0 44px,transparent 44px 80px);animation:drive 1.6s linear infinite;opacity:.8}
 @keyframes drive{to{transform:translateX(-80px)}}
-/* perks */
 .perks{display:grid;gap:12px}
 .perk{background:var(--card);border-radius:22px;padding:24px;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .perk::before{content:"";position:absolute;inset:0;border-radius:22px;padding:2px;background:var(--grad);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
@@ -83,7 +81,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .perk:hover svg{transform:rotate(-8deg) scale(1.08)}
 .perk h3{font-size:17px;margin-bottom:6px}
 .perk p{color:var(--muted);font-size:14px}
-/* promo carousel */
 .promos{background:var(--navy-d);color:#fff;overflow:hidden}
 .promos h2{color:#fff}
 .promos .sub{color:#b9bdf0}
@@ -105,7 +102,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .dots button.on{width:26px;background:#fff}
 .small{font-size:13px;color:var(--muted);margin-top:14px}
 .promos .small{color:#9da2e0}
-/* prices */
 .pricebox{background:var(--card);border-radius:24px;border:1px solid var(--line);overflow:hidden;box-shadow:0 20px 50px rgba(21,29,135,.06)}
 .ptabs{display:flex;position:relative;border-bottom:1px solid var(--line)}
 .ptabs button{flex:1;font:inherit;font-weight:800;font-size:15px;padding:18px;background:none;border:0;cursor:pointer;color:var(--muted);transition:color .2s}
@@ -123,7 +119,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .deal::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;border:14px solid rgba(255,255,255,.12)}
 .deal.n{background:var(--navy)}
 .deal b{display:block;font-size:30px;font-weight:900}
-/* branches */
 .brs{display:grid;gap:12px}
 .br{background:var(--card);border-radius:20px;padding:22px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .25s,box-shadow .25s}
 .br:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(21,29,135,.1)}
@@ -137,7 +132,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .hours .now{font-size:12px;font-weight:800;border-radius:999px;padding:4px 10px;background:#6dff9d;color:#06302c}
 .hours .now.off{background:#ffb4b4;color:#4a0000}
 .hours li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:14px}
-/* team */
 .team{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .ins{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
 .ins:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(21,29,135,.14)}
@@ -148,7 +142,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .ins div.t{padding:14px}
 .ins h3{font-size:15px;line-height:1.25}
 .carb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:700;background:#efe6fc;color:#6a2bb0;border-radius:8px;padding:4px 8px}
-/* reviews */
 .rtrack{display:grid;grid-auto-flow:column;grid-auto-columns:62%;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:10px 2px 18px;scrollbar-width:none}
 .rtrack::-webkit-scrollbar{display:none}
 .shot{scroll-snap-align:start;border:0;cursor:zoom-in;background:#0c1158;border-radius:28px;padding:10px;box-shadow:0 20px 40px rgba(21,29,135,.2);transition:transform .3s;position:relative}
@@ -161,7 +154,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .lb.on{display:grid;animation:fade .25s}
 .lb img{max-height:90vh;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
 @keyframes fade{from{opacity:0}}
-/* faq */
 .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:box-shadow .2s}
 .faq details[open]{box-shadow:0 12px 30px rgba(21,29,135,.08)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 50px 18px 20px;font-weight:700;position:relative}
@@ -169,7 +161,6 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdro
 .faq summary::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:3px solid var(--purple);border-bottom:3px solid var(--purple);transform:translateY(-70%) rotate(45deg);transition:.25s}
 .faq details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
 .faq p{padding:0 20px 18px;color:var(--muted)}
-/* form */
 .sign{background:var(--grad);border-radius:30px;color:#fff;padding:32px 22px;display:grid;gap:24px;position:relative;overflow:hidden}
 .sign::before{content:"A";position:absolute;right:-30px;bottom:-110px;font-size:360px;font-weight:900;font-style:italic;line-height:1;color:rgba(255,255,255,.07)}
 .sign>*{position:relative}
@@ -186,221 +177,207 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .mob .btn{flex:1;padding:14px}
 .mob .w{border:2px solid var(--navy)}
 @media(min-width:720px){
- .wrap{padding:0 28px}
- .stats{grid-template-columns:repeat(4,1fr)}
- .perks,.brs,.deals{grid-template-columns:repeat(2,1fr)}
- .team{grid-template-columns:repeat(3,1fr)}
- .top span:last-child{display:inline}
- .logo small{display:block}
- .track{grid-auto-columns:calc((100% - 14px)/2)}
- .rtrack{grid-auto-columns:calc((100% - 48px)/4)}
+.wrap{padding:0 28px}
+.stats{grid-template-columns:repeat(4,1fr)}
+.perks,.brs,.deals{grid-template-columns:repeat(2,1fr)}
+.team{grid-template-columns:repeat(3,1fr)}
+.top span:last-child{display:inline}
+.logo small{display:block}
+.track{grid-auto-columns:calc((100% - 14px)/2)}
+.rtrack{grid-auto-columns:calc((100% - 48px)/4)}
 }
 @media(min-width:1024px){
- section{padding:96px 0}
- .hero{padding:72px 0 0}
- .hgrid{grid-template-columns:1.2fr 1fr;align-items:center}
- .visual{min-height:420px}
- .ring{width:380px;height:380px}
- .badge{width:240px;height:240px}.badge img{width:160px}
- .hdr nav{display:flex}
- .perks{grid-template-columns:repeat(3,1fr)}
- .brs{grid-template-columns:repeat(3,1fr)}
- .team{grid-template-columns:repeat(6,1fr)}
- .pwrap{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
- .deals{grid-template-columns:1fr;margin:0}
- .track{grid-auto-columns:calc((100% - 28px)/3)}
- .rtrack{grid-auto-columns:calc((100% - 80px)/6)}
- .sign{grid-template-columns:1fr 1fr;padding:56px;align-items:center}
- .faqw{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
- .ft{grid-template-columns:1.4fr 1fr 1fr}
- .mob{display:none}
- footer{padding-bottom:48px}
+section{padding:96px 0}
+.hero{padding:72px 0 0}
+.hgrid{grid-template-columns:1.2fr 1fr;align-items:center}
+.visual{min-height:420px}
+.ring{width:380px;height:380px}
+.badge{width:240px;height:240px}.badge img{width:160px}
+.hdr nav{display:flex}
+.perks{grid-template-columns:repeat(3,1fr)}
+.brs{grid-template-columns:repeat(3,1fr)}
+.team{grid-template-columns:repeat(6,1fr)}
+.pwrap{display:grid;grid-template-columns:2fr 1fr;gap:20px;align-items:start}
+.deals{grid-template-columns:1fr;margin:0}
+.track{grid-auto-columns:calc((100% - 28px)/3)}
+.rtrack{grid-auto-columns:calc((100% - 80px)/6)}
+.sign{grid-template-columns:1fr 1fr;padding:56px;align-items:center}
+.faqw{display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+.ft{grid-template-columns:1.4fr 1fr 1fr}
+.mob{display:none}
+footer{padding-bottom:48px}
 }
 </style>
 </head>
 <body>
-<div style="background:#141821;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:5px 12px;text-align:center">Концепт редизайна · не официальный сайт</div>
+<div style="background:#141821;color:#fff;font:12px/1.4 system-ui,sans-serif;padding:5px 12px;text-align:center">Концепт редизайна · не официальный сайт · © Максим Гафаров, 2026</div>
 <div class="top"><div class="wrap"><span>Запись: <b>Пн–Пт 10:00–18:30</b> · Сб 10:00–13:00</span><span>Категории A, A1, B · Тюмень и Исетское</span></div></div>
 <header id="hdr"><div class="wrap hdr">
- <a class="logo" href="#top"><img src="https://a-klass72.ru/wp-content/uploads/2023/01/cropped-cropped-cropped-cropped-cropped-aklass-1.png" alt="А-класс"><small>Автошкола<br>более 20 лет</small></a>
- <nav><a href="#why">Почему мы</a><a href="#promo">Акции</a><a href="#prices">Цены</a><a href="#branches">Адреса</a><a href="#team">Инструкторы</a><a href="#reviews">Отзывы</a></nav>
- <a class="tel" href="tel:+73452333837">+7 (3452) 333-837</a>
+<a class="logo" href="#top"><img src="https://a-klass72.ru/wp-content/uploads/2023/01/cropped-cropped-cropped-cropped-cropped-aklass-1.png" alt="А-класс"><small>Автошкола<br>более 20 лет</small></a>
+<nav><a href="#why">Почему мы</a><a href="#promo">Акции</a><a href="#prices">Цены</a><a href="#branches">Адреса</a><a href="#team">Инструкторы</a><a href="#reviews">Отзывы</a></nav>
+<a class="tel" href="tel:+73452333837">+7 (3452) 333-837</a>
 </div><div class="prog" id="prog"></div></header>
-
 <main id="top">
 <section class="hero" style="padding-bottom:0"><div class="wrap">
- <div class="hgrid">
-  <div>
-   <span class="pill rv"><i></i>Набор на категории A и B открыт</span>
-   <h1 class="rv">Интересно в&nbsp;учении — <i>легко в&nbsp;вождении</i></h1>
-   <p class="rv">Автошкола «А-класс» уже более 20 лет готовит водителей в Тюмени. Учитесь на механике или автомате и сдавайте экзамен на той же машине, на которой учились.</p>
-   <div class="acts rv"><a class="btn" href="#signup">Записаться на курс →</a><a class="btn o" href="#prices">Посмотреть цены</a></div>
-  </div>
-  <div class="visual rv" aria-hidden="true">
-   <svg class="ring" viewBox="0 0 300 300"><defs><path id="c" d="M150,150 m-125,0 a125,125 0 1,1 250,0 a125,125 0 1,1 -250,0"/></defs><text><textPath href="#c">АВТОШКОЛА А-КЛАСС • ТЮМЕНЬ • КАТЕГОРИИ A · A1 · B • С 20-ЛЕТНИМ ОПЫТОМ •</textPath></text></svg>
-   <div class="badge"><img src="https://a-klass72.ru/wp-content/uploads/2023/01/cropped-cropped-cropped-cropped-cropped-aklass-1.png" alt=""></div>
-   <div class="float f1">АКПП и МКПП<small>на выбор</small></div>
-   <div class="float f2">Экзамен<small>на базе автошколы</small></div>
-   <div class="float f3">Рассрочка<small>взнос от 5 000 ₽</small></div>
-   <div class="float f4">−2 000 ₽<small>при 100% оплате</small></div>
-  </div>
- </div>
- <div class="stats">
-  <div class="rv"><b data-count="20" data-suf="+">20+</b><span>лет обучаем водителей</span></div>
-  <div class="rv"><b data-count="15000" data-suf="+">15 000+</b><span>выпускников</span></div>
-  <div class="rv"><b data-count="5">5</b><span>адресов в Тюмени и Исетском</span></div>
-  <div class="rv"><b>A · A1 · B</b><span>мото и легковой</span></div>
- </div>
+<div class="hgrid">
+<div>
+<span class="pill rv"><i></i>Набор на категории A и B открыт</span>
+<h1 class="rv">Интересно в&nbsp;учении — <i>легко в&nbsp;вождении</i></h1>
+<p class="rv">Автошкола «А-класс» уже более 20 лет готовит водителей в Тюмени. Учитесь на механике или автомате и сдавайте экзамен на той же машине, на которой учились.</p>
+<div class="acts rv"><a class="btn" href="#signup">Записаться на курс →</a><a class="btn o" href="#prices">Посмотреть цены</a></div>
+</div>
+<div class="visual rv" aria-hidden="true">
+<svg class="ring" viewBox="0 0 300 300"><defs><path id="c" d="M150,150 m-125,0 a125,125 0 1,1 250,0 a125,125 0 1,1 -250,0"/></defs><text><textPath href="#c">АВТОШКОЛА А-КЛАСС • ТЮМЕНЬ • КАТЕГОРИИ A · A1 · B • С 20-ЛЕТНИМ ОПЫТОМ •</textPath></text></svg>
+<div class="badge"><img src="https://a-klass72.ru/wp-content/uploads/2023/01/cropped-cropped-cropped-cropped-cropped-aklass-1.png" alt=""></div>
+<div class="float f1">АКПП и МКПП<small>на выбор</small></div>
+<div class="float f2">Экзамен<small>на базе автошколы</small></div>
+<div class="float f3">Рассрочка<small>взнос от 5 000 ₽</small></div>
+<div class="float f4">−2 000 ₽<small>при 100% оплате</small></div>
+</div>
+</div>
+<div class="stats">
+<div class="rv"><b data-count="20" data-suf="+">20+</b><span>лет обучаем водителей</span></div>
+<div class="rv"><b data-count="15000" data-suf="+">15 000+</b><span>выпускников</span></div>
+<div class="rv"><b data-count="5">5</b><span>адресов в Тюмени и Исетском</span></div>
+<div class="rv"><b>A · A1 · B</b><span>мото и легковой</span></div>
+</div>
 </div>
 <div class="road" aria-hidden="true"></div>
 </section>
-
 <section id="why"><div class="wrap">
- <span class="kicker rv" data-n="01">Почему выбирают нас</span>
- <h2 class="rv">Всё для прав — <i>в одной автошколе</i></h2>
- <p class="sub rv">Шесть причин, по которым к нам приходят уже больше 20 лет.</p>
- <div class="perks">
-  <div class="perk rv"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Рассрочка платежа</h3><p>Первоначальный взнос — от 5 000 ₽, остальное частями.</p></div>
-  <div class="perk rv"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg><h3>Медосмотр со скидкой</h3><p>Для курсантов «А-класса» предусмотрена скидка на медкомиссию.</p></div>
-  <div class="perk rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 15.5l5.3-2.2M19.5 15.5l-5.3-2.2"/></svg><h3>Обучение на автомате</h3><p>Современные машины с коробкой «автомат» — или классическая механика, на выбор.</p></div>
-  <div class="perk rv"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><h3>Экзамен на базе автошколы</h3><p>Практику сдаёте на тех же автомобилях, на которых учились.</p></div>
-  <div class="perk rv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><h3>Индивидуальный подход</h3><p>Гибкий график и сопровождение на всех этапах обучения.</p></div>
-  <div class="perk rv"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l3 3 7-5"/></svg><h3>Современная методика</h3><p>Уникальные методики обучения и опытные преподаватели.</p></div>
- </div>
+<span class="kicker rv" data-n="01">Почему выбирают нас</span>
+<h2 class="rv">Всё для прав — <i>в одной автошколе</i></h2>
+<p class="sub rv">Шесть причин, по которым к нам приходят уже больше 20 лет.</p>
+<div class="perks">
+<div class="perk rv"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Рассрочка платежа</h3><p>Первоначальный взнос — от 5 000 ₽, остальное частями.</p></div>
+<div class="perk rv"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.5-7 10-7 10z"/><path d="M12 9v5M9.5 11.5h5"/></svg><h3>Медосмотр со скидкой</h3><p>Для курсантов «А-класса» предусмотрена скидка на медкомиссию.</p></div>
+<div class="perk rv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 15.5l5.3-2.2M19.5 15.5l-5.3-2.2"/></svg><h3>Обучение на автомате</h3><p>Современные машины с коробкой «автомат» — или классическая механика, на выбор.</p></div>
+<div class="perk rv"><svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg><h3>Экзамен на базе автошколы</h3><p>Практику сдаёте на тех же автомобилях, на которых учились.</p></div>
+<div class="perk rv"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14h3"/></svg><h3>Индивидуальный подход</h3><p>Гибкий график и сопровождение на всех этапах обучения.</p></div>
+<div class="perk rv"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l3 3 7-5"/></svg><h3>Современная методика</h3><p>Уникальные методики обучения и опытные преподаватели.</p></div>
+</div>
 </div></section>
-
 <section id="promo" class="promos"><div class="wrap">
- <span class="kicker rv" data-n="02" style="color:var(--pink)">Наши акции</span>
- <h2 class="rv">Скидки, которые реально получить</h2>
- <p class="sub rv">Назовите подходящую акцию менеджеру при записи.</p>
- <div class="car rv">
-  <div class="track" id="track">
-   <article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2026/04/1000014382-edited.jpg)"></div><div class="bd"><b>−7%</b><h3>«Динамо!»</h3><p>Всем участникам сообщества «Динамо» — скидка на обучение.</p></div></article>
-   <article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/super.jpg)"></div><div class="bd"><b>2 000 ₽</b><h3>«Выгодное предложение»</h3><p>Пробное занятие 2 часа. Если продолжите обучение — сумма вычитается из стоимости курса.</p></div></article>
-   <article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/molodiz.jpg)"></div><div class="bd"><b>−1 000 ₽</b><h3>«Молодёжка»</h3><p>Скидка всем школьникам и студентам.</p></div></article>
-   <article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/vmeste.jpg)"></div><div class="bd"><b>до −1 000 ₽</b><h3>«Вместе веселее»</h3><p>Приведи друга — скидка 500 ₽, приведи друзей — каждый получит 1 000 ₽.</p></div></article>
-   <article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/AB.jpg)"></div><div class="bd"><b>−100%</b><h3>«А и В»</h3><p>Учитесь на две категории — теория по категории A бесплатно.</p></div></article>
-  </div>
-  <div class="cnav"><button class="ar" id="prev" aria-label="Назад">←</button><button class="ar" id="next" aria-label="Вперёд">→</button><div class="dots" id="dots"></div></div>
- </div>
- <p class="small">Скидки по акциям не суммируются.</p>
+<span class="kicker rv" data-n="02" style="color:var(--pink)">Наши акции</span>
+<h2 class="rv">Скидки, которые реально получить</h2>
+<p class="sub rv">Назовите подходящую акцию менеджеру при записи.</p>
+<div class="car rv">
+<div class="track" id="track">
+<article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2026/04/1000014382-edited.jpg)"></div><div class="bd"><b>−7%</b><h3>«Динамо!»</h3><p>Всем участникам сообщества «Динамо» — скидка на обучение.</p></div></article>
+<article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/super.jpg)"></div><div class="bd"><b>2 000 ₽</b><h3>«Выгодное предложение»</h3><p>Пробное занятие 2 часа. Если продолжите обучение — сумма вычитается из стоимости курса.</p></div></article>
+<article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/molodiz.jpg)"></div><div class="bd"><b>−1 000 ₽</b><h3>«Молодёжка»</h3><p>Скидка всем школьникам и студентам.</p></div></article>
+<article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/vmeste.jpg)"></div><div class="bd"><b>до −1 000 ₽</b><h3>«Вместе веселее»</h3><p>Приведи друга — скидка 500 ₽, приведи друзей — каждый получит 1 000 ₽.</p></div></article>
+<article class="slide"><div class="im" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/AB.jpg)"></div><div class="bd"><b>−100%</b><h3>«А и В»</h3><p>Учитесь на две категории — теория по категории A бесплатно.</p></div></article>
+</div>
+<div class="cnav"><button class="ar" id="prev" aria-label="Назад">←</button><button class="ar" id="next" aria-label="Вперёд">→</button><div class="dots" id="dots"></div></div>
+</div>
+<p class="small">Скидки по акциям не суммируются.</p>
 </div></section>
-
 <section id="prices" style="background:#fff"><div class="wrap">
- <span class="kicker rv" data-n="03">Прайс-лист от 01.03.2026</span>
- <h2 class="rv">Цены <i>без звёздочек</i></h2>
- <p class="sub rv">Стоимость теории, вождения и экзамена — по прайс-листу автошколы.</p>
- <div class="pwrap">
-  <div class="pricebox rv">
-   <div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="B">Категория B</button><button role="tab" aria-selected="false" data-t="A">Категория A</button><span class="ind" id="ind"></span></div>
-   <div data-p="B">
-    <div class="grp">Теория</div>
-    <div class="row"><div><h4>Теория в учебной группе</h4><p>Полный курс, категории A и B</p></div><b>11 500 ₽</b></div>
-    <div class="row"><div><h4>Теория индивидуально</h4><p>Полный курс, категории A и B</p></div><b>19 500 ₽</b></div>
-    <div class="row"><div><h4>Доп. занятие на компьютерном комплексе</h4><p>1 час</p></div><b>200 ₽</b></div>
-    <div class="grp">Вождение, 1 занятие</div>
-    <div class="row"><div><h4>Практика, механика (МКПП)</h4></div><b>1 800 ₽</b></div>
-    <div class="row"><div><h4>Практика, автомат (АКПП)</h4></div><b>2 000 ₽</b></div>
-    <div class="row"><div><h4>Доп. практика, МКПП / АКПП</h4></div><b>2 200 / 2 300 ₽</b></div>
-    <div class="row"><div><h4>Для имеющих права и из других школ</h4><p>МКПП 2 400 ₽, АКПП 2 600 ₽</p></div><b>от 2 400 ₽</b></div>
-    <div class="grp">Экзамен</div>
-    <div class="row"><div><h4>Гос. экзамен для учеников других автошкол</h4><p>Занятие по городу + экзамен</p></div><b>7 200 ₽</b></div>
-   </div>
-   <div data-p="A" hidden>
-    <div class="grp">Теория</div>
-    <div class="row"><div><h4>Теория в учебной группе</h4><p>Общий курс для A и B</p></div><b>11 500 ₽</b></div>
-    <div class="row"><div><h4>Теория индивидуально</h4><p>Общий курс для A и B</p></div><b>19 500 ₽</b></div>
-    <div class="grp">Вождение</div>
-    <div class="row"><div><h4>Практика на мотоцикле, МКПП</h4><p>1 час</p></div><b>750 ₽</b></div>
-    <div class="grp">Экзамен</div>
-    <div class="row"><div><h4>Пересдача ГЭК по практике</h4><p>Для учеников других школ — 4 000 ₽</p></div><b>3 000 ₽</b></div>
-   </div>
-  </div>
-  <div class="deals">
-   <div class="deal rv"><b>−2 000 ₽</b>при 100% предоплате обучения</div>
-   <div class="deal n rv"><b>от 5 000 ₽</b>первый взнос при рассрочке</div>
-   <div class="deal n rv"><b>Из другой школы?</b>Организуем сдачу госэкзамена в ГИБДД на базе «А-класса».</div>
-  </div>
- </div>
- <p class="small">Итоговая стоимость курса складывается из теории и выбранного числа занятий вождения — менеджер посчитает её по телефону.</p>
+<span class="kicker rv" data-n="03">Прайс-лист от 01.03.2026</span>
+<h2 class="rv">Цены <i>без звёздочек</i></h2>
+<p class="sub rv">Стоимость теории, вождения и экзамена — по прайс-листу автошколы.</p>
+<div class="pwrap">
+<div class="pricebox rv">
+<div class="ptabs" role="tablist"><button role="tab" aria-selected="true" data-t="B">Категория B</button><button role="tab" aria-selected="false" data-t="A">Категория A</button><span class="ind" id="ind"></span></div>
+<div data-p="B">
+<div class="grp">Теория</div>
+<div class="row"><div><h4>Теория в учебной группе</h4><p>Полный курс, категории A и B</p></div><b>11 500 ₽</b></div>
+<div class="row"><div><h4>Теория индивидуально</h4><p>Полный курс, категории A и B</p></div><b>19 500 ₽</b></div>
+<div class="row"><div><h4>Доп. занятие на компьютерном комплексе</h4><p>1 час</p></div><b>200 ₽</b></div>
+<div class="grp">Вождение, 1 занятие</div>
+<div class="row"><div><h4>Практика, механика (МКПП)</h4></div><b>1 800 ₽</b></div>
+<div class="row"><div><h4>Практика, автомат (АКПП)</h4></div><b>2 000 ₽</b></div>
+<div class="row"><div><h4>Доп. практика, МКПП / АКПП</h4></div><b>2 200 / 2 300 ₽</b></div>
+<div class="row"><div><h4>Для имеющих права и из других школ</h4><p>МКПП 2 400 ₽, АКПП 2 600 ₽</p></div><b>от 2 400 ₽</b></div>
+<div class="grp">Экзамен</div>
+<div class="row"><div><h4>Гос. экзамен для учеников других автошкол</h4><p>Занятие по городу + экзамен</p></div><b>7 200 ₽</b></div>
+</div>
+<div data-p="A" hidden>
+<div class="grp">Теория</div>
+<div class="row"><div><h4>Теория в учебной группе</h4><p>Общий курс для A и B</p></div><b>11 500 ₽</b></div>
+<div class="row"><div><h4>Теория индивидуально</h4><p>Общий курс для A и B</p></div><b>19 500 ₽</b></div>
+<div class="grp">Вождение</div>
+<div class="row"><div><h4>Практика на мотоцикле, МКПП</h4><p>1 час</p></div><b>750 ₽</b></div>
+<div class="grp">Экзамен</div>
+<div class="row"><div><h4>Пересдача ГЭК по практике</h4><p>Для учеников других школ — 4 000 ₽</p></div><b>3 000 ₽</b></div>
+</div>
+</div>
+<div class="deals">
+<div class="deal rv"><b>−2 000 ₽</b>при 100% предоплате обучения</div>
+<div class="deal n rv"><b>от 5 000 ₽</b>первый взнос при рассрочке</div>
+<div class="deal n rv"><b>Из другой школы?</b>Организуем сдачу госэкзамена в ГИБДД на базе «А-класса».</div>
+</div>
+</div>
+<p class="small">Итоговая стоимость курса складывается из теории и выбранного числа занятий вождения — менеджер посчитает её по телефону.</p>
 </div></section>
-
 <section id="branches"><div class="wrap">
- <span class="kicker rv" data-n="04">Адреса</span>
- <h2 class="rv">Пять офисов — <i>выберите ближайший</i></h2>
- <p class="sub rv">Запись на обучение во всех офисах в одно и то же время.</p>
- <div class="brs" id="brs"></div>
+<span class="kicker rv" data-n="04">Адреса</span>
+<h2 class="rv">Пять офисов — <i>выберите ближайший</i></h2>
+<p class="sub rv">Запись на обучение во всех офисах в одно и то же время.</p>
+<div class="brs" id="brs"></div>
 </div></section>
-
 <section id="team" style="background:#fff"><div class="wrap">
- <span class="kicker rv" data-n="05">Инструкторы</span>
- <h2 class="rv">Учат те, кто <i>знает маршруты</i></h2>
- <p class="sub rv">Выберите инструктора и машину, на которой удобнее учиться.</p>
- <div class="team">
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/kjg3stnoVZo.jpg)"></div></div><div class="t"><h3>Борток Евгений Владимирович</h3><span class="carb">🚗 Volkswagen Polo</span></div></div>
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/kalinov.jpg)"></div></div><div class="t"><h3>Калиновский Сергей Павлович</h3><span class="carb">🚗 Chevrolet Lacetti</span></div></div>
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/klishin.jpg)"></div></div><div class="t"><h3>Клишин Вячеслав Игоревич</h3><span class="carb">🏍 Yamaha YBR</span></div></div>
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/vasil.jpg)"></div></div><div class="t"><h3>Васильев Алексей Николаевич</h3><span class="carb">🚗 Nissan</span></div></div>
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/julia.jpg)"></div></div><div class="t"><h3>Жигалова Юлия Дмитриевна</h3><span class="carb">🚗 Chevrolet Lanos</span></div></div>
-  <div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/zav2-3.jpg)"></div></div><div class="t"><h3>Завьялов Валерий Анатольевич</h3><span class="carb">🚗 Lada Granta</span></div></div>
- </div>
+<span class="kicker rv" data-n="05">Инструкторы</span>
+<h2 class="rv">Учат те, кто <i>знает маршруты</i></h2>
+<p class="sub rv">Выберите инструктора и машину, на которой удобнее учиться.</p>
+<div class="team">
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/kjg3stnoVZo.jpg)"></div></div><div class="t"><h3>Борток Евгений Владимирович</h3><span class="carb">🚗 Volkswagen Polo</span></div></div>
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/kalinov.jpg)"></div></div><div class="t"><h3>Калиновский Сергей Павлович</h3><span class="carb">🚗 Chevrolet Lacetti</span></div></div>
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/klishin.jpg)"></div></div><div class="t"><h3>Клишин Вячеслав Игоревич</h3><span class="carb">🏍 Yamaha YBR</span></div></div>
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/vasil.jpg)"></div></div><div class="t"><h3>Васильев Алексей Николаевич</h3><span class="carb">🚗 Nissan</span></div></div>
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/julia.jpg)"></div></div><div class="t"><h3>Жигалова Юлия Дмитриевна</h3><span class="carb">🚗 Chevrolet Lanos</span></div></div>
+<div class="ins rv"><div class="phw"><div class="ph" style="background-image:url(https://a-klass72.ru/wp-content/uploads/2023/01/zav2-3.jpg)"></div></div><div class="t"><h3>Завьялов Валерий Анатольевич</h3><span class="carb">🚗 Lada Granta</span></div></div>
+</div>
 </div></section>
-
 <section id="reviews"><div class="wrap">
- <span class="kicker rv" data-n="06">Отзывы</span>
- <h2 class="rv">Что пишут <i>наши ученики</i></h2>
- <div class="stars rv"><span>★★★★★</span>Отзывы учеников с карт</div>
- <div class="rtrack rv" id="rtrack"></div>
- <a class="btn rv" href="https://a-klass72.ru/students-opinion/" target="_blank" rel="noopener" style="margin-top:8px">Больше отзывов →</a>
+<span class="kicker rv" data-n="06">Отзывы</span>
+<h2 class="rv">Что пишут <i>наши ученики</i></h2>
+<div class="stars rv"><span>★★★★★</span>Отзывы учеников с карт</div>
+<div class="rtrack rv" id="rtrack"></div>
+<a class="btn rv" href="https://a-klass72.ru/students-opinion/" target="_blank" rel="noopener" style="margin-top:8px">Больше отзывов →</a>
 </div></section>
-
 <section id="faq" style="background:#fff"><div class="wrap faqw">
- <div><span class="kicker rv" data-n="07">Вопросы</span><h2 class="rv">Коротко <i>о главном</i></h2><p class="sub rv">Не нашли ответ — позвоните, менеджер подскажет.</p><a class="btn rv" href="tel:+73452333837">Позвонить</a></div>
- <div class="faq rv">
-  <details open><summary>На каких категориях можно учиться?</summary><p>A, A1 (мотоцикл) и B (легковой автомобиль). Курс теории общий для A и B, а при обучении на обе категории теория A — бесплатно.</p></details>
-  <details><summary>Можно ли учиться на автомате?</summary><p>Да, есть автомобили с АКПП. Занятие на автомате стоит 2 000 ₽, на механике — 1 800 ₽.</p></details>
-  <details><summary>Можно ли платить частями?</summary><p>Да, рассрочка с первым взносом от 5 000 ₽. При 100% предоплате — скидка 2 000 ₽.</p></details>
-  <details><summary>Где сдаётся экзамен?</summary><p>Экзамены проходят через автошколу, практику сдаёте на тех же машинах, на которых учились.</p></details>
-  <details><summary>Я учился в другой автошколе. Поможете сдать?</summary><p>Да: организуем занятие по городу и гос. экзамен — 7 200 ₽. Пересдача практики на категорию A для учеников других школ — 4 000 ₽.</p></details>
-  <details><summary>Когда можно записаться?</summary><p>Пн–Пт с 10:00 до 18:30 (обед 13:00–14:00), Сб с 10:00 до 13:00. Воскресенье — выходной.</p></details>
- </div>
+<div><span class="kicker rv" data-n="07">Вопросы</span><h2 class="rv">Коротко <i>о главном</i></h2><p class="sub rv">Не нашли ответ — позвоните, менеджер подскажет.</p><a class="btn rv" href="tel:+73452333837">Позвонить</a></div>
+<div class="faq rv">
+<details open><summary>На каких категориях можно учиться?</summary><p>A, A1 (мотоцикл) и B (легковой автомобиль). Курс теории общий для A и B, а при обучении на обе категории теория A — бесплатно.</p></details>
+<details><summary>Можно ли учиться на автомате?</summary><p>Да, есть автомобили с АКПП. Занятие на автомате стоит 2 000 ₽, на механике — 1 800 ₽.</p></details>
+<details><summary>Можно ли платить частями?</summary><p>Да, рассрочка с первым взносом от 5 000 ₽. При 100% предоплате — скидка 2 000 ₽.</p></details>
+<details><summary>Где сдаётся экзамен?</summary><p>Экзамены проходят через автошколу, практику сдаёте на тех же машинах, на которых учились.</p></details>
+<details><summary>Я учился в другой автошколе. Поможете сдать?</summary><p>Да: организуем занятие по городу и гос. экзамен — 7 200 ₽. Пересдача практики на категорию A для учеников других школ — 4 000 ₽.</p></details>
+<details><summary>Когда можно записаться?</summary><p>Пн–Пт с 10:00 до 18:30 (обед 13:00–14:00), Сб с 10:00 до 13:00. Воскресенье — выходной.</p></details>
+</div>
 </div></section>
-
 <section id="signup"><div class="wrap">
- <div class="sign rv">
-  <div><span class="kicker" data-n="08" style="color:#e2ccff">Запись на курс</span><h2>Начните учиться уже в этом месяце</h2><p style="opacity:.85">Оставьте телефон — перезвоним, расскажем про ближайшую группу и рассчитаем стоимость под вас.</p></div>
-  <form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
-   <input required placeholder="Ваше имя" autocomplete="name">
-   <input required type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
-   <select id="sel" aria-label="Удобный офис"><option>Удобный офис</option></select>
-   <button class="btn w">Записаться →</button>
-   <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</small>
-  </form>
-  <div class="ok">Это демо: заявка никуда не отправлена. На рабочем сайте здесь будет подтверждение и звонок менеджера.</div>
- </div>
+<div class="sign rv">
+<div><span class="kicker" data-n="08" style="color:#e2ccff">Запись на курс</span><h2>Начните учиться уже в этом месяце</h2><p style="opacity:.85">Оставьте телефон — перезвоним, расскажем про ближайшую группу и рассчитаем стоимость под вас.</p></div>
+<form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
+<input required placeholder="Ваше имя" autocomplete="name">
+<input required type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+<select id="sel" aria-label="Удобный офис"><option>Удобный офис</option></select>
+<button class="btn w">Записаться →</button>
+<small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</small>
+</form>
+<div class="ok">Это демо: заявка никуда не отправлена. На рабочем сайте здесь будет подтверждение и звонок менеджера.</div>
+</div>
 </div></section>
 </main>
-
 <footer><div class="wrap ft">
- <div><b>Автошкола «А-класс»</b>Подготовка водителей категорий A, A1, B в Тюмени более 20 лет. Лицензия и заключение ГИБДД, сведения об образовательной организации — на <a href="https://a-klass72.ru/" style="text-decoration:underline">a-klass72.ru</a>.</div>
- <div><b>Контакты</b><a href="tel:+73452333837">+7 (3452) 333-837</a><br><a href="mailto:aklass72@mail.ru">aklass72@mail.ru</a></div>
- <div><b>Мы в сетях</b><a href="https://vk.com/club6509735">ВКонтакте</a> · <a href="https://t.me/aklass72">Telegram</a> · <a href="https://max.ru/join/ao5rBzyVGrwVm_OEUmo_N7mVBEkKmpNuJKHWtWOv19g">Max</a></div>
+<div><b>Автошкола «А-класс»</b>Подготовка водителей категорий A, A1, B в Тюмени более 20 лет. Лицензия и заключение ГИБДД, сведения об образовательной организации — на <a href="https://a-klass72.ru/" style="text-decoration:underline">a-klass72.ru</a>.</div>
+<div><b>Контакты</b><a href="tel:+73452333837">+7 (3452) 333-837</a><br><a href="mailto:aklass72@mail.ru">aklass72@mail.ru</a></div>
+<div><b>Мы в сетях</b><a href="https://vk.com/club6509735">ВКонтакте</a> · <a href="https://t.me/aklass72">Telegram</a> · <a href="https://max.ru/join/ao5rBzyVGrwVm_OEUmo_N7mVBEkKmpNuJKHWtWOv19g">Max</a></div>
 </div></footer>
 <div class="mob"><a class="btn w" href="tel:+73452333837">Позвонить</a><a class="btn" href="#signup">Записаться</a></div>
 <div class="lb" id="lb" role="dialog" aria-label="Отзыв"><img alt="Скриншот отзыва"></div>
-
 <script>
 const B=[["Республики, 83","ул. Республики, 83, цоколь-1, офис 10",["399-109","70-70-97"]],["Олимпийская","ул. Олимпийская, 23",["333-837"]],["Щербакова","ул. Щербакова, 108, офис 2, 3 этаж",["47-60-30"]],["Республики, 155А","ул. Республики, 155А, офис 46",["+7 952 349-99-77"]],["Исетское","с. Исетское, ул. Строителей, 41",["+7 992 313-69-60","+7 958 261-44-67"]]];
 const tel=p=>p.startsWith('+')?p.replace(/[^+\d]/g,''):'+73452'+p.replace(/\D/g,'');
-// "open now" badge from the published hours: Mon-Fri 10-18:30 (lunch 13-14), Sat 10-13
 const n=new Date(),d=n.getDay(),m=n.getHours()*60+n.getMinutes();
 const open=(d>=1&&d<=5&&m>=600&&m<1110&&!(m>=780&&m<840))||(d===6&&m>=600&&m<780);
 document.getElementById('brs').innerHTML=B.map((b,i)=>`<div class="br rv"><span class="n">0${i+1}</span><h3>${b[1]}</h3>${b[2].map(p=>`<a class="t" href="tel:${tel(p)}">☎ ${p}</a>`).join('')}<a class="m" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=${encodeURIComponent((i<4?'Тюмень, ':'')+b[1])}">Открыть на карте →</a></div>`).join('')+`<div class="hours rv"><h3>Часы записи <span class="now ${open?'':'off'}">${open?'Сейчас открыто':'Сейчас закрыто'}</span></h3><ul><li><span>Пн–Пт</span><span>10:00–18:30</span></li><li><span>Обед</span><span>13:00–14:00</span></li><li><span>Суббота</span><span>10:00–13:00</span></li><li><span>Воскресенье</span><span>выходной</span></li></ul></div>`;
 document.getElementById('sel').innerHTML+=B.map(b=>`<option>${b[1]}</option>`).join('');
-// price tabs with sliding indicator
 const T=document.querySelectorAll('.ptabs button'),ind=document.getElementById('ind');
 T.forEach((t,i)=>t.onclick=()=>{T.forEach(x=>x.setAttribute('aria-selected',x===t));ind.style.transform=`translateX(${i*100}%)`;document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t.dataset.t)});
-// promo carousel: arrows, dots, autoplay paused on hover/touch
 const tr=document.getElementById('track'),sl=[...tr.children],dots=document.getElementById('dots');
 dots.innerHTML=sl.map((_,i)=>`<button aria-label="Акция ${i+1}"></button>`).join('');
 const db=[...dots.children],step=()=>sl[1].offsetLeft-sl[0].offsetLeft;
@@ -411,16 +388,14 @@ db.forEach((b,i)=>b.onclick=()=>go(i));db[0].classList.add('on');
 document.getElementById('prev').onclick=()=>go(cur()-1);document.getElementById('next').onclick=()=>go(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-5?0:cur()+1);
 let hold=false;['mouseenter','touchstart'].forEach(e=>tr.addEventListener(e,()=>hold=true,{passive:true}));tr.addEventListener('mouseleave',()=>hold=false);
 setInterval(()=>{if(!hold&&document.visibilityState==='visible')document.getElementById('next').click()},4500);
-// review screenshots (from a-klass72.ru home page) + lightbox
 const R=['2026/01/1000011420-edited-768x1024.jpg','2026/01/1000011451-edited-767x1024.jpg','2026/01/1000011684-1-edited-768x1024.jpg','2026/01/Screenshot_2023-08-21-11-08-23-38_c2981ff8f6f272c01da469086650f8ba-edited-1-767x1024.jpg','2026/01/Screenshot_2025-03-19-20-10-27-60_c2981ff8f6f272c01da469086650f8ba-edited-768x1024.jpg','2026/01/Screenshot_2024-04-23-19-31-22-68_c2981ff8f6f272c01da469086650f8ba-edited-768x1024.jpg'].map(p=>'https://a-klass72.ru/wp-content/uploads/'+p);
 const rt=document.getElementById('rtrack'),lb=document.getElementById('lb');
 rt.innerHTML=R.map(u=>`<button class="shot"><img loading="lazy" src="${u}" alt="Отзыв ученика"></button>`).join('');
 rt.onclick=e=>{const s=e.target.closest('.shot');if(s){lb.querySelector('img').src=s.querySelector('img').src;lb.classList.add('on')}};
 lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
-// reveal, counters, progress
 const fmt=v=>v.toLocaleString('ru-RU');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);
- const c=t.querySelector('[data-count]');if(c){const end=+c.dataset.count,suf=c.dataset.suf||'',t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);c.textContent=fmt(Math.round(end*(1-Math.pow(1-k,3))))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.15});
+const c=t.querySelector('[data-count]');if(c){const end=+c.dataset.count,suf=c.dataset.suf||'',t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1200);c.textContent=fmt(Math.round(end*(1-Math.pow(1-k,3))))+suf;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const prog=document.getElementById('prog');addEventListener('scroll',()=>prog.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%',{passive:true});
 </script>
