@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM автошколы — демо</title>
+<style>
+:root {
+  --bg: #f3f5f8; --card: #fff; --line: #e3e7ee; --text: #1d2433; --muted: #667085;
+  --accent: #2f5bd3; --accent-soft: #e8eefc; --ok: #1f8a4c; --ok-soft: #e4f4ea;
+  --warn: #b25e00; --warn-soft: #fdf0dc; --bad: #c3342f; --bad-soft: #fbe6e5;
+  --radius: 10px; font-size: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+button, input, select, textarea { font: inherit; color: inherit; }
+.app { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+aside { background: #1d2433; color: #cfd6e4; padding: 18px 12px; position: sticky; top: 0; height: 100vh; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; color: #fff; font-weight: 700; font-size: 16px; }
+.brand i { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); display: grid; place-items: center; font-style: normal; }
+nav button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 10px; margin-bottom: 2px; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; text-align: left; }
+nav button:hover { background: #2a3347; }
+nav button.on { background: var(--accent); color: #fff; }
+nav .count { background: #39445c; color: #fff; border-radius: 10px; padding: 0 7px; font-size: 12px; }
+nav button.on .count { background: rgba(255,255,255,.25); }
+.demo-note { margin: 18px 8px 0; font-size: 12px; color: #8d98ae; line-height: 1.4; }
+main { padding: 22px 28px 40px; min-width: 0; }
+.top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.top h1 { font-size: 22px; margin: 0; flex: 1; }
+.btn { border: 1px solid var(--line); background: var(--card); padding: 7px 13px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: #c4cbd8; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn.danger { color: var(--bad); }
+.btn.sm { padding: 4px 9px; font-size: 13px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.card h3 { margin: 0 0 12px; font-size: 15px; }
+.grid { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 14px; }
+.kpi .v { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.kpi .s { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.two { grid-template-columns: 1fr 1fr; }
+.three { grid-template-columns: repeat(3, 1fr); }
+.muted { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 8px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: #f7f9fc; }
+.tbl { overflow-x: auto; padding: 0; }
+.tbl table tr:last-child td { border-bottom: 0; }
+.tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; background: #eef1f5; color: #475467; white-space: nowrap; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); }
+.tag.warn { background: var(--warn-soft); color: var(--warn); }
+.tag.bad { background: var(--bad-soft); color: var(--bad); }
+.tag.acc { background: var(--accent-soft); color: var(--accent); }
+.bar { height: 7px; background: #edf0f5; border-radius: 4px; overflow: hidden; min-width: 70px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.row { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.row:last-child { border-bottom: 0; }
+.row .grow { flex: 1; min-width: 0; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters input, .filters select, .field input, .field select, .field textarea { border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 7px 10px; }
+.filters input { min-width: 240px; }
+/* kanban */
+.board { display: grid; grid-template-columns: repeat(4, minmax(220px, 1fr)); gap: 12px; align-items: start; }
+.col { background: #e9edf3; border-radius: var(--radius); padding: 10px; min-height: 200px; }
+.col.over { outline: 2px dashed var(--accent); }
+.col h4 { margin: 2px 4px 10px; font-size: 13px; display: flex; justify-content: space-between; }
+.lead { background: #fff; border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: grab; border: 1px solid var(--line); }
+.lead:hover { border-color: #b9c3d6; }
+.lead b { display: block; margin-bottom: 3px; }
+.lead .meta { display: flex; justify-content: space-between; gap: 6px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+/* schedule */
+.week { display: grid; grid-template-columns: 56px repeat(6, 1fr); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.week > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-height: 44px; padding: 4px; font-size: 12px; }
+.week .hd { background: #f7f9fc; font-weight: 600; text-align: center; padding: 8px 4px; min-height: 0; }
+.week .hd.today { color: var(--accent); }
+.week .hr { color: var(--muted); text-align: right; padding-right: 8px; }
+.week .slot { cursor: pointer; }
+.week .slot:hover { background: #f4f7fd; }
+.lesson { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 5px; padding: 3px 6px; height: 100%; }
+.lesson.exam { background: var(--warn-soft); border-color: var(--warn); }
+/* modal */
+.shade { position: fixed; inset: 0; background: rgba(16, 24, 40, .45); display: grid; place-items: center; z-index: 10; padding: 16px; }
+.modal { background: #fff; border-radius: 12px; width: min(560px, 100%); max-height: 92vh; overflow: auto; padding: 20px; }
+.modal h2 { margin: 0 0 14px; font-size: 18px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.field.wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea { color: var(--text); font-size: 14px; }
+.acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+.acts .left { margin-right: auto; }
+.err { color: var(--bad); font-size: 13px; margin-top: 10px; min-height: 1em; }
+.info { display: grid; grid-template-columns: 150px 1fr; gap: 6px 12px; margin-bottom: 14px; }
+.info span:nth-child(odd) { color: var(--muted); }
+.sub { margin: 16px 0 8px; font-size: 14px; }
+.empty { color: var(--muted); padding: 10px 0; }
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(2, 1fr); } .three { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  aside { position: static; height: auto; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav button { width: auto; }
+  .demo-note { display: none; }
+  .two, .three { grid-template-columns: 1fr; }
+  main { padding: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand"><i>А</i>Автошкола</div>
+    <nav id="nav"></nav>
+    <p class="demo-note">Демо-версия. Данные вымышленные и хранятся только в этом браузере.</p>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="modal"></div>
+<script>
+"use strict";
+// ---------- helpers ----------
+const KEY = "crm-demo-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const rub = n => Math.round(n).toLocaleString("ru-RU") + " ₽";
+const pad = n => String(n).padStart(2, "0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const TODAY = iso(new Date());
+const addDays = (s, n) => { const d = new Date(s + "T12:00"); d.setDate(d.getDate() + n); return iso(d); };
+const daysTo = s => Math.round((new Date(s + "T12:00") - new Date(TODAY + "T12:00")) / 864e5);
+const fmt = s => s ? new Date(s + "T12:00").toLocaleDateString("ru-RU", {day: "numeric", month: "short"}) : "—";
+const fmtY = s => s ? new Date(s + "T12:00").toLocaleDateString("ru-RU") : "—";
+const monday = s => { const d = new Date(s + "T12:00"); return addDays(s, -((d.getDay() + 6) % 7)); };
+const uid = p => p + Math.random().toString(36).slice(2, 8);
+const by = (arr, id) => arr.find(x => x.id === id);
+const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
+
+// ---------- demo data ----------
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function makeDemo() {
+  const R = rng(72), pick = a => a[Math.floor(R() * a.length)], int = (a, b) => a + Math.floor(R() * (b - a + 1));
+  const SUR = ["Иванов", "Смирнов", "Кузнецов", "Попов", "Васильев", "Петров", "Соколов", "Михайлов", "Новиков", "Фёдоров", "Морозов", "Волков", "Алексеев", "Лебедев", "Семёнов", "Егоров", "Павлов", "Козлов", "Степанов", "Николаев", "Орлов", "Андреев", "Макаров", "Никитин", "Захаров", "Зайцев", "Соловьёв", "Борисов", "Яковлев", "Григорьев"];
+  const M = ["Александр", "Дмитрий", "Максим", "Сергей", "Андрей", "Алексей", "Артём", "Илья", "Кирилл", "Михаил", "Никита", "Иван", "Егор", "Роман"];
+  const F = ["Анна", "Мария", "Елена", "Дарья", "Алина", "Ирина", "Екатерина", "Полина", "Ольга", "Виктория", "Ксения", "Софья", "Юлия", "Татьяна"];
+  const person = () => R() < .5 ? `${pick(SUR)} ${pick(M)}` : `${pick(SUR)}а ${pick(F)}`;
+  const phone = () => `+7 9${int(0, 99).toString().padStart(2, "0")} ${int(100, 999)}-${pad(int(0, 99))}-${pad(int(0, 99))}`;
+  const L = "АВЕКМНОРСТУХ", plate = () => `${pick(L)} ${int(100, 999)} ${pick(L)}${pick(L)}`;
+
+  const branches = [
+    {id: "b1", name: "Центр", addr: "ул. Ленина, 10"},
+    {id: "b2", name: "Северный", addr: "ул. Мира, 45"},
+    {id: "b3", name: "Южный", addr: "ул. Садовая, 7"},
+  ];
+  const carModels = [["Lada Vesta", "МКПП"], ["Kia Rio", "АКПП"], ["Hyundai Solaris", "МКПП"], ["Lada Granta", "МКПП"], ["Kia Rio", "АКПП"], ["Skoda Rapid", "АКПП"], ["Lada Vesta", "МКПП"], ["Renault Logan", "МКПП"]];
+  const cars = carModels.map(([model, gear], i) => {
+    const mileage = int(30, 160) * 1000 + int(0, 999);
+    return {
+      id: "c" + (i + 1), model, gear, plate: plate(), year: int(2017, 2024), branch: branches[i % 3].id,
+      mileage, nextToKm: Math.ceil(mileage / 15000) * 15000,
+      toDate: addDays(TODAY, -int(60, 300)),
+      osago: addDays(TODAY, [12, 140, 200, 25, 260, 90, 310, 5][i]),
+      status: i === 7 ? "repair" : i === 6 ? "reserve" : "work",
+      log: [
+        {id: uid("l"), date: addDays(TODAY, -int(20, 60)), kind: "ТО", text: "Плановое ТО: масло, фильтры", cost: int(6, 12) * 1000},
+        {id: uid("l"), date: addDays(TODAY, -int(70, 160)), kind: "Ремонт", text: pick(["Замена сцепления", "Тормозные колодки", "Замена шин на зимние", "Подвеска: стойки стабилизатора", "Замена аккумулятора"]), cost: int(4, 28) * 1000},
+      ],
+    };
+  });
+  // Car 3: TO due soon by km; car 5: TO due by date in 9 days
+  cars[2].nextToKm = cars[2].mileage + 600;
+  cars[4].toDate = addDays(TODAY, -356);
+  cars[7].log.unshift({id: uid("l"), date: addDays(TODAY, -2), kind: "Ремонт", text: "В сервисе: коробка передач", cost: 0});
+
+  const instructors = ["Сергеев Олег", "Тимофеев Павел", "Белова Наталья", "Комаров Виктор", "Гусев Денис", "Ершова Марина"].map((name, i) => ({
+    id: "i" + (i + 1), name, phone: phone(), branch: branches[i % 3].id, car: "c" + (i + 1), since: 2010 + int(0, 12),
+  }));
+  const groups = [
+    {id: "g1", name: "B-31", branch: "b1", start: addDays(TODAY, -75), days: "пн, ср 19:00", exam: addDays(TODAY, 6)},
+    {id: "g2", name: "B-32", branch: "b2", start: addDays(TODAY, -40), days: "вт, чт 18:30", exam: addDays(TODAY, 38)},
+    {id: "g3", name: "B-33", branch: "b3", start: addDays(TODAY, -10), days: "сб 11:00", exam: addDays(TODAY, 72)},
+    {id: "g4", name: "B-30", branch: "b1", start: addDays(TODAY, -120), days: "пн, ср 19:00", exam: addDays(TODAY, -30)},
+  ];
+  const PRICE = {"МКПП": 48000, "АКПП": 52000};
+  const students = [], payments = [];
+  for (let k = 0; k < 42; k++) {
+    const g = groups[k % 4], ins = instructors[k % 6], gear = by(cars, ins.car).gear;
+    const progress = g.id === "g4" ? 1 : g.id === "g1" ? .8 : g.id === "g2" ? .45 : .1;
+    let status = g.id === "g4" ? (R() < .6 ? "passed" : "gibdd") : "study";
+    if (k === 13 || k === 29) status = "dropped";
+    const price = PRICE[gear], paidPart = status === "passed" ? 1 : Math.min(1, progress + R() * .5);
+    const paid = Math.round(price * paidPart / 1000) * 1000;
+    const s = {
+      id: "s" + (k + 1), name: person(), phone: phone(), group: g.id, instructor: ins.id, cat: "B", gear, price, paid,
+      hours: Math.min(56, Math.round(56 * progress * (0.7 + R() * .5) / 2) * 2), hoursTotal: 56,
+      theory: g.id === "g4" ? "passed" : g.id === "g1" && R() < .5 ? "passed" : "none",
+      medical: R() < .9, status, created: addDays(g.start, -int(1, 10)), note: "",
+    };
+    students.push(s);
+    let left = paid, n = 0;
+    while (left > 0) {
+      const part = n === 2 || left <= 20000 ? left : Math.min(left, pick([10000, 15000, 20000, 24000]));
+      payments.push({id: uid("p"), student: s.id, date: addDays(s.created, n * 25 + int(0, 5)), sum: part, method: pick(["Карта", "Наличные", "Перевод", "Карта"])});
+      left -= part; n++;
+    }
+  }
+  const STAGES = ["new", "new", "new", "contact", "contact", "contact", "contact", "signed", "signed", "lost", "lost"];
+  const leads = Array.from({length: 22}, (_, k) => ({
+    id: "d" + (k + 1), name: person(), phone: phone(), source: pick(["Бот в Telegram", "Сайт", "Звонок", "Бот в Telegram", "Сайт", "Рекомендация"]),
+    cat: R() < .85 ? "B" : pick(["A", "C"]), gear: pick(["МКПП", "АКПП"]), branch: pick(branches).id,
+    stage: STAGES[k % STAGES.length], date: addDays(TODAY, -int(0, 20)), note: pick(["", "Просит рассрочку", "Перезвонить вечером", "Интересует автомат", "Студент, нужна скидка", ""]), student: null,
+  }));
+  const lessons = [], start = addDays(monday(TODAY), -7);
+  for (const ins of instructors) {
+    const mine = students.filter(s => s.instructor === ins.id && s.status === "study");
+    if (!mine.length) continue;
+    for (let d = 0; d < 21; d++) {
+      if (d % 7 === 6) continue;
+      const date = addDays(start, d), hours = [8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 19].filter(() => R() < .45);
+      for (const h of hours) lessons.push({id: uid("x"), date, time: h, instructor: ins.id, student: pick(mine).id, car: ins.car, kind: "practice"});
+    }
+  }
+  return {branches, cars, instructors, groups, students, payments, leads, lessons};
+}
+
+let db = load();
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.students) return v; } catch (e) {} return makeDemo(); }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} } // no storage (e.g. sandboxed preview): works until reload
+
+// ---------- domain ----------
+const STAGE = {new: "Новая", contact: "Связались", signed: "Записан", lost: "Отказ"};
+const SSTATUS = {study: ["Учится", "acc"], gibdd: ["Экзамен ГИБДД", "warn"], passed: ["Получил права", "ok"], dropped: ["Отчислен", ""]};
+const CSTATUS = {work: ["В работе", "ok"], repair: ["В ремонте", "bad"], reserve: ["Резерв", ""]};
+const debt = s => s.status === "dropped" ? 0 : Math.max(0, s.price - s.paid);
+const nameOf = (arr, id) => by(db[arr], id)?.name ?? "—";
+const carName = id => { const c = by(db.cars, id); return c ? `${c.model} ${c.plate}` : "—"; };
+function carAlerts(c) {
+  const a = [], km = c.nextToKm - c.mileage, to = daysTo(addDays(c.toDate, 365)), os = daysTo(c.osago);
+  if (km <= 0) a.push(["ТО просрочено по пробегу", "bad"]); else if (km <= 1500) a.push([`ТО через ${km.toLocaleString("ru-RU")} км`, "warn"]);
+  if (to < 0) a.push(["ТО просрочено по сроку", "bad"]); else if (to <= 30) a.push([`ТО по сроку через ${to} дн.`, "warn"]);
+  if (os < 0) a.push(["ОСАГО истекло", "bad"]); else if (os <= 30) a.push([`ОСАГО: ${os} дн.`, "warn"]);
+  return a;
+}
+const tag = ([t, c]) => `<span class="tag ${c}">${esc(t)}</span>`;
+const weekLessons = (from) => db.lessons.filter(l => l.date >= from && l.date < addDays(from, 7));
+
+// ---------- views ----------
+let view = location.hash.slice(1) || "dash";
+const ui = {q: "", status: "active", group: "", week: monday(TODAY), instr: "i1", payTab: "debts"};
+const VIEWS = {
+  dash: ["Сводка", viewDash],
+  leads: ["Заявки", viewLeads, () => db.leads.filter(l => l.stage === "new").length],
+  students: ["Ученики", viewStudents],
+  schedule: ["Расписание", viewSchedule],
+  groups: ["Группы", viewGroups],
+  payments: ["Оплаты", viewPayments, () => db.students.filter(s => debt(s) > 0 && s.status !== "study").length],
+  instructors: ["Инструкторы", viewInstructors],
+  cars: ["Автопарк", viewCars, () => db.cars.filter(c => carAlerts(c).length || c.status === "repair").length],
+};
+
+function render() {
+  if (!VIEWS[view]) view = "dash";
+  $("#nav").innerHTML = Object.entries(VIEWS).map(([id, [t, , n]]) => {
+    const c = n ? n() : 0;
+    return `<button class="${id === view ? "on" : ""}" data-act="go" data-id="${id}">${t}${c ? `<span class="count">${c}</span>` : ""}</button>`;
+  }).join("");
+  $("#main").innerHTML = VIEWS[view][1]();
+  if (view === "leads") bindBoard();
+}
+const header = (title, extra = "") => `<div class="top"><h1>${title}</h1>${extra}<button class="btn" data-act="reset">↺ Сбросить демо</button></div>`;
+
+function viewDash() {
+  const week = addDays(TODAY, -7), newLeads = db.leads.filter(l => l.date >= week);
+  const decided = db.leads.filter(l => l.stage === "signed" || l.stage === "lost");
+  const conv = decided.length ? Math.round(100 * decided.filter(l => l.stage === "signed").length / decided.length) : 0;
+  const active = db.students.filter(s => s.status === "study" || s.status === "gibdd");
+  const debtors = db.students.filter(s => debt(s) > 0).sort((a, b) => debt(b) - debt(a));
+  const monthPaid = sum(db.payments.filter(p => p.date >= TODAY.slice(0, 8) + "01"), p => p.sum);
+  const wk = weekLessons(monday(TODAY));
+  const load = db.instructors.map(i => [i, wk.filter(l => l.instructor === i.id).length]);
+  const alerts = db.cars.flatMap(c => [...(c.status === "repair" ? [["В ремонте", "bad"]] : []), ...carAlerts(c)].map(a => [c, a]));
+  const exams = db.groups.filter(g => daysTo(g.exam) >= 0).sort((a, b) => a.exam.localeCompare(b.exam));
+  return header("Сводка") + `
+  <div class="grid kpis">
+    <div class="card kpi"><div class="muted">Новые заявки за 7 дней</div><div class="v">${newLeads.length}</div><div class="s">${db.leads.filter(l => l.stage === "new").length} ждут звонка</div></div>
+    <div class="card kpi"><div class="muted">Конверсия в запись</div><div class="v">${conv}%</div><div class="s">из закрытых заявок</div></div>
+    <div class="card kpi"><div class="muted">Учатся сейчас</div><div class="v">${active.length}</div><div class="s">в ${db.groups.filter(g => daysTo(g.exam) >= 0).length} группах</div></div>
+    <div class="card kpi"><div class="muted">Оплачено в этом месяце</div><div class="v">${rub(monthPaid)}</div><div class="s">долг учеников: ${rub(sum(debtors, debt))}</div></div>
+  </div>
+  <div class="grid three">
+    <div class="card"><h3>Должники</h3>${debtors.slice(0, 6).map(s => `<div class="row click" data-act="student" data-id="${s.id}" style="cursor:pointer"><div class="grow">${esc(s.name)}<div class="muted">${nameOf("groups", s.group)}</div></div><b>${rub(debt(s))}</b></div>`).join("") || `<div class="empty">Долгов нет</div>`}
+      <button class="btn sm" data-act="go" data-id="payments" style="margin-top:10px">Все оплаты</button></div>
+    <div class="card"><h3>Ближайшие экзамены</h3>${exams.map(g => `<div class="row"><div class="grow">Группа ${esc(g.name)}<div class="muted">${db.students.filter(s => s.group === g.id && s.status === "study").length} учеников · ${nameOf("branches", g.branch)}</div></div><span class="tag ${daysTo(g.exam) <= 7 ? "warn" : ""}">${fmt(g.exam)}</span></div>`).join("")}</div>
+    <div class="card"><h3>Автопарк: внимание</h3>${alerts.map(([c, a]) => `<div class="row" data-act="car" data-id="${c.id}" style="cursor:pointer"><div class="grow">${esc(c.model)}<div class="muted">${esc(c.plate)}</div></div>${tag(a)}</div>`).join("") || `<div class="empty">Всё в порядке</div>`}</div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>Загрузка инструкторов на этой неделе</h3>
+    ${load.map(([i, n]) => `<div class="row"><div style="width:180px">${esc(i.name)}</div><div class="grow"><div class="bar"><i style="width:${Math.min(100, n / 48 * 100)}%"></i></div></div><div class="muted" style="width:90px;text-align:right">${n} из 48 ч</div></div>`).join("")}
+  </div>`;
+}
+
+function viewLeads() {
+  const cols = Object.entries(STAGE).map(([st, t]) => {
+    const list = db.leads.filter(l => l.stage === st).sort((a, b) => b.date.localeCompare(a.date));
+    return `<div class="col" data-stage="${st}"><h4>${t}<span class="muted">${list.length}</span></h4>${list.map(l => `
+      <div class="lead" draggable="true" data-id="${l.id}" data-act="lead"><b>${esc(l.name)}</b><span class="muted">${esc(l.phone)}</span>
+        ${l.note ? `<div style="margin-top:5px">${esc(l.note)}</div>` : ""}
+        <div class="meta"><span class="tag ${l.source.startsWith("Бот") ? "acc" : ""}">${esc(l.source)}</span><span>${l.cat} · ${fmt(l.date)}</span></div></div>`).join("")}</div>`;
+  }).join("");
+  return header("Заявки", `<button class="btn primary" data-act="lead">+ Заявка</button>`) + `<p class="muted" style="margin:-8px 0 14px">Перетащите карточку в другую колонку, чтобы сменить этап. Заявки из бота и с сайта появляются в «Новых» сами.</p><div class="board">${cols}</div>`;
+}
+function bindBoard() {
+  document.querySelectorAll(".lead").forEach(el => el.addEventListener("dragstart", e => e.dataTransfer.setData("text", el.dataset.id)));
+  document.querySelectorAll(".col").forEach(col => {
+    col.addEventListener("dragover", e => { e.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", () => col.classList.remove("over"));
+    col.addEventListener("drop", e => { e.preventDefault(); const l = by(db.leads, e.dataTransfer.getData("text")); if (l) { l.stage = col.dataset.stage; save(); render(); } });
+  });
+}
+
+function viewStudents() {
+  const q = ui.q.toLowerCase();
+  const list = db.students.filter(s => (ui.status === "all" || (ui.status === "active" ? ["study", "gibdd"].includes(s.status) : s.status === ui.status))
+    && (!ui.group || s.group === ui.group) && (!q || (s.name + s.phone).toLowerCase().includes(q)));
+  return header("Ученики", `<button class="btn primary" data-act="student-new">+ Ученик</button>`) + `
+  <div class="filters">
+    <input type="search" placeholder="Поиск по имени или телефону" value="${esc(ui.q)}" data-ui="q">
+    <select data-ui="status">${[["active", "Учатся и сдают"], ["all", "Все"], ...Object.entries(SSTATUS).map(([k, v]) => [k, v[0]])].map(([k, t]) => `<option value="${k}" ${ui.status === k ? "selected" : ""}>${t}</option>`).join("")}</select>
+    <select data-ui="group"><option value="">Все группы</option>${db.groups.map(g => `<option value="${g.id}" ${ui.group === g.id ? "selected" : ""}>${g.name}</option>`).join("")}</select>
+    <span class="muted" style="align-self:center">${list.length} чел.</span>
+  </div>
+  <div class="card tbl"><table><thead><tr><th>Ученик</th><th>Группа</th><th>Инструктор</th><th>Практика</th><th>Теория</th><th>Оплата</th><th>Статус</th></tr></thead><tbody>
+  ${list.map(s => `<tr class="click" data-act="student" data-id="${s.id}">
+    <td><b>${esc(s.name)}</b><div class="muted">${esc(s.phone)}</div></td><td>${nameOf("groups", s.group)}<div class="muted">${s.cat} · ${s.gear}</div></td><td>${nameOf("instructors", s.instructor)}</td>
+    <td><div class="bar"><i style="width:${s.hours / s.hoursTotal * 100}%"></i></div><span class="muted">${s.hours} из ${s.hoursTotal} ч</span></td>
+    <td>${s.theory === "passed" ? tag(["Сдан", "ok"]) : tag(["Не сдан", ""])}</td>
+    <td>${debt(s) ? `<span style="color:var(--bad)">долг ${rub(debt(s))}</span>` : `<span class="muted">оплачено</span>`}</td><td>${tag(SSTATUS[s.status])}</td></tr>`).join("") || `<tr><td colspan="7" class="empty">Никого не найдено</td></tr>`}
+  </tbody></table></div>`;
+}
+
+function viewSchedule() {
+  const ins = by(db.instructors, ui.instr), days = [0, 1, 2, 3, 4, 5].map(d => addDays(ui.week, d));
+  const wk = weekLessons(ui.week).filter(l => l.instructor === ins.id);
+  let cells = `<div class="hd"></div>` + days.map(d => `<div class="hd ${d === TODAY ? "today" : ""}">${new Date(d + "T12:00").toLocaleDateString("ru-RU", {weekday: "short", day: "numeric", month: "short"})}</div>`).join("");
+  for (let h = 8; h <= 19; h++) {
+    cells += `<div class="hr">${h}:00</div>` + days.map(d => {
+      const l = wk.find(x => x.date === d && x.time === h);
+      return `<div class="slot" data-act="lesson" data-date="${d}" data-time="${h}" ${l ? `data-id="${l.id}"` : ""}>${l ? `<div class="lesson ${l.kind === "exam" ? "exam" : ""}">${esc(nameOf("students", l.student))}<div class="muted">${l.kind === "exam" ? "внутр. экзамен" : esc(by(db.cars, l.car)?.plate ?? "")}</div></div>` : ""}</div>`;
+    }).join("");
+  }
+  const car = by(db.cars, ins.car);
+  return header("Расписание практики") + `
+  <div class="filters">
+    <select data-ui="instr">${db.instructors.map(i => `<option value="${i.id}" ${i.id === ui.instr ? "selected" : ""}>${esc(i.name)}</option>`).join("")}</select>
+    <button class="btn" data-act="week" data-d="-7">← Неделя</button><button class="btn" data-act="week" data-d="0">Текущая</button><button class="btn" data-act="week" data-d="7">Неделя →</button>
+    <span class="muted" style="align-self:center">${wk.length} занятий · авто: ${car ? `${esc(car.model)} ${esc(car.plate)}` : "не закреплено"}${car && car.status !== "work" ? " " + tag(CSTATUS[car.status]) : ""}</span>
+  </div>
+  <p class="muted" style="margin:-4px 0 12px">Нажмите на пустую ячейку, чтобы записать ученика, или на занятие, чтобы перенести или отменить его.</p>
+  <div class="week">${cells}</div>`;
+}
+
+function viewGroups() {
+  return header("Группы (теория)", `<button class="btn primary" data-act="group">+ Группа</button>`) + `<div class="grid three">${db.groups.slice().sort((a, b) => b.start.localeCompare(a.start)).map(g => {
+    const st = db.students.filter(s => s.group === g.id && s.status !== "dropped"), d = daysTo(g.exam);
+    return `<div class="card" data-act="group" data-id="${g.id}" style="cursor:pointer"><h3>Группа ${esc(g.name)} ${d < 0 ? tag(["Выпущена", ""]) : d <= 7 ? tag(["Экзамен скоро", "warn"]) : tag(["Идёт обучение", "acc"])}</h3>
+      <div class="info" style="grid-template-columns:110px 1fr;margin:0"><span>Филиал</span><span>${nameOf("branches", g.branch)}</span><span>Занятия</span><span>${esc(g.days)}</span><span>Старт</span><span>${fmtY(g.start)}</span><span>Внутр. экзамен</span><span>${fmtY(g.exam)}</span><span>Учеников</span><span>${st.length} · теорию сдали ${st.filter(s => s.theory === "passed").length}</span></div></div>`;
+  }).join("")}</div>`;
+}
+
+function viewPayments() {
+  const tabs = `<div class="filters">${[["debts", "Должники"], ["all", "Все платежи"]].map(([k, t]) => `<button class="btn ${ui.payTab === k ? "primary" : ""}" data-act="paytab" data-id="${k}">${t}</button>`).join("")}</div>`;
+  const debtors = db.students.filter(s => debt(s) > 0).sort((a, b) => debt(b) - debt(a));
+  const body = ui.payTab === "debts"
+    ? `<div class="card tbl"><table><thead><tr><th>Ученик</th><th>Группа</th><th>Стоимость</th><th>Оплачено</th><th>Долг</th><th>Последний платёж</th><th></th></tr></thead><tbody>${debtors.map(s => {
+        const last = db.payments.filter(p => p.student === s.id).sort((a, b) => b.date.localeCompare(a.date))[0];
+        return `<tr><td><b>${esc(s.name)}</b><div class="muted">${esc(s.phone)}</div></td><td>${nameOf("groups", s.group)}</td><td>${rub(s.price)}</td><td>${rub(s.paid)}</td><td style="color:var(--bad)"><b>${rub(debt(s))}</b></td><td>${last ? fmt(last.date) : "—"}</td><td><button class="btn sm" data-act="pay" data-id="${s.id}">Внести оплату</button></td></tr>`;
+      }).join("")}</tbody></table></div>`
+    : `<div class="card tbl"><table><thead><tr><th>Дата</th><th>Ученик</th><th>Способ</th><th style="text-align:right">Сумма</th></tr></thead><tbody>${db.payments.slice().sort((a, b) => b.date.localeCompare(a.date)).map(p => `<tr class="click" data-act="student" data-id="${p.student}"><td>${fmtY(p.date)}</td><td>${esc(nameOf("students", p.student))}</td><td>${esc(p.method)}</td><td style="text-align:right">${rub(p.sum)}</td></tr>`).join("")}</tbody></table></div>`;
+  const month = TODAY.slice(0, 8) + "01";
+  return header("Оплаты") + `<div class="grid kpis">
+    <div class="card kpi"><div class="muted">Поступило в этом месяце</div><div class="v">${rub(sum(db.payments.filter(p => p.date >= month), p => p.sum))}</div></div>
+    <div class="card kpi"><div class="muted">Долг учеников</div><div class="v">${rub(sum(debtors, debt))}</div><div class="s">${debtors.length} чел.</div></div>
+    <div class="card kpi"><div class="muted">Средний чек</div><div class="v">${rub(sum(db.students, s => s.price) / db.students.length)}</div></div>
+    <div class="card kpi"><div class="muted">Расходы на автопарк за год</div><div class="v">${rub(sum(db.cars.flatMap(c => c.log).filter(x => daysTo(x.date) > -365), x => x.cost))}</div></div>
+  </div>${tabs}${body}`;
+}
+
+function viewInstructors() {
+  const wk = weekLessons(monday(TODAY));
+  return header("Инструкторы") + `<div class="card tbl"><table><thead><tr><th>Инструктор</th><th>Филиал</th><th>Автомобиль</th><th>Учеников</th><th>Загрузка недели</th><th>Сдали с первого раза</th></tr></thead><tbody>${db.instructors.map(i => {
+    const st = db.students.filter(s => s.instructor === i.id), n = wk.filter(l => l.instructor === i.id).length, car = by(db.cars, i.car);
+    const done = st.filter(s => s.status === "passed").length, all = st.filter(s => ["passed", "gibdd"].includes(s.status)).length;
+    return `<tr class="click" data-act="instructor" data-id="${i.id}"><td><b>${esc(i.name)}</b><div class="muted">${esc(i.phone)} · стаж с ${i.since}</div></td><td>${nameOf("branches", i.branch)}</td>
+      <td>${car ? `${esc(car.model)} <span class="muted">${esc(car.plate)}</span> ${car.status !== "work" ? tag(CSTATUS[car.status]) : ""}` : "—"}</td>
+      <td>${st.filter(s => s.status === "study").length}</td><td><div class="bar"><i style="width:${Math.min(100, n / 48 * 100)}%"></i></div><span class="muted">${n} из 48 ч</span></td><td>${all ? Math.round(100 * done / all) + "%" : "—"}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+function viewCars() {
+  return header("Автопарк", `<button class="btn primary" data-act="car-new">+ Автомобиль</button>`) + `<div class="card tbl"><table><thead><tr><th>Автомобиль</th><th>КПП</th><th>Инструктор</th><th>Пробег</th><th>Следующее ТО</th><th>ОСАГО до</th><th>Расходы за год</th><th>Статус</th></tr></thead><tbody>${db.cars.map(c => {
+    const ins = db.instructors.find(i => i.car === c.id), al = carAlerts(c);
+    return `<tr class="click" data-act="car" data-id="${c.id}"><td><b>${esc(c.model)}</b> <span class="muted">${c.year}</span><div class="muted">${esc(c.plate)} · ${nameOf("branches", c.branch)}</div></td><td>${c.gear}</td><td>${ins ? esc(ins.name) : `<span class="muted">не закреплён</span>`}</td>
+      <td>${c.mileage.toLocaleString("ru-RU")} км</td><td>${c.nextToKm.toLocaleString("ru-RU")} км<div class="muted">или до ${fmtY(addDays(c.toDate, 365))}</div></td><td>${fmtY(c.osago)}</td>
+      <td>${rub(sum(c.log.filter(x => daysTo(x.date) > -365), x => x.cost))}</td><td>${tag(CSTATUS[c.status])} ${al.map(tag).join(" ")}</td></tr>`;
+  }).join("")}</tbody></table></div>`;
+}
+
+// ---------- modals ----------
+let onSave = null;
+function modal(title, html, cb, extra = "") {
+  onSave = cb;
+  $("#modal").innerHTML = `<div class="shade" data-act="close-bg"><div class="modal"><h2>${title}</h2><form id="mf">${html}<div class="err" id="merr"></div>
+    <div class="acts">${extra}<button type="button" class="btn" data-act="close">${cb ? "Отмена" : "Закрыть"}</button>${cb ? `<button class="btn primary">Сохранить</button>` : ""}</div></form></div></div>`;
+  $("#mf").onsubmit = e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); const err = onSave(f); if (err) $("#merr").textContent = err; else { closeModal(); save(); render(); } };
+  $("#mf").querySelector("input,select")?.focus();
+}
+function closeModal() { $("#modal").innerHTML = ""; onSave = null; }
+const fld = (label, nm, val = "", type = "text", wide) => `<label class="field ${wide ? "wide" : ""}">${label}<input name="${nm}" type="${type}" value="${esc(val)}" ${type === "number" ? 'min="0"' : ""}></label>`;
+const sel = (label, nm, opts, val, wide) => `<label class="field ${wide ? "wide" : ""}">${label}<select name="${nm}">${opts.map(([k, t]) => `<option value="${esc(k)}" ${String(k) === String(val) ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
+const area = (label, nm, val) => `<label class="field wide">${label}<textarea name="${nm}" rows="2">${esc(val)}</textarea></label>`;
+const opts = arr => db[arr].map(x => [x.id, x.name ?? `${x.model} ${x.plate}`]);
+const need = (...v) => v.every(x => String(x ?? "").trim()) ? null : "Заполните обязательные поля";
+
+function leadModal(id) {
+  const l = by(db.leads, id) || {name: "", phone: "", source: "Звонок", cat: "B", gear: "МКПП", branch: "b1", stage: "new", note: ""};
+  const conv = l.id && !l.student && l.stage !== "lost" ? `<button type="button" class="btn left" data-act="lead-convert" data-id="${l.id}">Оформить ученика</button>` : l.student ? `<button type="button" class="btn left" data-act="student" data-id="${l.student}">Карточка ученика</button>` : "";
+  modal(l.id ? "Заявка" : "Новая заявка", `<div class="fields">${fld("Имя *", "name", l.name)}${fld("Телефон *", "phone", l.phone, "tel")}
+    ${sel("Источник", "source", ["Бот в Telegram", "Сайт", "Звонок", "Рекомендация", "Соцсети"].map(x => [x, x]), l.source)}${sel("Этап", "stage", Object.entries(STAGE), l.stage)}
+    ${sel("Категория", "cat", ["A", "B", "C"].map(x => [x, x]), l.cat)}${sel("КПП", "gear", [["МКПП", "МКПП"], ["АКПП", "АКПП"]], l.gear)}${sel("Филиал", "branch", opts("branches"), l.branch, true)}${area("Комментарий", "note", l.note)}</div>
+    ${l.id ? `<p class="muted">Заявка от ${fmtY(l.date)}</p>` : ""}`, f => {
+    const e = need(f.name, f.phone); if (e) return e;
+    if (l.id) Object.assign(l, f); else db.leads.push({...f, id: uid("d"), date: TODAY, student: null});
+  }, conv);
+}
+function studentModal(id, prefill) {
+  const s = by(db.students, id);
+  if (!s) {
+    const p = prefill || {};
+    const g0 = db.groups.find(g => daysTo(g.start) > -30) || db.groups[0];
+    return modal("Новый ученик", `<div class="fields">${fld("ФИО *", "name", p.name)}${fld("Телефон *", "phone", p.phone, "tel")}${sel("Группа", "group", opts("groups"), g0.id)}
+      ${sel("Инструктор", "instructor", db.instructors.map(i => [i.id, `${i.name} · ${by(db.cars, i.car)?.gear ?? ""}`]), "i1")}${fld("Стоимость, ₽", "price", p.gear === "АКПП" ? 52000 : 48000, "number")}${fld("Первый платёж, ₽", "paid", 0, "number")}</div>`, f => {
+      const e = need(f.name, f.phone); if (e) return e;
+      const ins = by(db.instructors, f.instructor), sid = uid("s"), paid = +f.paid || 0;
+      db.students.push({id: sid, name: f.name, phone: f.phone, group: f.group, instructor: f.instructor, cat: "B", gear: by(db.cars, ins.car)?.gear ?? "МКПП", price: +f.price || 0, paid, hours: 0, hoursTotal: 56, theory: "none", medical: false, status: "study", created: TODAY, note: ""});
+      if (paid) db.payments.push({id: uid("p"), student: sid, date: TODAY, sum: paid, method: "Карта"});
+      if (p.lead) { const l = by(db.leads, p.lead); l.student = sid; l.stage = "signed"; }
+    });
+  }
+  const pays = db.payments.filter(p => p.student === s.id).sort((a, b) => b.date.localeCompare(a.date));
+  const next = db.lessons.filter(l => l.student === s.id && l.date >= TODAY).sort((a, b) => (a.date + pad(a.time)).localeCompare(b.date + pad(b.time))).slice(0, 3);
+  modal(esc(s.name), `<div class="fields">${fld("Телефон", "phone", s.phone, "tel")}${sel("Статус", "status", Object.entries(SSTATUS).map(([k, v]) => [k, v[0]]), s.status)}
+    ${sel("Группа", "group", opts("groups"), s.group)}${sel("Инструктор", "instructor", opts("instructors"), s.instructor)}
+    ${fld("Часов практики пройдено", "hours", s.hours, "number")}${sel("Внутренний экзамен по теории", "theory", [["none", "Не сдан"], ["passed", "Сдан"]], s.theory)}
+    ${sel("Медсправка", "medical", [["1", "Есть"], ["", "Нет"]], s.medical ? "1" : "")}${fld("Стоимость, ₽", "price", s.price, "number")}${area("Заметка", "note", s.note)}</div>
+    <h4 class="sub">Оплата: ${rub(s.paid)} из ${rub(s.price)} ${debt(s) ? `<span style="color:var(--bad)">· долг ${rub(debt(s))}</span>` : ""}</h4>
+    ${pays.map(p => `<div class="row"><div class="grow">${fmtY(p.date)} · ${esc(p.method)}</div><b>${rub(p.sum)}</b></div>`).join("") || `<div class="empty">Платежей нет</div>`}
+    <h4 class="sub">Ближайшие занятия</h4>${next.map(l => `<div class="row"><div class="grow">${fmt(l.date)}, ${l.time}:00</div><span class="muted">${esc(carName(l.car))}</span></div>`).join("") || `<div class="empty">Не записан</div>`}`, f => {
+    Object.assign(s, {phone: f.phone, status: f.status, group: f.group, instructor: f.instructor, hours: Math.min(+f.hours || 0, s.hoursTotal), theory: f.theory, medical: !!f.medical, price: +f.price || 0, note: f.note});
+  }, `<button type="button" class="btn left" data-act="pay" data-id="${s.id}">Внести оплату</button>`);
+}
+function payModal(id) {
+  const s = by(db.students, id);
+  modal(`Оплата: ${esc(s.name)}`, `<div class="fields">${fld("Сумма, ₽ *", "sum", debt(s) || "", "number")}${sel("Способ", "method", ["Карта", "Наличные", "Перевод"].map(x => [x, x]), "Карта")}${fld("Дата", "date", TODAY, "date", true)}</div>
+    <p class="muted">Долг сейчас: ${rub(debt(s))}</p>`, f => {
+    const n = +f.sum; if (!(n > 0)) return "Укажите сумму";
+    db.payments.push({id: uid("p"), student: s.id, date: f.date || TODAY, sum: n, method: f.method}); s.paid += n;
+  });
+}
+function lessonModal(d) {
+  const l = by(db.lessons, d.id), ins = by(db.instructors, l ? l.instructor : ui.instr);
+  const mine = db.students.filter(s => s.status === "study" && s.instructor === ins.id);
+  const studs = [...mine, ...db.students.filter(s => s.status === "study" && s.instructor !== ins.id)];
+  modal(l ? "Занятие" : `Новое занятие · ${esc(ins.name)}`, `<div class="fields">${fld("Дата", "date", l ? l.date : d.date, "date")}
+    ${sel("Время", "time", Array.from({length: 12}, (_, i) => [i + 8, `${i + 8}:00`]), l ? l.time : d.time)}
+    ${sel("Ученик", "student", studs.map(s => [s.id, s.name + (s.instructor !== ins.id ? " (чужой)" : "")]), l ? l.student : mine[0]?.id, true)}
+    ${sel("Автомобиль", "car", db.cars.map(c => [c.id, `${c.model} ${c.plate} · ${c.gear}${c.status !== "work" ? " · " + CSTATUS[c.status][0] : ""}`]), l ? l.car : ins.car)}
+    ${sel("Тип", "kind", [["practice", "Практика"], ["exam", "Внутренний экзамен"]], l ? l.kind : "practice")}</div>`, f => {
+    const time = +f.time, date = f.date, clash = x => x.id !== l?.id && x.date === date && x.time === time;
+    if (!date) return "Укажите дату";
+    if (db.lessons.some(x => clash(x) && x.instructor === ins.id)) return "У инструктора уже есть занятие в это время";
+    if (db.lessons.some(x => clash(x) && x.car === f.car)) return "Этот автомобиль в это время занят";
+    if (db.lessons.some(x => clash(x) && x.student === f.student)) return "Ученик в это время уже занимается";
+    if (by(db.cars, f.car).status === "repair") return "Автомобиль в ремонте";
+    const v = {date, time, student: f.student, car: f.car, kind: f.kind};
+    if (l) Object.assign(l, v); else db.lessons.push({id: uid("x"), instructor: ins.id, ...v});
+  }, l ? `<button type="button" class="btn danger left" data-act="lesson-del" data-id="${l.id}">Отменить занятие</button>` : "");
+}
+function groupModal(id) {
+  const g = by(db.groups, id) || {name: "", branch: "b1", start: TODAY, days: "", exam: addDays(TODAY, 75)};
+  const st = g.id ? db.students.filter(s => s.group === g.id && s.status !== "dropped") : [];
+  modal(g.id ? `Группа ${esc(g.name)}` : "Новая группа", `<div class="fields">${fld("Название *", "name", g.name)}${sel("Филиал", "branch", opts("branches"), g.branch)}
+    ${fld("Старт", "start", g.start, "date")}${fld("Внутренний экзамен", "exam", g.exam, "date")}${fld("Дни и время занятий", "days", g.days, "text", true)}</div>
+    ${g.id ? `<h4 class="sub">Ученики (${st.length})</h4>${st.map(s => `<div class="row" data-act="student" data-id="${s.id}" style="cursor:pointer"><div class="grow">${esc(s.name)}</div>${s.theory === "passed" ? tag(["Теория сдана", "ok"]) : ""} ${tag(SSTATUS[s.status])}</div>`).join("") || `<div class="empty">Пока никого</div>`}` : ""}`, f => {
+    const e = need(f.name); if (e) return e;
+    if (g.id) Object.assign(g, f); else db.groups.push({...f, id: uid("g")});
+  });
+}
+function instructorModal(id) {
+  const i = by(db.instructors, id);
+  modal(esc(i.name), `<div class="fields">${fld("Телефон", "phone", i.phone, "tel")}${sel("Филиал", "branch", opts("branches"), i.branch)}
+    ${sel("Закреплённый автомобиль", "car", [["", "Нет"], ...db.cars.map(c => [c.id, `${c.model} ${c.plate} · ${c.gear}`])], i.car, true)}</div>
+    <h4 class="sub">Ученики</h4>${db.students.filter(s => s.instructor === i.id && s.status === "study").map(s => `<div class="row"><div class="grow">${esc(s.name)}</div><span class="muted">${s.hours} из ${s.hoursTotal} ч</span></div>`).join("") || `<div class="empty">Нет</div>`}`, f => {
+    const other = f.car && db.instructors.find(x => x.id !== i.id && x.car === f.car);
+    if (other) return `Этот автомобиль уже закреплён за: ${other.name}`;
+    Object.assign(i, f);
+  }, `<button type="button" class="btn left" data-act="open-sched" data-id="${i.id}">Расписание</button>`);
+}
+function carModal(id) {
+  const c = by(db.cars, id) || {model: "", plate: "", year: new Date().getFullYear(), gear: "МКПП", branch: "b1", mileage: 0, nextToKm: 15000, toDate: TODAY, osago: addDays(TODAY, 365), status: "work", log: []};
+  modal(c.id ? `${esc(c.model)} · ${esc(c.plate)}` : "Новый автомобиль", `<div class="fields">${fld("Модель *", "model", c.model)}${fld("Госномер *", "plate", c.plate)}
+    ${fld("Год выпуска", "year", c.year, "number")}${sel("КПП", "gear", [["МКПП", "МКПП"], ["АКПП", "АКПП"]], c.gear)}
+    ${sel("Филиал", "branch", opts("branches"), c.branch)}${sel("Статус", "status", Object.entries(CSTATUS).map(([k, v]) => [k, v[0]]), c.status)}
+    ${fld("Пробег, км", "mileage", c.mileage, "number")}${fld("Следующее ТО на пробеге, км", "nextToKm", c.nextToKm, "number")}
+    ${fld("Дата последнего ТО", "toDate", c.toDate, "date")}${fld("ОСАГО действует до", "osago", c.osago, "date")}</div>
+    ${c.id ? `${carAlerts(c).map(tag).join(" ")}
+    <h4 class="sub">Журнал обслуживания и расходов</h4>
+    <div class="fields" style="grid-template-columns:110px 1fr 100px auto;align-items:end">${sel("Тип", "lk", ["ТО", "Ремонт", "Шины", "Мойка", "Топливо", "Штраф", "Другое"].map(x => [x, x]), "Ремонт")}${fld("Что сделано", "lt", "")}${fld("Сумма, ₽", "lc", "", "number")}<button type="button" class="btn" data-act="car-log" data-id="${c.id}">Добавить</button></div>
+    <div style="margin-top:8px">${c.log.slice().sort((a, b) => b.date.localeCompare(a.date)).map(x => `<div class="row"><span class="muted" style="width:80px">${fmt(x.date)}</span><span class="tag">${esc(x.kind)}</span><div class="grow">${esc(x.text)}</div><b>${x.cost ? rub(x.cost) : "—"}</b></div>`).join("") || `<div class="empty">Записей нет</div>`}</div>` : ""}`, f => {
+    const e = need(f.model, f.plate); if (e) return e;
+    const v = {model: f.model, plate: f.plate, year: +f.year, gear: f.gear, branch: f.branch, status: f.status, mileage: +f.mileage || 0, nextToKm: +f.nextToKm || 0, toDate: f.toDate, osago: f.osago};
+    if (c.id) Object.assign(c, v); else db.cars.push({...v, id: uid("c"), log: []});
+  });
+}
+
+// ---------- events ----------
+const ACT = {
+  go: d => { view = d.id; location.hash = view; closeModal(); render(); scrollTo(0, 0); },
+  reset: () => { if (confirm("Вернуть демо-данные к исходным? Ваши изменения пропадут.")) { try { localStorage.removeItem(KEY); } catch (e) {} db = makeDemo(); render(); } },
+  lead: d => leadModal(d.id),
+  "lead-convert": d => { const l = by(db.leads, d.id); studentModal(null, {name: l.name, phone: l.phone, gear: l.gear, lead: l.id}); },
+  student: d => studentModal(d.id),
+  "student-new": () => studentModal(null),
+  pay: d => payModal(d.id),
+  paytab: d => { ui.payTab = d.id; render(); },
+  lesson: d => lessonModal(d),
+  "lesson-del": d => { db.lessons = db.lessons.filter(l => l.id !== d.id); closeModal(); save(); render(); },
+  week: d => { ui.week = +d.d ? addDays(ui.week, +d.d) : monday(TODAY); render(); },
+  group: d => groupModal(d.id),
+  instructor: d => instructorModal(d.id),
+  "open-sched": d => { ui.instr = d.id; ACT.go({id: "schedule"}); },
+  car: d => carModal(d.id),
+  "car-new": () => carModal(null),
+  "car-log": d => {
+    const c = by(db.cars, d.id), f = $("#mf"), text = f.lt.value.trim();
+    if (!text) { $("#merr").textContent = "Опишите, что сделано"; return; }
+    c.log.push({id: uid("l"), date: TODAY, kind: f.lk.value, text, cost: +f.lc.value || 0});
+    if (f.lk.value === "ТО") { c.toDate = TODAY; c.nextToKm = (+f.mileage.value || c.mileage) + 15000; }
+    save(); carModal(c.id); render();
+  },
+  close: () => closeModal(),
+  "close-bg": (d, e) => { if (e.target.classList.contains("shade")) closeModal(); },
+};
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (el && ACT[el.dataset.act]) ACT[el.dataset.act](el.dataset, e);
+});
+document.addEventListener("input", e => {
+  const k = e.target.dataset?.ui; if (!k) return;
+  ui[k] = e.target.value;
+  if (k === "q") { const pos = e.target.selectionStart; render(); const i = $('[data-ui="q"]'); i.focus(); i.setSelectionRange(pos, pos); } else render();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+addEventListener("hashchange", () => { view = location.hash.slice(1) || "dash"; render(); });
+render();
+</script>
+</body>
+</html>

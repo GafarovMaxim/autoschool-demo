@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автошкола «Класс-В», Тюмень — концепт улучшений autoklassb.ru</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6f2;--card:#fff;--text:#414141;--muted:#6e6f6a;--o:#ec7f1a;--o-d:#cf6a0c;--lime:#afcb1f;--lime-s:#eef4cf;--line:#e4e6dd;--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Golos Text",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;font-size:16px}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;background:var(--o);color:#fff;border-radius:12px;padding:15px 24px;transition:background .15s}
+.btn:hover{background:var(--o-d)}
+.btn.ln{background:#fff;color:var(--text);border:1.5px solid var(--line)}
+.pill{display:inline-block;background:var(--lime);color:#2f3a00;font-weight:700;font-size:13px;border-radius:999px;padding:5px 12px}
+h2{font-size:clamp(26px,3.6vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.lead{color:var(--muted);max-width:620px;margin-bottom:28px}
+section{scroll-margin-top:64px;padding:56px 0}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--lime);font-style:normal;font-weight:800;color:#2f3a00}
+.hdr nav{display:none;gap:24px;font-size:15px;font-weight:500}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--o)}
+.hdr .tel{text-decoration:none;font-weight:800;line-height:1.1;text-align:right}
+.hdr .tel small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+/* hero: offer first on mobile, photo second */
+.hero{padding:24px 0 8px}
+.hgrid{display:grid;gap:20px}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:14px 0}
+.hero p{color:var(--muted);font-size:17px;max-width:520px}
+.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
+.price b{font-size:44px;font-weight:800;color:var(--o);line-height:1}
+.price span{color:var(--muted);font-size:14px;max-width:260px;line-height:1.35}
+.incl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 22px}
+.incl span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14px}
+.photo{border-radius:24px;overflow:hidden;aspect-ratio:16/10;background:#dfe2d6 url(https://autoklassb.ru/img/hero-wide.jpg) center/cover}
+.promo{display:none;background:var(--lime-s);border-left:4px solid var(--lime);border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:18px}
+.promo.on{display:block}
+/* estimator */
+.est{background:#fff;border-radius:24px;padding:22px;border:1px solid var(--line)}
+.est h3{font-size:20px;margin-bottom:4px}
+.est .q{margin-top:16px}
+.est .q p{font-weight:600;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts label{cursor:pointer}
+.opts input{position:absolute;opacity:0}
+.opts span{display:block;text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 8px;font-weight:600;font-size:15px}
+.opts input:checked+span{border-color:var(--o);background:#fff4ea;color:var(--o-d)}
+.opts input:focus-visible+span{outline:2px solid var(--o)}
+.out{background:var(--bg);border-radius:14px;padding:14px 16px;margin:16px 0;font-size:15px}
+.out b{color:var(--text)}
+.est form{display:grid;gap:8px}
+.est input[type=tel],.est input[type=text]{font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:14px;width:100%}
+.est small{font-size:12px;color:var(--muted)}
+.ok{display:none;background:var(--lime-s);border-radius:12px;padding:14px;font-weight:600}
+/* trust strip */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.trust div{background:#fff;border-radius:14px;padding:12px 14px;font-size:14px;border:1px solid var(--line)}
+.trust b{display:block;font-size:16px}
+/* services table */
+.svc{background:#fff;border-radius:var(--r);border:1px solid var(--line);overflow:hidden}
+.svc .r{display:flex;justify-content:space-between;gap:14px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:center}
+.svc .r:last-child{border:0}
+.svc h4{font-size:16px}
+.svc p{font-size:14px;color:var(--muted)}
+.svc b{white-space:nowrap;font-size:18px}
+.svc .r.main{background:#fff4ea}
+.svc .r.main b{color:var(--o-d)}
+.pay{display:grid;gap:10px;margin-top:14px}
+.pay div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pay b{display:block;font-size:20px;color:var(--text)}
+.pay span{font-size:14px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+/* steps */
+.steps{display:grid;gap:10px;counter-reset:s}
+.st{background:#fff;border-radius:var(--r);padding:20px;border:1px solid var(--line);counter-increment:s;display:flex;gap:14px}
+.st::before{content:counter(s);flex:none;width:36px;height:36px;border-radius:10px;background:var(--lime);color:#2f3a00;font-weight:800;display:grid;place-items:center}
+.st h3{font-size:17px}
+.st p{font-size:15px;color:var(--muted)}
+.st.app{background:var(--text);color:#fff;border:0}
+.st.app p{color:#cfd0ca}
+.groups{background:var(--lime-s);border-radius:var(--r);padding:20px;margin-top:10px}
+.groups b{display:block;font-size:18px;margin-bottom:4px}
+/* team */
+.tgrid{display:grid;gap:14px}
+.tphoto{border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#dfe2d6 url(https://autoklassb.ru/img/team.jpg) center/cover}
+.people{display:grid;gap:10px}
+.pp{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.pp .av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--lime-s);color:#4d5a00;font-weight:800;display:grid;place-items:center}
+.pp h3{font-size:16px}
+.pp p{font-size:14px;color:var(--muted)}
+.quote{font-size:18px;font-weight:600;border-left:4px solid var(--o);padding-left:16px;margin-bottom:18px}
+/* grads */
+.grads{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.grads div{aspect-ratio:3/4;border-radius:16px;background:#dfe2d6 center/cover;scroll-snap-align:start}
+.revacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+/* place */
+.place{background:#fff;border:1px solid var(--line);border-radius:24px;padding:22px;display:grid;gap:10px}
+.place h3{font-size:24px}
+.place ul{list-style:none;display:grid;gap:6px;color:var(--muted)}
+.place li b{color:var(--text)}
+/* faq */
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.faq summary{cursor:pointer;list-style:none;padding:16px 48px 16px 18px;font-weight:600;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--o);font-weight:700}
+.faq details[open] summary::after{content:"−"}
+.faq p{padding:0 18px 16px;color:var(--muted)}
+footer{background:#fff;border-top:1px solid var(--line);padding:40px 0 100px;font-size:14px;color:var(--muted)}
+.ft{display:grid;gap:20px}
+footer b{color:var(--text);display:block;margin-bottom:4px}
+footer a{text-decoration:none}
+.mob{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 14px 14px;background:linear-gradient(transparent,var(--bg) 30%);display:flex;gap:8px}
+.mob .btn{flex:1}
+@media(min-width:720px){
+ .wrap{padding:0 28px}
+ .trust{grid-template-columns:repeat(4,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .pay{grid-template-columns:repeat(2,1fr)}
+ .people{grid-template-columns:repeat(2,1fr)}
+ .grads{grid-auto-columns:24%}
+}
+@media(min-width:1024px){
+ section{padding:84px 0}
+ .hdr nav{display:flex}
+ .hero{padding:48px 0 16px}
+ .hgrid{grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+ .photo{aspect-ratio:auto;height:100%;min-height:260px;grid-row:span 1}
+ .side{display:grid;gap:16px}
+ .pwrap{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:start}
+ .pay{grid-template-columns:1fr;margin:0}
+ .steps{grid-template-columns:repeat(3,1fr)}
+ .tgrid{grid-template-columns:1fr 1fr;gap:24px;align-items:center}
+ .grads{grid-auto-columns:calc((100% - 70px)/8);overflow:visible}
+ .two{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:start}
+ .ft{grid-template-columns:1.5fr 1fr 1fr}
+ .mob{display:none}
+ footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+ <a class="logo" href="#top"><i>В</i>Класс-В</a>
+ <nav><a href="#price">Цена</a><a href="#how">Как учимся</a><a href="#team">Инструкторы</a><a href="#reviews">Отзывы</a><a href="#faq">Вопросы</a></nav>
+ <a class="tel" href="tel:+73452900912">900-912<small>с 9:00 до 21:00</small></a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+ <div>
+  <span class="pill">С нами сдают!</span>
+  <h1>Сядете за руль и поедете</h1>
+  <p>Автошкола категории B в Восточном районе Тюмени. Новые Chery Tiggo 4, механика и автомат. Теорию можно слушать дома, на вождение записываетесь из приложения.</p>
+  <div class="price"><b>от 12 900 ₽</b><span>до экзамена в ГИБДД: теория, вождение, топливо и учебная машина на экзамене</span></div>
+  <div class="promo" data-until="2026-11-30">Акция до 30 ноября: 13 500 ₽ и медсправка в подарок при заключении договора.</div>
+  <div class="incl"><span>Топливо включено</span><span>Автомат = механика по цене</span><span>Рассрочка от 5 000 ₽</span></div>
+  <div class="trust">
+   <div><b>с 2007</b>года обучаем</div>
+   <div><b>Лицензия</b>Деп. образования ТО</div>
+   <div><b>Tiggo 4</b>учитесь и сдаёте на ней</div>
+   <div><b>Без криков</b>объясним сколько нужно</div>
+  </div>
+ </div>
+ <div class="side">
+  <div class="photo" role="img" aria-label="Учебный Chery Tiggo 4 автошколы «Класс-В»"></div>
+  <div class="est" id="calc">
+   <h3>Узнать свою цену за 2 вопроса</h3>
+   <p style="color:var(--muted);font-size:14px">Цена зависит от того, ездили ли вы раньше. Ответьте — менеджеру останется назвать сумму.</p>
+   <div class="q"><p>Вы уже водили машину?</p><div class="opts"><label><input type="radio" name="exp" value="Впервые за рулём" checked><span>Впервые за руль</span></label><label><input type="radio" name="exp" value="Уже немного водил(а)"><span>Уже немного водил(а)</span></label></div></div>
+   <div class="q"><p>На чём хотите учиться?</p><div class="opts"><label><input type="radio" name="box" value="Автомат" checked><span>Автомат · 56 ч</span></label><label><input type="radio" name="box" value="Механика"><span>Механика · 58 ч</span></label></div></div>
+   <div class="out" id="out"></div>
+   <form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
+    <input type="text" required placeholder="Как вас зовут" autocomplete="name">
+    <input type="tel" required placeholder="Телефон" autocomplete="tel">
+    <button class="btn">Назовите мне цену</button>
+    <small>Ответы уйдут менеджеру вместе с заявкой. Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</small>
+   </form>
+   <div class="ok">Демо: заявка не отправлена. На рабочем сайте менеджер перезвонит с номера 900-912.</div>
+  </div>
+ </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <h2>Все цены на одной странице</h2>
+ <p class="lead">Сейчас фиксированные цены разбросаны по четырём страницам услуг. Здесь — одним списком, плюс все способы сэкономить.</p>
+ <div class="pwrap">
+  <div class="svc">
+   <div class="r main"><div><h4>Обучение на права B</h4><p>Автомат 56 ч или механика 58 ч практики, теория, топливо, материалы, внутренний экзамен, машина на экзамен ГИБДД, свидетельство</p></div><b>от 12 900 ₽</b></div>
+   <div class="r"><div><h4>Дополнительное занятие</h4><p>1,5 ч, автомат или механика, топливо включено. От пяти — 2 000 ₽</p></div><b>2 200 ₽</b></div>
+   <div class="r"><div><h4>Восстановление навыков</h4><p>Права есть, а ездить страшно — занятие с инструктором</p></div><b>1 500 ₽</b></div>
+   <div class="r"><div><h4>Подготовка к пересдаче</h4><p>Месяц: теория, практика по экзаменационным маршрутам, машина на экзамен</p></div><b>20 000 ₽</b></div>
+   <div class="r"><div><h4>Учебная машина на экзамен ГИБДД</h4><p>С инструктором, РЭО на 50 лет Октября, 63/1</p></div><b>4 500 ₽</b></div>
+  </div>
+  <div class="pay">
+   <div><b>5 000 ₽</b><span>первый взнос, остальное — в процессе обучения</span></div>
+   <div><b>−1 000 ₽</b><span>студентам</span></div>
+   <div><b>−1 000 ₽ × 2</b><span>«Приведи друга» — скидка каждому</span></div>
+   <div><b>Маткапитал и вычет 13%</b><span>можно оплатить материнским капиталом, документы для вычета выдаём</span></div>
+  </div>
+ </div>
+ <p class="note">Отдельно оплачиваются медсправка (1 990 ₽ со скидкой в клиниках «Доктор А» и «Центр Мед») и госпошлина за права.</p>
+</div></section>
+
+<section id="how" style="background:#fff"><div class="wrap">
+ <h2>Как проходит обучение</h2>
+ <p class="lead">От полутора месяцев — дальше зависит от того, сколько практики нужно вам.</p>
+ <div class="steps">
+  <div class="st"><div><h3>Заявка и звонок</h3><p>Менеджер перезванивает и отвечает на вопросы.</p></div></div>
+  <div class="st"><div><h3>Договор на Широтной, 125</h3><p>Приезжаете в класс, подписываем договор.</p></div></div>
+  <div class="st"><div><h3>Теория</h3><p>Очно в классе или дома — как вам удобнее.</p></div></div>
+  <div class="st app"><div><h3>Вождение из приложения</h3><p>Видите расписание инструктора и свободные слоты — записываетесь сами, без звонков. Доступ бесплатно после договора.</p></div></div>
+  <div class="st"><div><h3>Внутренний экзамен</h3><p>Вождение в городе по такому же листу, как у инспектора ГИБДД.</p></div></div>
+  <div class="st"><div><h3>Экзамен в ГИБДД</h3><p>На той же машине, на которой учились. Запись через Госуслуги сопровождаем.</p></div></div>
+ </div>
+ <div class="groups"><b>Новая группа — каждые две недели</b>Вечерние группы по будням и группа выходного дня. Вождение ежедневно с 9:00 до 20:00.</div>
+</div></section>
+
+<section id="team"><div class="wrap tgrid">
+ <div class="tphoto" role="img" aria-label="Команда автошколы «Класс-В» у учебного автомобиля"></div>
+ <div>
+  <h2>Люди, с которыми вы будете ездить</h2>
+  <p class="quote">На вас не будут кричать. Объяснят столько раз, сколько нужно.</p>
+  <div class="people">
+   <div class="pp"><div class="av">ИА</div><div><h3>Игорь Александрович</h3><p>Зам. руководителя, инструктор · стаж 20 лет · МКПП/АКПП</p></div></div>
+   <div class="pp"><div class="av">С</div><div><h3>Серикбай</h3><p>Инструктор · стаж 5 лет · МКПП</p></div></div>
+   <div class="pp"><div class="av">М</div><div><h3>Максим</h3><p>Инструктор · стаж 3 года · МКПП/АКПП</p></div></div>
+   <div class="pp"><div class="av">ЮВ</div><div><h3>Юлия Владимировна</h3><p>Руководитель автошколы</p></div></div>
+  </div>
+  <p class="note">У инструкторов дипломы мастера производственного обучения. Все учат на Chery Tiggo 4.</p>
+ </div>
+</div></section>
+
+<section id="reviews" style="background:#fff"><div class="wrap">
+ <h2>С нами сдают</h2>
+ <p class="lead">Выпускники со свидетельствами. Больше отзывов — в 2ГИС и ВКонтакте.</p>
+ <div class="grads" id="grads"></div>
+ <div class="revacts"><a class="btn ln" href="https://go.2gis.com/sj9gG" target="_blank" rel="noopener">Отзывы в 2ГИС</a><a class="btn ln" href="https://vk.com/autoklassb" target="_blank" rel="noopener">ВКонтакте</a><a class="btn ln" href="https://autoklassb.ru/otzyvy/" target="_blank" rel="noopener">Видеоотзыв</a></div>
+</div></section>
+
+<section id="place"><div class="wrap two">
+ <div><h2>Класс на перекрёстке Широтной</h2><p class="lead">Один адрес — и теория, и старт вождения.</p></div>
+ <div class="place">
+  <h3>ул. Широтная, 125</h3>
+  <ul>
+   <li>Напротив ТЦ «Матрёшка», пересечение Широтной и Монтажников</li>
+   <li>Остановка <b>«Ангажамент»</b> — автобусы 2, 25, 30, 73</li>
+   <li>Вождение: <b>ежедневно 9:00–20:00</b></li>
+   <li>Заявки: <b>ежедневно 9:00–21:00</b></li>
+  </ul>
+  <div class="revacts" style="margin-top:6px"><a class="btn" target="_blank" rel="noopener" href="https://yandex.ru/maps/?text=%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%8C%2C%20%D1%83%D0%BB.%20%D0%A8%D0%B8%D1%80%D0%BE%D1%82%D0%BD%D0%B0%D1%8F%2C%20125">Яндекс Карты</a><a class="btn ln" href="tel:+73452900912">900-912</a></div>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap two">
+ <div><h2>Вопросы и ответы</h2><p class="lead">Не нашли свой — позвоните, отвечаем с 9:00 до 21:00.</p></div>
+ <div class="faq">
+  <details open><summary>С какого возраста можно учиться?</summary><p>С 16 лет, права категории B выдают с 18. Многие приходят в выпускном классе, чтобы к совершеннолетию всё было готово.</p></details>
+  <details><summary>Какие документы нужны?</summary><p>Паспорт и медицинская справка. Если вам ещё нет 18 — письменное согласие родителей.</p></details>
+  <details><summary>Сколько длится обучение?</summary><p>От полутора месяцев. Дальше зависит от того, сколько практики нужно вам.</p></details>
+  <details><summary>Можно ли учить теорию дома?</summary><p>Да. Можно приходить в класс на Широтной, можно слушать дома — выбираете сами.</p></details>
+  <details><summary>Что будет, если не сдал с первого раза?</summary><p>Разберём, что не получилось, добавим практики и подготовим к следующей попытке.</p></details>
+  <details><summary>Можно перейти с автомата на механику?</summary><p>Да, в процессе обучения — без доплат.</p></details>
+  <details><summary>Помогаете ли купить права?</summary><p>Нет. Таким мы отказываем.</p></details>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap ft">
+ <div><b>ООО «Класс-В»</b>625000, Тюмень, ул. Широтная, 125. Лицензия № Л035-01215-72/00275624. <a href="https://autoklassb.ru/" style="text-decoration:underline">Сведения об образовательной организации</a></div>
+ <div><b>Телефон</b><a href="tel:+73452900912">+7 (3452) 900-912</a><br>Заявки с 9:00 до 21:00</div>
+ <div><b>Соцсети</b><a href="https://vk.com/autoklassb">vk.com/autoklassb</a><br><a href="https://go.2gis.com/sj9gG">2ГИС</a></div>
+</div></footer>
+<div class="mob"><a class="btn ln" href="tel:+73452900912">Позвонить</a><a class="btn" href="#calc">Узнать цену</a></div>
+
+<script>
+// date-bound promo: shown only until its deadline, so an expired offer never stays on the page
+document.querySelectorAll('[data-until]').forEach(e=>e.classList.toggle('on',new Date()<=new Date(e.dataset.until+'T23:59:59')));
+const out=document.getElementById('out');
+function upd(){const exp=document.querySelector('[name=exp]:checked').value,box=document.querySelector('[name=box]:checked').value;
+ out.innerHTML=`<b>${box}, ${exp.toLowerCase()}</b><br>Обучение — от 12 900 ₽, цена одинаковая для автомата и механики. ${exp.startsWith('Уже')?'Если вы уже водили, практики обычно нужно меньше — менеджер учтёт это в сумме.':'Для новичка менеджер заложит полную программу практики.'}`}
+document.querySelectorAll('.opts input').forEach(i=>i.onchange=upd);upd();
+document.getElementById('grads').innerHTML=[1,2,3,4,5,6,7,8].map(n=>`<div style="background-image:url(https://autoklassb.ru/img/grad-${n}.jpg)" role="img" aria-label="Выпускник автошколы со свидетельством"></div>`).join('');
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(20,24,33,.85);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:8px;pointer-events:none">Концепт редизайна · не официальный сайт</div>
+</body>
+</html>

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автошкола «Машинка» — Тюмень и область (концепт редизайна)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#c70000;--red-d:#9e0000;--grey:#919191;--bg:#eeeeee;--card:#fff;--text:#393e42;--muted:#6f7478;--line:#e1e1e1;--soft:#fbeaea}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{font-family:"Open Sans",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border-radius:999px;padding:15px 26px;transition:background .15s}
+.btn:hover{background:var(--red-d)}
+.btn.w{background:#fff;color:var(--red)}
+.btn.g{background:transparent;color:var(--text);border:2px solid var(--line)}
+h2{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.15;margin-bottom:10px}
+.lead{color:var(--muted);max-width:640px;margin-bottom:28px}
+section{scroll-margin-top:64px;padding:60px 0}
+header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:40px}
+.logo b{font-size:17px;line-height:1.1;display:block}
+.logo span{font-size:12px;color:var(--muted)}
+.hdr nav{display:none;gap:24px;font-weight:600;font-size:14px}
+.hdr nav a{text-decoration:none}.hdr nav a:hover{color:var(--red)}
+.hdr .tel{font-weight:800;text-decoration:none;white-space:nowrap;font-size:15px}
+.hdr .vk{display:none}
+/* hero */
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden;border-radius:0 0 32px 32px}
+.hero::after{content:"";position:absolute;inset:auto -10% -40% auto;width:70vw;max-width:760px;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:44px;display:grid;gap:28px}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;line-height:1.05}
+.hero p{font-size:18px;opacity:.92;max-width:540px;margin:16px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chips span{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+/* hero licence card: tilts after the pointer, category stamps light up */
+.lic{display:grid;gap:14px;max-width:440px;width:100%;justify-self:center}
+.lstage{perspective:900px}
+.lcard{--gx:50%;--gy:30%;position:relative;aspect-ratio:1.586;border-radius:18px;padding:5% 6%;color:#2a2e31;overflow:hidden;
+ background:radial-gradient(circle at 78% 60%,rgba(199,0,0,.10) 0 18%,transparent 19%),repeating-radial-gradient(circle at 78% 60%,rgba(199,0,0,.07) 0 1px,transparent 1px 7px),linear-gradient(135deg,#fff 0%,#fdf1f1 55%,#f6dcdc 100%);
+ box-shadow:0 30px 60px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.6) inset;transform-style:preserve-3d;will-change:transform}
+.lcard.hit{animation:hit .5s}
+@keyframes hit{30%{transform:rotateY(-10deg) rotateX(6deg) scale(1.02)}}
+.lglare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.75),transparent 45%);mix-blend-mode:soft-light}
+.lhd{display:flex;justify-content:space-between;align-items:baseline;font-size:clamp(9px,2.6vw,12px);font-weight:800;letter-spacing:.08em;color:var(--red)}
+.lhd span{border:1.5px solid var(--red);border-radius:4px;padding:0 5px}
+.lbody{display:grid;grid-template-columns:21% 1fr;gap:6%;margin-top:5%;align-items:start}
+.lph{aspect-ratio:4/5;border-radius:8px;background:#e9d3d3;display:grid;place-items:end center;overflow:hidden}
+.lph svg{width:80%;fill:#c9aaaa}
+.lf{display:grid;gap:7px;font-size:clamp(10px,2.8vw,13px);font-weight:700;align-content:start}
+.lf i{font-style:normal;color:var(--red);margin-right:6px}
+.lf small{display:block;font-size:.72em;font-weight:600;color:#a08a8a;text-transform:uppercase;letter-spacing:.06em;line-height:1.2}
+.lf input{font:inherit;text-transform:uppercase;width:78%;border:0;border-bottom:1.5px dashed #d7b9b9;background:transparent;color:inherit;padding:0 0 1px;outline:none}
+.lf input:focus{border-bottom-color:var(--red)}
+.lf input::placeholder{color:#b49a9a}
+.lbig{position:absolute;right:6%;bottom:21%;font-size:clamp(44px,13vw,70px);font-weight:800;line-height:1;color:rgba(199,0,0,.13);transition:transform .3s}
+.lcats{position:absolute;left:6%;right:6%;bottom:6%;display:flex;gap:5px}
+.lcats button{flex:1;font:inherit;font-weight:800;font-size:clamp(12px,3.4vw,15px);color:#9d8585;background:rgba(255,255,255,.7);border:1.5px solid #e3c9c9;border-radius:8px;padding:5px 0;cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s}
+.lcats button:hover{border-color:var(--red);color:var(--red)}
+.lcats button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;animation:stamp .35s}
+@keyframes stamp{0%{transform:scale(1.5) rotate(-8deg);opacity:.3}100%{transform:none;opacity:1}}
+.linfo{background:rgba(255,255,255,.14);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.linfo small{opacity:.85;font-size:14px}
+.linfo .lp{font-size:26px;font-weight:800;line-height:1.2}
+.linfo .btn{margin-top:8px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:-1px;padding-top:28px}
+.stats div{background:#fff;border-radius:18px;padding:18px}
+.stats b{display:block;font-size:30px;font-weight:800;color:var(--red);line-height:1.1}
+.stats span{font-size:14px;color:var(--muted)}
+/* prices */
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:4px;margin-bottom:20px}
+.seg button{font:inherit;font-weight:700;border:0;background:none;padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+.prices{display:grid;gap:14px}
+.pc{background:#fff;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.pc.main{border-color:var(--red)}
+.pc .lbl{font-size:13px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.06em}
+.pc h3{font-size:20px}
+.pc .p{font-size:40px;font-weight:800;line-height:1}
+.pc ul{list-style:none;display:grid;gap:6px;font-size:15px;color:var(--muted)}
+.pc li::before{content:"●";color:var(--red);font-size:10px;margin-right:10px;vertical-align:2px}
+.pc .btn{margin-top:auto}
+.other{background:#fff;border-radius:22px;padding:8px 0;margin-top:14px}
+.other .r{display:flex;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.other .r:last-child{border:0}
+.other .r b{white-space:nowrap}
+.other .r small{display:block;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+header{transition:box-shadow .2s}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--red);width:0}
+.pc,.wy{transition:transform .25s,box-shadow .25s}
+.pc:hover,.wy:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(57,62,66,.12)}
+.wy i{transition:transform .3s}.wy:hover i{transform:rotate(-8deg) scale(1.1)}
+.p{transition:opacity .2s}
+.hero .wheel{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;border:26px solid rgba(255,255,255,.08);animation:rot 30s linear infinite}
+.hero .wheel::before,.hero .wheel::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:18px;margin-left:-9px;background:rgba(255,255,255,.08)}
+.hero .wheel::after{transform:rotate(90deg)}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* branches: schematic region map + one town at a time */
+.bx{display:grid;gap:14px}
+.mapc{background:#fff;border-radius:24px;padding:16px;position:relative}
+.mapc svg{width:100%;height:auto;display:block}
+.rd{fill:none;stroke:#e6e6e6;stroke-width:10;stroke-linecap:round}
+.rdl{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:6 7}
+.node{cursor:pointer}
+.node circle.dot{fill:#fff;stroke:var(--red);stroke-width:3;transition:fill .2s,r .2s}
+.node circle.pul{fill:var(--red);opacity:0}
+.node text{font-size:12px;font-weight:700;fill:var(--text);pointer-events:none}
+.node text.n{font-size:10px;font-weight:800;fill:var(--red);text-anchor:middle;dominant-baseline:central}
+.node:hover circle.dot{fill:var(--soft)}
+.node.on circle.dot{fill:var(--red)}
+.node.on text.n{fill:#fff}
+.node.on circle.pul{animation:pul 1.8s infinite}
+@keyframes pul{0%{opacity:.35;r:12}100%{opacity:0;r:30}}
+.towns{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.towns button{flex:none;font:inherit;color:inherit;font-size:14px;font-weight:700;border:0;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,color .2s}
+.towns button i{font-style:normal;color:var(--red);margin-left:6px}
+.towns button[aria-pressed=true]{background:var(--red);color:#fff}
+.towns button[aria-pressed=true] i{color:#fff;opacity:.8}
+.tpan{background:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:4px}
+.tpan h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tpan h3 small{font-size:14px;font-weight:600;color:var(--muted)}
+.cl{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--line);animation:pop .3s ease both}
+.cl:first-of-type{border-top:0}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.cl b{display:block;font-size:16px}
+.cl span{font-size:13px;color:var(--muted)}
+.cl .st{display:inline-block;margin-top:4px;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--soft);color:var(--red)}
+.cl .st.past{background:#f1f1f1;color:var(--muted)}
+.cl .st.none{background:none;padding:2px 0;color:var(--grey);font-weight:600}
+.cl .st.x{background:var(--text);color:#fff}
+.ib{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;text-decoration:none;transition:transform .2s,background .2s}
+.ib:hover{transform:scale(1.08)}
+.ib.c{background:var(--red)}.ib.m{background:var(--bg)}
+.ib svg{width:20px;height:20px}
+/* photo marquee */
+.gal{overflow:hidden;padding:8px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}
+.mq.r{animation-direction:reverse;animation-duration:70s;margin-top:12px}
+.mq:hover{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.ph{flex:none;width:260px;height:180px;border-radius:18px;background:#ddd center/cover;position:relative;cursor:zoom-in;border:0;overflow:hidden;transition:transform .3s}
+.ph:hover{transform:scale(1.04) rotate(-1deg)}
+.ph span{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:var(--text);font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(20,20,20,.85);display:none;place-items:center;padding:20px;cursor:zoom-out}
+.lb.on{display:grid}
+.lb img{max-width:94vw;max-height:88vh;border-radius:16px}
+/* why */
+.why{display:grid;gap:12px}
+.wy{background:#fff;border-radius:20px;padding:22px;display:flex;gap:16px}
+.wy i{flex:none;width:48px;height:48px;border-radius:14px;background:var(--soft);color:var(--red);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:18px}
+.wy h3{font-size:17px;margin-bottom:4px}
+.wy p{font-size:15px;color:var(--muted)}
+.award{background:var(--text);color:#fff;border-radius:24px;padding:26px;margin-top:12px;display:grid;gap:8px}
+.award b{font-size:22px}
+.award p{color:#c9cdd0;font-size:15px}
+/* team */
+.tcats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(156px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 18px;padding:4px 16px}
+.tc{font:inherit;color:inherit;text-align:left;cursor:pointer;background:#fff;border:2px solid transparent;border-radius:18px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;transition:transform .2s,border-color .2s,background .2s}
+.tc:hover{transform:translateY(-3px);border-color:var(--red)}
+.tc .lt{grid-row:span 2;width:44px;height:44px;border-radius:10px;border:2.5px solid var(--text);display:grid;place-items:center;font-weight:800;font-size:18px;background:#fff;color:var(--text)}
+.tc .lt svg{width:26px;height:26px;fill:var(--text)}
+.tc b{font-size:13px;line-height:1.2;white-space:nowrap}
+.bxl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tc span{font-size:12px;color:var(--muted)}
+.tc[aria-pressed=true]{background:var(--red);color:#fff}
+.tc[aria-pressed=true] .lt{border-color:#fff;background:#fff;color:var(--red)}
+.tc[aria-pressed=true] .lt svg{fill:var(--red)}
+.tc[aria-pressed=true] span{color:#ffd9d9}
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ins{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,box-shadow .25s;animation:pop .35s ease both}
+.ins:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(57,62,66,.12)}
+.ins .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.av{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--red),#ff4d4d);color:#fff;font-weight:800;display:grid;place-items:center;font-size:16px;box-shadow:0 8px 18px rgba(199,0,0,.25)}
+.xp{text-align:right;line-height:1}
+.xp b{display:block;font-size:30px;font-weight:800;color:var(--red)}
+.xp span{font-size:11px;color:var(--muted)}
+.ins h3{font-size:16px;line-height:1.25}
+.ins h3 span{display:block;font-weight:500;font-size:13px;color:var(--muted)}
+.bar{height:5px;border-radius:3px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),#ff6b6b);width:0;transition:width 1s .2s}
+.ins.in-v .bar i{width:var(--w)}
+.cats{display:flex;flex-wrap:wrap;gap:4px}
+.cats span{font-size:12px;font-weight:800;border:2px solid var(--text);border-radius:6px;min-width:28px;text-align:center;padding:0 5px;line-height:20px}
+.cats span.hl{background:var(--red);border-color:var(--red);color:#fff}
+.more{margin-top:18px;text-align:center}
+/* faq */
+.faq details{background:#fff;border-radius:16px;margin-bottom:10px}
+.faq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 20px;font-weight:700;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:20px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M7 9l4 4 4-4' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E");transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(180deg)}
+.faq p{padding:0 20px 18px;color:var(--muted)}
+/* form */
+.sign{background:#fff;border-radius:28px;padding:28px 20px;display:grid;gap:22px}
+.sign form{display:grid;gap:10px}
+.sign input,.sign select{font:inherit;padding:15px 16px;border-radius:14px;border:2px solid var(--line);width:100%;background:#fff}
+.sign input:focus,.sign select:focus{outline:none;border-color:var(--red)}
+.sign small{font-size:12px;color:var(--muted)}
+.ok{display:none;background:var(--soft);border-radius:14px;padding:16px;font-weight:600}
+footer{background:var(--text);color:#c9cdd0;padding:44px 0 96px;font-size:14px;margin-top:20px}
+.ft{display:grid;gap:22px}
+footer b{color:#fff;display:block;margin-bottom:6px;font-size:16px}
+footer a{text-decoration:none}
+.mob{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:flex;gap:8px}
+.mob .btn{flex:1;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@media(min-width:720px){
+ .tcats{margin:0 0 18px;padding:4px 0}
+ .ph{width:320px;height:220px}
+ .wrap{padding:0 28px}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .prices,.why,.brs,.team{grid-template-columns:repeat(2,1fr)}
+}
+@media(min-width:1024px){
+ .bx{grid-template-columns:1.15fr 1fr;align-items:start}
+ .bxl{position:sticky;top:84px}
+ .lic{position:relative;z-index:0}.lic::before{content:"";position:absolute;inset:-150px;z-index:-1} /* wider tilt trigger area */
+ .towns{flex-wrap:wrap}
+ section{padding:88px 0}
+ .hdr nav,.hdr .vk{display:flex}
+ .hero .wrap{grid-template-columns:1.3fr 1fr;align-items:center;padding-top:72px;padding-bottom:80px}
+ .prices{grid-template-columns:repeat(2,1fr)}
+ .pwrap{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}
+ .other{margin-top:0}
+ .brs{grid-template-columns:repeat(3,1fr)}
+ .why{grid-template-columns:repeat(3,1fr)}
+ .team{grid-template-columns:repeat(4,1fr)}
+ .sign{grid-template-columns:1fr 1fr;padding:48px;align-items:center}
+ .faqw{display:grid;grid-template-columns:1fr 1.7fr;gap:40px}
+ .ft{grid-template-columns:1.5fr 1fr 1fr}
+ .mob{display:none}
+ footer{padding-bottom:44px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap hdr">
+ <a class="logo" href="#top"><img src="https://mashinka72.ru/include/car-logo.png" alt=""><div><b>Машинка</b><span>автошкола</span></div></a>
+ <nav><a href="#prices">Цены</a><a href="#branches">Филиалы</a><a href="#why">Почему мы</a><a href="#team">Мастера</a><a href="#faq">Вопросы</a></nav>
+ <a class="btn g vk" href="https://vk.com/mashinka72" target="_blank" rel="noopener" style="padding:8px 16px">ВКонтакте</a>
+ <a class="tel" href="tel:+73452614220">+7 (3452) 61-42-20</a>
+</div><div class="prog" id="prog"></div></header>
+
+<main id="top">
+<section class="hero" style="padding:0"><div class="wheel" aria-hidden="true"></div><div class="wrap">
+ <div>
+  <h1>Обучение, в&nbsp;котором уверен!</h1>
+  <p>Права категорий A, A1, B и переподготовка на A, C, D, CE. Учебные классы в Тюмени, Тобольске и ещё 10 населённых пунктах области.</p>
+  <div class="chips"><span>Механика и автомат</span><span>Утро · вечер · выходные</span><span>Индивидуально</span><span>Рассрочка</span></div>
+  <a class="btn w" href="#signup">Записаться в группу</a>
+ </div>
+ <div class="lic">
+  <div class="lstage" id="lstage"><div class="lcard" id="lcard">
+   <div class="lglare"></div>
+   <div class="lhd"><b>ВОДИТЕЛЬСКОЕ УДОСТОВЕРЕНИЕ</b><span>RUS</span></div>
+   <div class="lbody">
+    <div class="lph" aria-hidden="true"><svg viewBox="0 0 40 44"><circle cx="20" cy="15" r="9"/><path d="M2 44c1-11 8-17 18-17s17 6 18 17z"/></svg></div>
+    <div class="lf">
+     <div><small>Имя</small><input id="lname" maxlength="20" placeholder="Ваше имя" aria-label="Ваше имя" autocomplete="given-name"></div>
+     <div><small>Регион</small>Тюменская область</div>
+     <div><small>Автошкола</small>«Машинка»</div>
+    </div>
+   </div>
+   <div class="lbig" id="lbig">B</div>
+   <div class="lcats" id="lcats" role="group" aria-label="Категория"></div>
+  </div></div>
+  <div class="linfo" aria-live="polite"><small id="lt"></small><div class="lp" id="lp"></div><small id="ln"></small><a class="btn w" href="#signup" id="lgo"></a></div>
+ </div>
+</div></section>
+
+<div class="wrap stats">
+ <div><b>22</b><span>учебных класса</span></div>
+ <div><b>12</b><span>населённых пунктов</span></div>
+ <div><b>36</b><span>мастеров вождения</span></div>
+ <div><b>2 и 3</b><span>места «Лучшая автошкола области»</span></div>
+</div>
+
+<section id="prices"><div class="wrap">
+ <h2>Стоимость полного курса</h2>
+ <p class="lead">Цена зависит от района обучения.</p>
+ <div class="seg" role="group" aria-label="Район"><button aria-pressed="true" data-z="t">Тюмень и район</button><button aria-pressed="false" data-z="b">Тобольск и район</button></div>
+ <div class="pwrap">
+  <div class="prices">
+   <article class="pc"><span class="lbl">Категория B · в группе</span><h3>Профподготовка</h3><div class="p" data-t="60 000 ₽" data-b="65 000 ₽">60 000 ₽</div>
+    <ul><li>Групповые занятия теорией</li><li>Механика или автомат</li><li>Рассрочка до экзаменов</li></ul><a class="btn" href="#signup">Записаться</a></article>
+   <article class="pc main"><span class="lbl">Категория B · индивидуально</span><h3>Вдвоём с преподавателем</h3><div class="p" data-t="77 000 ₽" data-b="82 000 ₽">77 000 ₽</div>
+    <ul><li>Срок обучения от 1,5 до 2,5 месяцев</li><li>Индивидуальный график</li><li>Рассрочка до экзаменов</li></ul><a class="btn" href="#signup">Записаться</a></article>
+  </div>
+  <div class="other">
+   <div class="r"><div>Категория A<small>Тюмень · Ялуторовск, Омутинское</small></div><b>20 000 / 27 000 ₽</b></div>
+   <div class="r"><div>Переподготовка B → A<small>Тюмень · Ялуторовск</small></div><b>17 000 / 24 000 ₽</b></div>
+   <div class="r"><div>Категория C<small>с. Омутинское</small></div><b>75 000 ₽</b></div>
+   <div class="r"><div>Переподготовка B → C<small>с. Омутинское</small></div><b>35 000 ₽</b></div>
+   <div class="r"><div>Переподготовка B → D, C → D<small>с. Омутинское</small></div><b>35 000 ₽</b></div>
+   <div class="r"><div>Переподготовка C → CE<small>с. Омутинское</small></div><b>35 000 ₽</b></div>
+  </div>
+ </div>
+ <p class="note" id="zone">Тюмень и район: Тюмень, Тюменский р-н, Тавда, Ярково, Ялуторовск. Первый взнос 5 000–10 000 ₽ (зависит от филиала), остаток — до экзаменов. Медсправка и госпошлина оплачиваются отдельно.</p>
+</div></section>
+
+<section id="branches" style="padding-top:0"><div class="wrap">
+ <h2>Учебные классы</h2>
+ <p class="lead">22 класса по всей Тюменской области — от Тобольска до Голышманово.</p>
+ <div class="bx">
+  <div class="bxl"><div class="mapc"><svg id="rmap" viewBox="0 0 420 300" role="group" aria-label="Схема учебных классов"></svg></div>
+  <div class="towns" id="towns"></div></div>
+  <div class="tpan" id="tpanel" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section id="photos" style="padding-top:0"><div class="wrap">
+ <h2>Наша автошкола</h2>
+ <p class="lead">Ученики, автомобили, учебные классы и автодромы.</p>
+</div>
+ <div class="gal"><div class="mq" id="mq1"></div><div class="mq r" id="mq2"></div></div>
+</section>
+
+<section id="why" style="background:#fff;border-radius:32px"><div class="wrap">
+ <h2>Почему «Машинка»</h2>
+ <p class="lead">Учим водителей по всей Тюменской области — с тем же качеством, что и в городе.</p>
+ <div class="why">
+  <div class="wy"><i>⇄</i><div><h3>Механика и автомат</h3><p>Учим водить на МКПП и АКПП — выберите, на чём удобнее.</p></div></div>
+  <div class="wy"><i>☀</i><div><h3>Группы под ваш график</h3><p>Утренние, вечерние и группы выходного дня.</p></div></div>
+  <div class="wy"><i>1:1</i><div><h3>Индивидуальные занятия</h3><p>Вдвоём с преподавателем — в своём темпе.</p></div></div>
+  <div class="wy"><i>₽</i><div><h3>Рассрочка платежа</h3><p>Первый взнос от 5 000 ₽, остаток — до экзаменов.</p></div></div>
+  <div class="wy"><i>⌂</i><div><h3>Классы и автодромы</h3><p>Оборудование по требованиям к материально-технической базе автошкол.</p></div></div>
+  <div class="wy"><i>A</i><div><h3>Переподготовка на A</h3><p>С любой категории — в Тюмени и Ялуторовске.</p></div></div>
+ </div>
+ <div class="award"><b>«Лучшая автошкола Тюменской области»</b><p>2 и 3 места в номинации «Лучшая узкопрофильная автошкола Тюменской области» в 2013 и 2016 годах. Конкурс проводил Департамент по лицензированию, государственной аккредитации, надзору и контролю в сфере образования Тюменской области.</p></div>
+</div></section>
+
+<section id="team"><div class="wrap">
+ <h2>Мастера производственного обучения</h2>
+ <p class="lead">36 мастеров производственного обучения со стажем до 26 лет.</p>
+ <div class="tcats" id="tcat" role="group" aria-label="Категория"></div>
+ <div class="team" id="teamList"></div>
+ <div class="more"><button class="btn g" id="moreBtn">Показать всех</button></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faqw">
+ <div><h2>Вопросы и ответы</h2><p class="lead">Не нашли ответ? Напишите нам во ВКонтакте.</p><a class="btn" href="https://vk.com/im?media=&sel=-44998794" target="_blank" rel="noopener">Написать во ВКонтакте</a></div>
+ <div class="faq">
+  <details open><summary>Сколько длится обучение?</summary><p>На категорию B — от 1,5 до 2,5 месяцев в зависимости от формата. Вечерняя группа на Мысе (ул. Ершова) — 3,5 месяца, на Герцена, 88 есть ускоренный курс.</p></details>
+  <details><summary>Можно платить частями?</summary><p>Да. Первый взнос 5 000–10 000 ₽ в зависимости от филиала, остаток — до экзаменов.</p></details>
+  <details><summary>Что не входит в стоимость?</summary><p>Медицинская справка и госпошлина за бланк водительского удостоверения оплачиваются отдельно.</p></details>
+  <details><summary>Почему цены разные в разных городах?</summary><p>Стоимость зависит от района: Тюмень и Тюменский район — одна цена, Тобольск и его район — другая. Точную сумму для вашего класса назовёт администратор.</p></details>
+  <details><summary>Есть ли группы по вечерам и выходным?</summary><p>Да, есть утренние, вечерние группы и группы выходного дня.</p></details>
+ </div>
+</div></section>
+
+<section id="signup" style="padding-top:0"><div class="wrap">
+ <div class="sign">
+  <div><h2>Запись в группу</h2><p class="lead" style="margin:0">Выберите класс и оставьте телефон — администратор перезвонит и расскажет о ближайшем старте.</p></div>
+  <form onsubmit="event.preventDefault();this.hidden=true;this.nextElementSibling.style.display='block'">
+   <input required id="sname" placeholder="Имя" autocomplete="name">
+   <input required type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+   <select id="ssel" aria-label="Учебный класс"></select>
+   <select id="scat" aria-label="Категория"><option>Категория B</option><option>Категория A</option><option>Категория C</option><option>Переподготовка</option></select>
+   <button class="btn">Отправить заявку</button>
+   <small>Нажимая кнопку, вы соглашаетесь на обработку персональных данных</small>
+  </form>
+  <div class="ok">Демо-версия: заявка никуда не отправлена. На рабочем сайте она уйдёт администратору выбранного класса.</div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap ft">
+ <div><b>Автошкола «Машинка»</b>ООО «Машинка-плюс», ООО «УЦ «Машинка». Сведения об образовательной организации и лицензии — на <a href="https://mashinka72.ru/" style="text-decoration:underline">mashinka72.ru</a>.</div>
+ <div><b>Телефоны</b><a href="tel:+73452614220">+7 (3452) 61-42-20</a><br><a href="tel:+73452914004">+7 (3452) 91-40-04</a><br><a href="tel:88004441419">8 800 444-14-19</a></div>
+ <div><b>Почта и соцсети</b><a href="mailto:mashinkaplus@yandex.ru">mashinkaplus@yandex.ru</a><br><a href="mailto:uc.mashinka@yandex.ru">uc.mashinka@yandex.ru</a><br><a href="https://vk.com/mashinka72">vk.com/mashinka72</a></div>
+</div></footer>
+<div class="lb" id="lb"><img alt="Фото автошколы"></div>
+<div class="mob"><a class="btn w" href="tel:+73452614220" style="border:2px solid var(--red)">Позвонить</a><a class="btn" href="#signup">Записаться</a></div>
+
+<script>
+// [name, address, phone, schedule...] — from Mashinka/Bot/app/data.json
+const B=[["Тюмень, Н. Семенова","ул. Н. Семенова, 31","+7 932 321-42-20","Начало занятий: 14 января"],["Каскара","ул. Садовая, 72","+7 932 321-42-20","Начало занятий: 1 декабря"],["Винзили","ул. Гагарина, 3а","+7 904 491-07-09","Начало занятий: 22 ноября"],["Тюмень, Домостроителей","ул. Домостроителей, 8/1","+7 950 482-99-62"],["Голышманово","ул. Садовая, 81","+7 922 088-44-88"],["Заводоуковск","ул. Шоссейная, 156","+7 904 875-08-80"],["Тобольск, 4 мкр","4 мкр, д. 29а","+7 904 463-42-82","Начало занятий: 28 декабря"],["Тобольск, 7 мкр (ТЦ «ЖС»)","7 мкр, д. 30, ТЦ «ЖС»","+7 919 950-78-99","Начало занятий: 29 декабря"],["Тюмень, Казарово","ул. Избышева, 5","+7 345 278-88-38","Начало занятий: 15 декабря"],["Тюмень, ММС","ул. 70 лет Октября, 2Б, корп. 1","+7 932 321-42-20","Начало занятий: 10 декабря"],["Нижняя Тавда","ул. Ленина, 7","+7 904 490-33-03"],["Ялуторовск","ул. Красноармейская, 90","+7 904 875-58-88"],["Червишево","ул. Строителей, 6а","+7 919 930-82-57"],["Тюмень, Герцена (ускоренный курс)","ул. Герцена, 88","+7 345 278-88-38","Начало занятий: 15 декабря","Ускоренный курс"],["Новотарманский","ул. Центральная, 56","+7 345 295-59-51"],["Тюмень, Мельникайте","ул. Мельникайте, 106","+7 932 321-42-20","Начало занятий: 4 декабря"],["Ярково","ул. Ленина, 79","+7 904 888-02-76"],["Тобольск, 7 мкр (пом. 3)","7 мкр, 45, пом. 3","+7 345 627-26-68","Начало занятий: 26 декабря"],["Тюмень, Осипенко","ул. Осипенко, 81/4","+7 904 491-10-60","Начало занятий: 15 декабря"],["Тюмень, Мыс (вечерняя группа)","ул. Ершова, 11","+7 932 321-42-20","Начало занятий: 24 декабря","Вечерняя группа, 3,5 месяца"],["Вагай","ул. Ленина, д. 16а","+7 904 463-42-82","Начало занятий: 26 декабря"],["Богандинский","ул. Садовая, 42а","+7 345 290-33-03"]];
+const I=[["Азаров Артур Евгеньевич",26,"В, В1, С, С1, М"],["Бексултанов Ашим Ахметканович",8,"А, А1, В, В1, С, С1, D, D1, М"],["Гладков Дмитрий Владимирович",6,"А, А1, В, В1, М"],["Гладкова Юлия Юмалиевна",6,"А, А1, В, В1, М"],["Гордилеева Мария Сергеевна",8,"В, В1, М"],["Григорян Арам Грачаевич",8,"В, В1, С, С1, М"],["Клюева Оксана Геннадьевна",16,"В, В1, М"],["Козлов Василий Александрович",12,"В, В1, С, С1, М"],["Лебедев Павел Александрович",14,"А, А1, В, В1, С, С1, D, D1, CE, C1E, М"],["Микушев Сергей Викторович",16,"А, А1, В, В1, С, С1, М"],["Трофименко Владимир Александрович",1,"В, В1, М"],["Прокопович Юлия Александровна",6,"В, В1, М"],["Прокопович Андрей Юрьевич",3,"В"],["Садыков Рамиль Зуфарович",10,"В"],["Симоненко Ольга Владимировна",20,"В, В1, М"],["Тульметов Ильнар Ильшатович",6,"В, В1, М"],["Устинов Александр Андреевич",6,"В, В1, М"],["Устинова Анна Александровна",6,"В, В1, М"],["Фахрутдинов Ильяр Шамилович",17,"А, А1, В, В1, С, С1, D, D1, ВЕ, СЕ, С1Е, М"],["Халилов Тамерлан Тимергалиевич",5,"В, В1, С, С1"],["Шамрай Николай Николаевич",16,"В, В1, С, С1, М"],["Шундеев Андрей Александрович",6,"А, А1, В, В1, С, С1, D, D1, CE, C1E, М"],["Малышев Олег Николаевич",5,"А, А1, В, В1, С, С1, D, D1, М"],["Асямолова Елена Сергеевна",2,"В, В1, М"],["Айткужинов Дастан Арстанович",2,"В, В1"],["Струнин Иван Дмитриевич",2,"В, В1, С, С1, М"],["Кочнев Олег Николаевич",5,"В, В1, С, С1, М"],["Сирачев Рифат Артурович",3,"В, С, D, CE"],["Гладков Денис Владимирович",3,"А, А1, В, В1, С, С1"],["Шамрай Дмитрий Николаевич",23,"А, А1, В, В1, С, С1, D, D1, CE, C1E, M"],["Галимова Айсылу Мунировна",3,"В, В1, М"],["Хайруллина Зульфия Анасовна",5,"В, В1"],["Калиева Венера Анасовна",2,"В, В1, М"],["Бехер Дмитрий Викторович",2,"В, В1, М"],["Черявко Юлия Викторовна",3,"В, В1, М"],["Сутормин Данил Витальевич",1,"В, В1, М"]];
+const city=n=>/^Тюмень/.test(n)?'Тюмень':/^Тобольск/.test(n)?'Тобольск':'Область';
+const place=b=>{const c=city(b[0]);return (c==='Область'?'Тюменская область, '+b[0].replace(/\s*\(.*\)/,''):c)+', '+b[1]};
+const map=b=>'https://yandex.ru/maps/?text='+encodeURIComponent(place(b));
+const tel=p=>p.replace(/[^+\d]/g,'');
+const start=b=>(b.slice(3).find(s=>s.startsWith('Начало'))||'').replace('Начало занятий: ','');
+const extra=b=>b.slice(3).filter(s=>!s.startsWith('Начало')).join(', ');
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+// start dates on the site have no year: autumn dates are this year, winter ones next year
+const startState=t=>{if(!t)return'none';const[d,mn]=t.split(' ');const m=MON.indexOf(mn);if(m<0)return'';const now=new Date();let y=now.getFullYear();if(m<6&&now.getMonth()>=6)y++;return new Date(y,m,+d)<new Date(now.getFullYear(),now.getMonth(),now.getDate())?'past':''};
+const RAION=['Каскара','Винзили','Червишево','Новотарманский','Богандинский'];
+const townOf=b=>/^Тюмень/.test(b[0])?'Тюмень':/^Тобольск/.test(b[0])?'Тобольск':RAION.includes(b[0])?'Тюменский район':b[0];
+// schematic positions (not to scale): Tyumen in the south-west, Tobolsk in the north-east
+const NODES={'Тюмень':[95,215,'b'],'Тюменский район':[150,170,'r'],'Нижняя Тавда':[115,95,'r'],'Ярково':[215,120,'r'],'Тобольск':[330,52,'l'],'Вагай':[372,120,'b'],'Ялуторовск':[190,248,'b'],'Заводоуковск':[275,250,'b'],'Голышманово':[370,210,'t']};
+const LINKS=[['Тюмень','Тюменский район'],['Тюмень','Нижняя Тавда'],['Тюменский район','Ярково'],['Ярково','Тобольск'],['Тобольск','Вагай'],['Тюмень','Ялуторовск'],['Ялуторовск','Заводоуковск'],['Заводоуковск','Голышманово']];
+const byTown={};B.forEach(b=>(byTown[townOf(b)]=byTown[townOf(b)]||[]).push(b));
+const TOWNS=Object.keys(NODES).filter(t=>byTown[t]);
+const IC={c:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.6 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.6 3.6a1 1 0 01-.25 1z"/></svg>',m:'<svg viewBox="0 0 24 24" fill="#393e42"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>'};
+const svg=document.getElementById('rmap');
+svg.innerHTML=LINKS.map(([a,b])=>{const[x1,y1]=NODES[a],[x2,y2]=NODES[b];const d=`M${x1},${y1} Q${(x1+x2)/2+(y2-y1)*.15},${(y1+y2)/2-(x2-x1)*.15} ${x2},${y2}`;return`<path class="rd" d="${d}"/><path class="rdl" d="${d}"/>`}).join('')+
+ TOWNS.map(t=>{const[x,y,side]=NODES[t],n=byTown[t].length,r=10+Math.min(n,8)*1.2;const L={r:[x+r+6,y+4,'start'],l:[x-r-6,y+4,'end'],t:[x,y-r-7,'middle'],b:[x,y+r+15,'middle']}[side];return`<g class="node" data-t="${t}" tabindex="0" role="button" aria-label="${t}: ${n}"><circle class="pul" cx="${x}" cy="${y}" r="12"/><circle class="dot" cx="${x}" cy="${y}" r="${r}"/><text class="n" x="${x}" y="${y}">${n}</text><text x="${L[0]}" y="${L[1]}" text-anchor="${L[2]}">${t}</text></g>`}).join('');
+const towns=document.getElementById('towns'),tp=document.getElementById('tpanel');
+towns.innerHTML=TOWNS.map(t=>`<button data-t="${t}" aria-pressed="false">${t}<i>${byTown[t].length}</i></button>`).join('');
+const row=(b,i)=>{const s=start(b),st=startState(s),nm=b[0].replace(/^(Тюмень|Тобольск),\s*/,'');const ex=extra(b);
+ return`<div class="cl" style="animation-delay:${i*40}ms"><div><b>${b[1]}</b><span>${nm}</span><br><span class="st ${st}">${st==='none'?'дату старта уточнит администратор':st==='past'?'группа с '+s+' идёт':'старт '+s}</span>${ex?` <span class="st x">${ex}</span>`:''}</div><a class="ib c" href="tel:${tel(b[2])}" aria-label="Позвонить ${b[2]}">${IC.c}</a><a class="ib m" href="${map(b)}" target="_blank" rel="noopener" aria-label="Маршрут">${IC.m}</a></div>`};
+function pick(t){svg.querySelectorAll('.node').forEach(n=>n.classList.toggle('on',n.dataset.t===t));towns.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t===t));
+ const L=byTown[t];tp.innerHTML=`<h3>${t}<small>${L.length} ${L.length===1?'класс':L.length<5?'класса':'классов'}</small></h3>`+L.map(row).join('')}
+svg.addEventListener('click',e=>{const n=e.target.closest('.node');if(n)pick(n.dataset.t)});
+svg.addEventListener('keydown',e=>{const n=e.target.closest('.node');if(n&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(n.dataset.t)}});
+towns.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.t)};pick('Тюмень');
+// form select
+const ssel=document.getElementById('ssel');
+ssel.innerHTML=B.map((b,i)=>`<option value="${i}">${b[0]} — ${b[1]}</option>`).join('');
+// hero licence card: prices from the price section of mashinka72.ru
+const LC={A:['мотоциклы','20 000 / 27 000 ₽','Тюмень · Ялуторовск, Омутинское. Переподготовка B → A — 17 000 / 24 000 ₽','Категория A'],
+ B:['легковые автомобили','от 60 000 ₽','в группе, Тюмень и район. Индивидуально — 77 000 ₽','Категория B'],
+ C:['грузовые автомобили','75 000 ₽','с. Омутинское. Переподготовка B → C — 35 000 ₽','Категория C'],
+ D:['автобусы','35 000 ₽','переподготовка B → D или C → D, с. Омутинское','Переподготовка'],
+ CE:['грузовые с прицепом','35 000 ₽','переподготовка C → CE, с. Омутинское','Переподготовка']};
+const lcats=document.getElementById('lcats'),lcard=document.getElementById('lcard'),lstage=document.getElementById('lstage');
+lcats.innerHTML=Object.keys(LC).map(k=>`<button type="button" data-k="${k}" aria-pressed="false">${k}</button>`).join('');
+function lic(k,hit){const c=LC[k];lcats.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ document.getElementById('lbig').textContent=k;document.getElementById('lt').textContent='Категория '+k+' — '+c[0];
+ document.getElementById('lp').textContent=c[1];document.getElementById('ln').textContent=c[2];
+ document.getElementById('lgo').textContent='Записаться на категорию '+k;document.getElementById('scat').value=c[3];
+ if(hit){lcard.classList.remove('hit');void lcard.offsetWidth;lcard.classList.add('hit')}}
+lcats.onclick=e=>{const b=e.target.closest('button');if(b)lic(b.dataset.k,true)};lic('B');
+document.getElementById('lname').oninput=e=>{document.getElementById('sname').value=e.target.value};
+// tilt: target from the pointer over the card and its price box, eased every frame so it never jumps
+const hero=document.querySelector('.lic');let tx=0,ty=0,cx=0,cy=0,raf=0;
+const tick=()=>{cx+=(tx-cx)*.1;cy+=(ty-cy)*.1;lcard.style.transform=`rotateY(${cx*22}deg) rotateX(${-cy*16}deg)`;
+ lcard.style.setProperty('--gx',(50+cx*60)+'%');lcard.style.setProperty('--gy',(40+cy*60)+'%');
+ raf=Math.abs(tx-cx)+Math.abs(ty-cy)>.001?requestAnimationFrame(tick):0};
+const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+hero.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=lstage.getBoundingClientRect();
+ tx=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width*.5)));ty=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height*.6)));go()});
+hero.addEventListener('pointerleave',()=>{tx=ty=0;go()});
+// instructors
+const yrs=n=>n%10==1&&n%100!=11?'год':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'года':'лет';
+const ini=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+const LAT={'А':'A','В':'B','С':'C','Е':'E','М':'M'};
+const norm=c=>c.replace(/[АВСЕМ]/g,ch=>LAT[ch]);
+const mainCats=x=>[...new Set(x[2].split(', ').map(norm).filter(c=>!/1|^M$/.test(c)))];
+const MAXY=Math.max(...I.map(x=>x[1]));let cat='Все',all=false;
+const ic=(x,i)=>{const[f,...r]=x[0].split(' ');return`<div class="ins" style="animation-delay:${Math.min(i,8)*40}ms;--w:${Math.round(x[1]/MAXY*100)}%"><div class="tp"><div class="av">${ini(x[0])}</div><div class="xp"><b>${x[1]}</b><span>${yrs(x[1])} стажа</span></div></div><h3>${f}<span>${r.join(' ')}</span></h3><div class="bar"><i></i></div><div class="cats">${mainCats(x).map(c=>`<span class="${c===cat?'hl':''}">${c}</span>`).join('')}</div></div>`};
+const sorted=[...I].sort((a,b)=>b[1]-a[1]);
+const CATS=['Все','B','A','C','D','CE'];const tc=document.getElementById('tcat');
+const CN={'Все':'все мастера',B:'легковые',A:'мотоциклы',C:'грузовые',D:'автобусы',CE:'с прицепом'};
+const wrd=n=>n%10==1&&n%100!=11?'мастер':[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?'мастера':'мастеров';
+tc.innerHTML=CATS.map(c=>{const n=c==='Все'?I.length:I.filter(x=>mainCats(x).includes(c)).length;return`<button class="tc" aria-pressed="${c==='Все'}" data-c="${c}"><span class="lt">${c==='Все'?'<svg viewBox="0 0 24 24"><path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11v6a1 1 0 01-1 1h-1a1 1 0 01-1-1v-1H8v1a1 1 0 01-1 1H6a1 1 0 01-1-1zm2.3-1h9.4l-1-3H8.3zM7.5 14a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zm9 0a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4z"/></svg>':c}</span><b>${CN[c]}</b><span>${n} ${wrd(n)}</span></button>`}).join('');
+tc.onclick=e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;tc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));showI()};
+function showI(){const L=sorted.filter(x=>cat==='Все'||mainCats(x).includes(cat));const list=document.getElementById('teamList');list.innerHTML=(all?L:L.slice(0,8)).map(ic).join('');const mb=document.getElementById('moreBtn');mb.hidden=L.length<=8;mb.textContent=all?'Свернуть':'Показать всех '+L.length;requestAnimationFrame(()=>requestAnimationFrame(()=>list.querySelectorAll('.ins').forEach(e=>e.classList.add('in-v'))))}
+document.getElementById('moreBtn').onclick=()=>{all=!all;showI()};showI();
+// price zone
+const Z={t:'Тюмень и район: Тюмень, Тюменский р-н, Тавда, Ярково, Ялуторовск.',b:'Тобольск и район: Тобольск, Вагай, Заводоуковск, Голышманово, Бердюжье, Омутинское, Аромашево.'};
+document.querySelectorAll('.seg button').forEach(btn=>btn.onclick=()=>{const z=btn.dataset.z;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===btn));document.querySelectorAll('[data-t]').forEach(p=>p.textContent=p.dataset[z]);const n=document.getElementById('zone');n.textContent=Z[z]+n.textContent.slice(n.textContent.indexOf(' Первый'))});
+// photo marquee (photos from mashinka72.ru home gallery) + lightbox
+const G=[['82a/8he7wxioevojqdswbhr9qz7zc20xwsyr/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%28368%29.jpg','Автомобили'],['fb6/hif7y0g08dr6olg7ffq512g899w5585x/%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2876%29.jpg','Ученики'],['9be/d50ed07c6528a9a294d556954ac6d944c11.jpg','Автодром'],['606/a23734f45f92ca0d5cd14adcc038b74e8d5.jpg','Учебный класс'],['d92/ohvymzgmb9hk2ubu9p2t6exu8rb8mbui/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%28318%29.jpg','Автомобили'],['ca7/292737763d7264385d51726cac1b5ae0a35.jpg','Ученики'],['c1d/c73ca63d63edf71e10a798f0dddc8971822.jpg','Автодром'],['e87/323227890158c53890cac7e00017b4e27b6.jpg','Учебный класс'],['bbb/r7gba8eq0xgajjt03z27yvta8kcq7n4d/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2827%29.jpg','Автомобили'],['c0c/zx363l5bb9m6xzkrd88i7oqvfb28e6ul/%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2890%29.jpg','Ученики'],['268/af0189b6f8817e6892372592699006eed9a.jpg','Автодром'],['7e6/710c6fd056659ee105916bf732f0eaf47d1.jpg','Учебный класс'],['287/j8mf3l26ooy4q4zwrvd5dryqh85p7vaz/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2840%29.jpg','Автомобили'],['9c2/851240b0bf584ff3b96c8267b0ac85ee67f.jpg','Автодром'],['06b/bb20f025da10c81b8bf092a602065f7b618.jpg','Учебный класс'],['e00/brkzj5qmszwyk2g9w2ly9galaevml4kq/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2871%29.jpg','Автомобили'],['5c7/xtspxm7qtgbpv7upjwdu5pgume7pg4fw/%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D0%BA%D0%B0%20%2888%29.jpg','Автомобили'],['d27/8510167f8d735a97c878214561c2b6c64f0.jpg','Учебный класс']].map(([u,t])=>['https://mashinka72.ru/upload/iblock/'+u,t]);
+const tile=([u,t])=>`<button class="ph" style="background-image:url('${u}')" data-src="${u}"><span>${t}</span></button>`;
+const h=Math.ceil(G.length/2),r1=G.slice(0,h),r2=G.slice(h);
+document.getElementById('mq1').innerHTML=[...r1,...r1].map(tile).join('');document.getElementById('mq2').innerHTML=[...r2,...r2].map(tile).join('');
+const lb=document.getElementById('lb');document.querySelector('.gal').onclick=e=>{const b=e.target.closest('.ph');if(b){lb.querySelector('img').src=b.dataset.src;lb.classList.add('on')}};
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+// reveal, counters, price flip, header shadow, progress
+document.querySelectorAll('section h2,section .lead,.stats div,.pc,.other,.wy,.award,.sign,.faq details,.lic,.mapc,.tpan').forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;t.classList.add('in');io.unobserve(t);const c=t.matches('.stats div')&&t.querySelector('b');if(c&&/^\d+$/.test(c.textContent)){const end=+c.textContent,t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/1000);c.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const hd=document.querySelector('header'),pg=document.getElementById('prog');
+addEventListener('scroll',()=>{hd.style.boxShadow=scrollY>10?'0 6px 20px rgba(0,0,0,.08)':'';pg.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'},{passive:true});
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>document.querySelectorAll('[data-t]').forEach(p=>p.animate([{transform:'translateY(8px)',opacity:0},{transform:'none',opacity:1}],{duration:300}))));
+</script>
+<div style="position:fixed;left:12px;bottom:12px;z-index:2147483647;background:rgba(20,24,33,.85);color:#fff;font:12px/1.3 system-ui,sans-serif;padding:6px 10px;border-radius:8px;pointer-events:none">Концепт редизайна · не официальный сайт</div>
+</body>
+</html>
