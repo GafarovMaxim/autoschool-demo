@@ -183,6 +183,86 @@ button.tag { cursor: pointer; }
 .toast { bottom: calc(150px + env(safe-area-inset-bottom)) !important; }
 .toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 40; max-width: calc(100% - 32px); background: var(--sheet);
 border: 1px solid var(--accent); color: var(--text); padding: 12px 16px; border-radius: 14px; font-size: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+body { font: 15px/1.5 Inter, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+header { padding: 20px 20px 4px; gap: 14px; }
+.logo { border-radius: 14px; box-shadow: none; }
+.brand b { font-size: 18px; letter-spacing: 0; }
+.brand span { font-size: 13px; }
+h1 { font-size: 30px; line-height: 1.08; letter-spacing: -.02em; margin: 14px 20px 6px; }
+h1 em { background: none; color: var(--accent-text); -webkit-text-fill-color: currentColor; }
+.lead { margin: 0 20px 16px; font-size: 15px; }
+main { padding: 8px 16px 150px; }
+h2 { font-size: 20px; letter-spacing: -.01em; margin: 26px 4px 10px; }
+.card { border: 0; border-radius: 20px; padding: 18px; margin-bottom: 12px;
+box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.06); }
+.card h3 { font-size: 18px; letter-spacing: -.01em; margin-bottom: 6px; }
+.price { font-size: 30px; letter-spacing: -.02em; background: none; color: var(--accent-text); -webkit-text-fill-color: currentColor; margin: 2px 0 6px; }
+.ticket b, .num { background: none; -webkit-text-fill-color: currentColor; color: var(--accent-text); }
+.num { border: 0; background: var(--card-2); border-radius: 14px; }
+.muted { font-size: 14px; line-height: 1.5; }
+.note { border: 0; border-radius: 16px; padding: 12px 14px; background: var(--card-2);
+background: color-mix(in srgb, var(--accent) 12%, var(--card)); color: var(--text); font-size: 14px; }
+.chips { flex-wrap: nowrap; overflow-x: auto; gap: 8px; margin: 0 -16px 16px; padding: 2px 16px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { min-height: 40px; padding: 0 16px; border: 0; background: var(--card-2); font-weight: 600; font-size: 14px; }
+.chip.on, .dchip.on, .tile.mine { background: var(--accent); }
+nav button.on, .chip.on { background: var(--accent); }
+.btn { border-radius: 14px; background: var(--accent); box-shadow: none; min-height: 52px; font-size: 16px; letter-spacing: .2px; }
+.btn.small { border-radius: 12px; min-height: 40px; background: var(--accent); }
+.ghost, .tel { border: 0; background: var(--card-2); border-radius: 12px; min-height: 40px; }
+label { margin: 14px 2px 6px; font-weight: 500; }
+input, select { border-radius: 14px; border: 1px solid var(--line); background: var(--card); min-height: 50px; font-size: 16px; }
+select { appearance: none; -webkit-appearance: none; padding-right: 40px;
+background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+background-repeat: no-repeat; background-position: right 16px center; }
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tag { border-radius: 999px; height: 26px; padding: 0 10px; }
+.dchip { border: 0; background: var(--card); border-radius: 14px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.tile { border: 0; border-radius: 14px; background: var(--card); box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.tile.free { border: 1.5px solid var(--accent); box-shadow: none; }
+.tile.off { border: 1.5px dashed var(--line); background: transparent; box-shadow: none; }
+.tile.past, .tile.busy { background: transparent; box-shadow: none; opacity: .4; }
+.weekbar .ghost { border-radius: 12px; }
+.photo { border-radius: 16px; }
+nav { background: var(--card); background: color-mix(in srgb, var(--card) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+border-top: 1px solid var(--line); }
+nav button.on { background: transparent; color: var(--text); }
+nav button svg { padding: 3px 14px; border-radius: 999px; box-sizing: content-box; transition: background .15s; }
+nav button.on svg { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.sheet { border-radius: 24px 24px 0 0; }
+.preview-bar { border-bottom: 0; }
+.filters { display: grid; gap: 8px; margin-bottom: 14px; }
+.filters .chips { margin-bottom: 0; }
+.filters select, .filters input { min-height: 44px; font-size: 14px; padding: 10px 12px; }
+.filters select { padding-right: 34px; background-position: right 12px center; }
+.fhead { display: flex; gap: 8px; } .fhead input { flex: 1; } .fhead .ghost { flex: none; }
+.fcount { font-size: 13px; color: var(--muted); padding: 0 4px; }
+.shead { display: flex; gap: 12px; align-items: center; }
+.ava { width: 44px; height: 44px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--head);
+background: var(--card-2); background: color-mix(in srgb, var(--accent) 20%, var(--card)); color: var(--accent-text); text-transform: uppercase; }
+.who { flex: 1; min-width: 0; } .who h3 { margin: 0 0 2px; overflow-wrap: anywhere; }
+.shead .tag { align-self: flex-start; margin-top: 2px; }
+.who .muted { font-size: 13px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0 10px; }
+.fact { background: var(--card-2); border-radius: 12px; padding: 8px 12px; min-width: 0; }
+.fact small { display: block; color: var(--muted); font-size: 11px; }
+.fact span { display: block; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tkrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;
+background: var(--card-2); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.tkrow b { display: block; font-size: 15px; } .tkrow small { color: var(--muted); font-size: 12px; }
+.tkrow.low small { color: var(--danger); font-weight: 600; }
+.tkrow .steps { gap: 6px; }
+.tkrow .steps .ghost { width: 40px; min-height: 40px; background: var(--card); border-radius: 12px; font-size: 20px; }
+.tkrow .num { font-size: 24px; min-width: 52px; min-height: 40px; padding: 0 6px; background: transparent; border: 0; text-align: center; }
+.scard .note { margin: 10px 0 0; }
+.scard details > summary { margin-top: 12px; font-size: 14px; }
+@media (min-width: 600px) {
+html { background: #d9dde3; background: color-mix(in srgb, var(--bg) 82%, #000); min-height: 100%; }
+body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); }
+nav { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
+#dev { right: calc(50% - 208px); }
+.sheet { max-width: 440px; }
+}
 </style>
 </head>
 <body>
@@ -255,14 +335,16 @@ border: 1px solid var(--accent); color: var(--text); padding: 12px 16px; border-
 <div id="i-grid-body"></div>
 </section>
 <section id="i-students"><div id="i-students-list"></div></section>
-<section id="m-leads"><div id="leads-list"></div></section>
+<section id="m-leads"><div id="leads-filters" class="filters"></div><div id="leads-list"></div></section>
 <section id="m-students">
 <p class="muted">Талоны меняются кнопками −/+ или нажатием на число. Запись тратит талон; отмена позже чем за 24 часа — талон сгорает.</p>
+<div id="students-filters" class="filters"></div>
 <div id="students-list"></div>
 </section>
 <section id="m-practice">
 <label for="p-instructor">Инструктор</label><select id="p-instructor"></select>
 <p class="muted">Окна открывает инструктор, ученики записываются сами. Здесь — только просмотр.</p>
+<div id="p-filters" class="chips"></div>
 <div id="p-grid"></div>
 </section>
 <section id="m-theory">
@@ -725,10 +807,74 @@ c.append(left, btn("Убрать доступ", "ghost", async () => { if (await
 return c;
 }) : [el("p", "muted", "Ни один инструктор пока не вошёл. Создайте ссылку выше.")]));
 }
+const LF = {status: "", cat: "", q: ""}, SF = {q: "", inst: "", cat: "", pay: "", more: ""}, PF = {show: ""};
+function fSelect(label, opts, obj, key, redraw) {
+const s = el("select"); s.setAttribute("aria-label", label);
+opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = obj[key];
+s.onchange = () => { obj[key] = s.value; redraw(); };
+return s;
+}
+function fSearch(placeholder, obj, redraw) {
+const i = el("input"); i.type = "search"; i.placeholder = placeholder; i.value = obj.q;
+i.oninput = () => { obj.q = i.value; redraw(); };
+return i;
+}
+const CAT_OPTS = () => [["", "Все категории"], ...Object.entries(data.categories || {})];
+function leadsShown() {
+const q = LF.q.trim().toLowerCase();
+return mgr.leads.filter(l => (!LF.status || l.status === LF.status) && (!LF.cat || l.category === LF.cat)
+&& (!q || `${l.name} ${l.phone}`.toLowerCase().includes(q)));
+}
+function leadFilters() {
+const box = $("leads-filters");
+if (!box.childElementCount) {
+const g = el("div", "grid2");
+g.append(fSearch("Имя или телефон", LF, loadLeadsView), fSelect("Категория", CAT_OPTS(), LF, "cat", loadLeadsView));
+box.append(el("div", "chips"), g, el("div", "fcount"));
+}
+const chips = box.querySelector(".chips");
+chips.replaceChildren(...[["", "Все"], ...Object.entries(STATUS)].map(([k, t]) => {
+const n = mgr.leads.filter(l => !k || l.status === k).length;
+return btn(`${t} ${n}`, "chip" + (LF.status === k ? " on" : ""), () => { LF.status = k; loadLeadsView(); });
+}));
+box.querySelector(".fcount").textContent = `Показано ${leadsShown().length} из ${mgr.leads.length}`;
+}
+function loadLeadsView() { renderLeads(); }
+function studentsShown() {
+const q = SF.q.trim().toLowerCase();
+return mgr.students.filter(s => (!q || s.name.toLowerCase().includes(q)) && (!SF.inst || s.instructor === SF.inst)
+&& (!SF.cat || s.category === SF.cat) && (!SF.pay || (SF.pay === "debt" ? s.debt > 0 : !s.debt))
+&& (!SF.more || (SF.more === "low" ? s.tickets <= 2 : SF.more === "none" ? s.tickets <= 0
+: SF.more === "nogroup" ? !s.theory_id : (s.requests || []).length > 0)));
+}
+function studentFilters() {
+const box = $("students-filters");
+if (!box.childElementCount) {
+const insts = [...new Set([...(data.instructors || []).map(i => i.name), ...mgr.students.map(s => s.instructor).filter(Boolean)])];
+const g = el("div", "grid2");
+g.append(fSelect("Инструктор", [["", "Все инструкторы"], ...insts.map(n => [n, n])], SF, "inst", showStudents),
+fSelect("Категория", CAT_OPTS(), SF, "cat", showStudents),
+fSelect("Оплата", [["", "Любая оплата"], ["debt", "С долгом"], ["paid", "Оплачено"]], SF, "pay", showStudents),
+fSelect("Ещё", [["", "Все ученики"], ["low", "Мало талонов (≤2)"], ["none", "Нет талонов"], ["nogroup", "Без группы теории"], ["req", "Есть запросы"]], SF, "more", showStudents));
+const reset = btn("Сбросить", "ghost", () => { Object.assign(SF, {q: "", inst: "", cat: "", pay: "", more: ""}); box.replaceChildren(); showStudents(); });
+const top = el("div", "fhead"); top.append(fSearch("Поиск по имени", SF, showStudents), reset);
+box.append(top, g, el("div", "fcount"));
+}
+box.querySelector(".fcount").textContent = `Показано ${studentsShown().length} из ${mgr.students.length}`;
+}
+function practiceFilters() {
+const box = $("p-filters");
+box.replaceChildren(...[["", "Все окна"], ["busy", "Записи"], ["free", "Свободные"]].map(([k, t]) =>
+btn(t, "chip" + (PF.show === k ? " on" : ""), () => { PF.show = k; practiceFilters(); $("p-grid")._draw && $("p-grid")._draw(); })));
+}
 async function loadLeads() {
 mgr = await api("api/leads");
 showStudents();
-$("leads-list").replaceChildren(...(mgr.leads.length ? mgr.leads.map(l => {
+renderLeads();
+}
+function renderLeads() {
+leadFilters();
+$("leads-list").replaceChildren(...(leadsShown().length ? leadsShown().map(l => {
 const c = el("div", "card");
 const badge = btn(STATUS[l.status] || l.status, "tag " + l.status, () => sheet(`Заявка №${l.id}`, "Сменить статус:",
 Object.entries(STATUS).filter(([k]) => k !== l.status).map(([k, v]) => ({label: v, cls: "plain", run: () => api("api/leads/status", {id: l.id, status: k}).then(loadLeads)}))));
@@ -739,7 +885,7 @@ c.append(head, el("div", "muted", [l.category && "Категория " + l.categ
 const row = el("div", "row"); row.append(call); c.append(row);
 if (l.status !== "student") c.append(enrollForm(l));
 return c;
-}) : [el("p", "muted", "Заявок пока нет.")]));
+}) : [el("p", "muted", mgr.leads.length ? "Нет заявок под выбранный фильтр." : "Заявок пока нет.")]));
 }
 function enrollForm(l) {
 const box = el("details", "enroll"); box.append(el("summary", "", "Записать в ученики"));
@@ -772,12 +918,16 @@ fill();
 return box;
 }
 function showStudents() {
-$("students-list").replaceChildren(...(mgr.students.length ? mgr.students.map(studentCard) : [el("p", "muted", "Учеников пока нет: сделайте учеником кого-то из заявок.")]));
+studentFilters();
+$("students-list").replaceChildren(...(studentsShown().length ? studentsShown().map(studentCard) : [el("p", "muted", mgr.students.length ? "Никто не подходит под фильтры." : "Учеников пока нет: сделайте учеником кого-то из заявок.")]));
 }
 function studentCard(s) {
-const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
-left.append(el("h3", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff, s.instructor, s.branch].filter(Boolean).join(" · ")),
-el("div", "muted", s.price ? `Оплата: ${s.parts > 1 ? "рассрочка" : "сразу"} · ${s.debt ? "осталось " + rub(s.debt) : "оплачено"}` : "Стоимость не указана"));
+const c = el("div", "card scard"), top = el("div", "shead");
+const who = el("div", "who"); who.append(el("h3", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff].filter(Boolean).join(" · ")));
+top.append(el("div", "ava", (s.name || "?").split(" ").map(w => w[0]).slice(0, 2).join("")), who,
+el("span", "tag " + (!s.price ? "" : s.debt ? "work" : "student"), !s.price ? "Цена не указана" : s.debt ? `${s.parts > 1 ? "Рассрочка" : "Долг"} ${rub(s.debt)}` : "Оплачено"));
+const facts = el("div", "facts");
+[["Инструктор", s.instructor], ["Филиал", s.branch]].filter(([, v]) => v).forEach(([k, v]) => { const f = el("div", "fact"); f.append(el("small", "", k), el("span", "", v)); facts.append(f); });
 const editTickets = value => {  // число талонов: −/+ или нажатие на число — новое значение и причина
 const v = el("input"); v.type = "number"; v.min = 0; v.value = Math.max(0, value);
 const why = el("input"); why.placeholder = "Причина (докупил, ошибка…)"; why.maxLength = 80;
@@ -792,7 +942,10 @@ num.title = "Изменить число талонов";
 const steps = el("div", "steps"), minus = btn("−", "ghost", () => editTickets(s.tickets - 1)), plus = btn("+", "ghost", () => editTickets(s.tickets + 1));
 minus.setAttribute("aria-label", "Минус талон"); plus.setAttribute("aria-label", "Плюс талон");
 steps.append(minus, num, plus);
-head.append(left, steps); c.append(head);
+const tk = el("div", "tkrow" + (s.tickets <= 2 ? " low" : "")), tl = el("div");
+tl.append(el("b", "", "Талоны"), el("small", "", s.tickets <= 0 ? "закончились" : s.tickets <= 2 ? "заканчиваются" : "на вождение"));
+tk.append(tl, steps);
+c.append(top, ...(facts.childElementCount ? [facts] : []), tk);
 const edit = el("div"); c.append(edit);
 (s.requests || []).forEach(r => {
 const n = el("div", "note"); n.append((r.kind === "branch" ? "Просит сменить группу теории: " : "Просит сменить инструктора: ") + r.value + " ",
@@ -801,7 +954,7 @@ c.append(n);
 });
 const more = el("details", "more"); more.open = open.has(s.chat_id);
 more.ontoggle = () => { more.open ? (open.add(s.chat_id), fillMore(s, more)) : open.delete(s.chat_id); };
-more.append(el("summary", "", "История талонов, оплата, инструктор и группа"));
+more.append(el("summary", "", "Оплата, история талонов, группа"));
 if (more.open) fillMore(s, more);
 c.append(more);
 return c;
@@ -842,10 +995,11 @@ c.append(head, el("h3", "", t.branch), el("div", "", "🗓 " + t.days)); return 
 let practice = [];
 async function loadPractice() {
 practice = (await api("api/practice/list", {instructor: $("p-instructor").value})).lessons;
+practiceFilters();
 const box = $("p-grid");
 if (box._draw) return box._draw();
 makeGrid(box, {
-cells: () => practice, count: c => !!c.student, empty: "В этот день у инструктора нет открытых окон.",
+cells: () => practice.filter(c => !PF.show || (PF.show === "busy" ? c.student : !c.student)), count: c => !!c.student, empty: "В этот день у инструктора нет открытых окон.",
 tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
 onTap: (c, s) => sheet(when(s), !c ? "Окно не открыто инструктором." : c.student ? `Занятие: ${c.student_name || "ученик"}${c.place ? ", " + c.place : ""}.` : "Свободное окно — ученики могут записаться. Окна ведёт инструктор, менеджер их только видит."),
 });
