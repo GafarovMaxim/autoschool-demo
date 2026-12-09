@@ -256,12 +256,39 @@ background: var(--card-2); border-radius: 14px; padding: 8px 8px 8px 14px; }
 .tkrow .num { font-size: 24px; min-width: 52px; min-height: 40px; padding: 0 6px; background: transparent; border: 0; text-align: center; }
 .scard .note { margin: 10px 0 0; }
 .scard details > summary { margin-top: 12px; font-size: 14px; }
-@media (min-width: 600px) {
-html { background: #d9dde3; background: color-mix(in srgb, var(--bg) 82%, #000); min-height: 100%; }
-body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); }
+.viewtoggle { display: none; margin-left: auto; gap: 6px; }
+@media (min-width: 600px) and (max-width: 899px) { html { background: color-mix(in srgb, var(--bg) 82%, #000); } body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); }
 nav { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
-#dev { right: calc(50% - 208px); }
-.sheet { max-width: 440px; }
+.sheet { max-width: 440px; } }
+@media (min-width: 900px) {
+.viewtoggle { display: flex; }
+html.phone-view { background: #d9dde3; background: color-mix(in srgb, var(--bg) 82%, #000); }
+html.phone-view body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); }
+html.phone-view nav { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
+html.phone-view .sheet { max-width: 440px; }
+html.phone-view .viewtoggle { position: fixed; top: 12px; right: 16px; z-index: 40; }
+html.pc-view body { max-width: 1240px; margin: 0 auto; padding-left: 240px; }
+html.pc-view nav { left: max(0px, calc(50% - 620px)); right: auto; top: 0; bottom: 0; width: 232px; transform: none;
+grid-auto-flow: row; grid-auto-rows: min-content; align-content: start; gap: 4px; padding: 24px 12px;
+border-top: 0; border-right: 1px solid var(--line); }
+html.pc-view nav button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 12px;
+border-radius: 12px; font-size: 15px; }
+html.pc-view nav button svg { padding: 0; background: none !important; }
+html.pc-view nav button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); }
+html.pc-view header { padding-top: 28px; }
+html.pc-view h1 { font-size: 38px; max-width: 820px; }
+html.pc-view main { padding: 8px 24px 60px; }
+html.pc-view main section div:has(> .card + .card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; align-items: start; }
+html.pc-view main section div:has(> .card + .card) > .card { margin-bottom: 0; }
+html.pc-view .filters { grid-template-columns: 2fr 1fr; align-items: center; }
+html.pc-view .filters .grid2 { grid-template-columns: repeat(4, 1fr); grid-column: 1 / -1; }
+html.pc-view #leads-filters .grid2 { grid-template-columns: 2fr 1fr; grid-column: auto; }
+html.pc-view .tiles { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+html.pc-view .days { max-width: 720px; }
+html.pc-view #signup, html.pc-view #m-theory, html.pc-view #m-staff { max-width: 640px; }
+html.pc-view .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
+html.pc-view .sheet { max-width: 520px; margin-bottom: 24px; border-radius: 24px; }
+html.pc-view #dev { right: max(12px, calc(50% - 608px)); }
 }
 </style>
 </head>
@@ -407,8 +434,18 @@ Object.entries(PREVIEW_ROLES).forEach(([r, id]) => bar.append(btn(ROLE_NAMES[r],
 try { localStorage.setItem("devUser", id); } catch (e) {}
 reload();
 })));
+const vt = el("div", "viewtoggle");  // shown on wide screens only (CSS): desktop layout or a phone-width column
+[["phone", "Телефон"], ["pc", "ПК"]].forEach(([v, t]) => vt.append(btn(t, "chip" + (document.documentElement.classList.contains(v + "-view") ? " on" : ""), () => {
+try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
+setView(v);
+vt.querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", ["phone", "pc"][i] === v));
+})));
+bar.append(vt);
 document.body.prepend(bar);
 }
+const VIEW_KEY = "appView";
+function setView(v) { document.documentElement.classList.remove("pc-view", "phone-view"); document.documentElement.classList.add(v + "-view"); }
+setView((() => { try { return localStorage.getItem(VIEW_KEY) || "pc"; } catch (e) { return "pc"; } })());
 async function api(path, body) {
 if (MOCK) return mockApi(path, body);
 const r = await fetch(path, body ? {method: "POST", headers: {...AUTH, "Content-Type": "application/json"}, body: JSON.stringify(body)} : {headers: AUTH});
