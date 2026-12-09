@@ -41,6 +41,9 @@
 body #dev { top: 10px; bottom: auto; flex-direction: column-reverse; }  /* role switch (demo host only): at the bottom it covered cards */
 body #dev > .chip { padding: 6px 12px; font-size: 12px; min-height: 0; }
 body .tag { white-space: nowrap; flex-shrink: 0; }
+.preview-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 8px 14px;
+background: var(--bg); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.preview-bar .chip { flex-shrink: 0; padding: 6px 11px; font-size: 13px; min-height: 0; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 background-image: radial-gradient(120% 60% at 100% 0%, transparent, transparent 60%), radial-gradient(90% 50% at 0% 100%, transparent, transparent 60%);
@@ -296,7 +299,36 @@ const AUTH = {...(tg && tg.initData ? {"X-Init-Data": tg.initData} : {}), ...(DE
 const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function btn(text, cls, onclick) { const b = el("button", cls || "btn small", text); b.type = "button"; b.onclick = onclick; return b; }
+let MOCK = null;
+const PREVIEW_ROLES = {client: 1001, student: 1002, instructor: 1004, manager: 1003};
+const PREVIEW_NOTE = "Это превью без сервера: изменения не сохраняются.";
+async function loadMock() {
+const text = await fetch("mock.json").then(r => r.ok ? r.text() : null).catch(() => null);
+if (!text) return false;
+const shift = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(JSON.parse(text).date)) / 864e5);
+const move = (y, m, d) => new Date(Date.UTC(+y, m - 1, +d + shift)).toISOString().slice(0, 10);
+MOCK = JSON.parse(shift ? text.replace(/\b(20\d\d)-(\d\d)-(\d\d)/g, (_, y, m, d) => move(y, m, d)) : text);
+return true;
+}
+async function mockApi(path, body) {
+const role = Object.keys(PREVIEW_ROLES).find(r => String(PREVIEW_ROLES[r]) === String(DEV)) || "client";
+const key = (body ? "POST " : "GET ") + path + (body ? " " + JSON.stringify(Object.fromEntries(Object.entries(body).sort())) : "");
+const answer = MOCK.roles[role][key];
+if (answer) return JSON.parse(JSON.stringify(answer));
+if (!body) return {};
+toast(PREVIEW_NOTE);
+throw new Error(PREVIEW_NOTE);
+}
+function previewBar() {
+const bar = el("div", "preview-bar");
+Object.entries(PREVIEW_ROLES).forEach(([r, id]) => bar.append(btn(ROLE_NAMES[r], "chip" + (r === me.role ? " on" : ""), () => {
+try { localStorage.setItem("devUser", id); } catch (e) {}
+reload();
+})));
+document.body.prepend(bar);
+}
 async function api(path, body) {
+if (MOCK) return mockApi(path, body);
 const r = await fetch(path, body ? {method: "POST", headers: {...AUTH, "Content-Type": "application/json"}, body: JSON.stringify(body)} : {headers: AUTH});
 const j = await r.json().catch(() => ({}));
 if (!r.ok) throw new Error(j.error || "Ошибка " + r.status);
@@ -364,7 +396,7 @@ window.scrollTo(0, 0);
 }
 let data, me = {role: "client"};
 (async () => {
-try { data = await api("api/data"); } catch (e) { data = await fetch("data.json").then(r => r.json()).catch(() => null); }  // без сервера — статичные данные
+try { data = await api("api/data"); } catch (e) { data = await (async () => (await loadMock()) ? api("api/data") : fetch("data.json").then(r => r.json()))().catch(() => null); }  // без сервера — статичные данные
 if (!data) { document.querySelector("main").prepend(el("p", "error", "Не удалось загрузить данные. Откройте приложение ещё раз.")); return; }
 try { me = await api("api/me"); } catch (e) {}
 if (tg && tg.platform !== "unknown" && !tg.initData) document.querySelector("main").prepend(el("div", "note", OPEN_FROM_MENU));
@@ -373,7 +405,7 @@ if (me.role === "student") renderStudent();
 if (me.role === "instructor") renderInstructor();
 if (me.role === "manager") renderManager();
 setNav(me.role);
-if (me.dev) devSwitcher();
+if (MOCK) previewBar(); else if (me.dev) devSwitcher();
 })();
 function reload() { history.replaceState(null, "", location.pathname + location.hash); location.reload(); }
 function devSwitcher() {
