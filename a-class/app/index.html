@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Автошкола «А-класс»</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>if (/tgWebApp/.test(location.hash + location.search) || window.TelegramWebviewProxy) document.write('<script src="https://telegram.org/js/telegram-web-app.js"><\/script>');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@
 body #dev { top: 10px; bottom: auto; flex-direction: column-reverse; }  /* role switch (demo host only): at the bottom it covered cards */
 body #dev > .chip { padding: 6px 12px; font-size: 12px; min-height: 0; }
 body .tag { white-space: nowrap; flex-shrink: 0; }
-.preview-bar { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 8px 14px;
+.preview-bar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 14px;
 background: var(--bg); border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .preview-bar .chip { flex-shrink: 0; padding: 6px 11px; font-size: 13px; min-height: 0; }
 * { box-sizing: border-box; }
@@ -231,6 +231,26 @@ nav button svg { padding: 3px 14px; border-radius: 999px; box-sizing: content-bo
 nav button.on svg { background: color-mix(in srgb, var(--accent) 22%, transparent); }
 .sheet { border-radius: 24px 24px 0 0; }
 .preview-bar { border-bottom: 0; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
+.kpi { background: var(--card); border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
+.kpi small { color: var(--muted); font-size: 12px; } .kpi b { font-size: 21px; } .kpi span { font-size: 12px; }
+.kpi.bad b { color: var(--danger); }
+.bars { display: grid; gap: 12px; }
+.barhead { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 5px; }
+.barhead b { font-weight: 600; white-space: nowrap; }
+.track { height: 8px; border-radius: 99px; background: var(--card-2); overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
+.attn { display: grid; gap: 10px; }
+.attn-row { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.attn-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.alert { color: var(--danger); font-size: 13px; margin-top: 8px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.acts select { width: auto; min-height: 40px; padding: 8px 36px 8px 12px; }
+.carform { margin-top: 12px; display: grid; gap: 10px; }
+.fld { display: grid; gap: 4px; } .fld small { color: var(--muted); font-size: 12px; }
+.addcar summary { cursor: pointer; font-weight: 600; } .addcar[open] { display: grid; gap: 10px; }
+.logrow { font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line); }
+@media (min-width: 600px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .filters { display: grid; gap: 8px; margin-bottom: 14px; }
 .filters .chips { margin-bottom: 0; }
 .filters select, .filters input { min-height: 44px; font-size: 14px; padding: 10px 12px; }
@@ -387,6 +407,9 @@ html.pc-view #dev { right: max(12px, calc(50% - 608px)); }
 </div>
 <div id="m-theory-list"></div>
 </section>
+<section id="d-summary"><div id="summary-body"></div></section>
+<section id="m-pay"><div id="pay-body"></div></section>
+<section id="m-fleet"><div id="fleet-body"></div></section>
 <section id="m-staff">
 <div class="card">
 <h3>Пригласить инструктора</h3>
@@ -409,24 +432,258 @@ const $ = id => document.getElementById(id);
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function btn(text, cls, onclick) { const b = el("button", cls || "btn small", text); b.type = "button"; b.onclick = onclick; return b; }
 let MOCK = null;
-const PREVIEW_ROLES = {client: 1001, student: 1002, instructor: 1004, manager: 1003};
-const PREVIEW_NOTE = "Это превью без сервера: изменения не сохраняются.";
+const PREVIEW_ROLES = {client: 1001, student: 1002, instructor: 1004, manager: 1003, director: 1005};
+const MOCK_KEY = "mockdb:" + location.pathname.replace(/[^/]*$/, "");
 async function loadMock() {
-const text = await fetch("mock.json").then(r => r.ok ? r.text() : null).catch(() => null);
-if (!text) return false;
-const shift = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(JSON.parse(text).date)) / 864e5);
+const text = await fetch("mock.json", {cache: "no-cache"}).then(r => r.ok ? r.text() : null).catch(() => null);
+let saved = null, fresh = null;
+try { saved = JSON.parse(localStorage.getItem(MOCK_KEY)); } catch (e) {}
+try { fresh = text && JSON.parse(text); } catch (e) {}
+window.addEventListener("unhandledrejection", e => toast((e.reason && e.reason.message) || "Что-то пошло не так. «Сбросить демо» вернёт примеры."));
+if (saved && saved.db && (!fresh || (saved.stamp === (fresh.ver || fresh.date) && Date.now() - (saved.saved || 0) < 3 * 864e5))) { MOCK = saved; return true; }
+if (!fresh || !fresh.db) return false;
+const shift = Math.round((Date.parse(new Date().toISOString().slice(0, 10)) - Date.parse(fresh.date)) / 864e5);
 const move = (y, m, d) => new Date(Date.UTC(+y, m - 1, +d + shift)).toISOString().slice(0, 10);
-MOCK = JSON.parse(shift ? text.replace(/\b(20\d\d)-(\d\d)-(\d\d)/g, (_, y, m, d) => move(y, m, d)) : text);
+MOCK = shift ? JSON.parse(text.replace(/\b(20\d\d)-(\d\d)-(\d\d)/g, (_, y, m, d) => move(y, m, d))) : fresh;
+MOCK.stamp = fresh.ver || fresh.date;
 return true;
 }
+const M = (() => {
+const pad = n => String(n).padStart(2, "0");
+const fmt = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const day = d => fmt(d).slice(0, 10);
+const at = s => new Date(s.replace(" ", "T"));
+const dm = s => `${s.slice(8, 10)}.${s.slice(5, 7)} ${s.slice(11, 16)}`;
+const now = () => fmt(new Date());
+const T = name => MOCK.db[name] || (MOCK.db[name] = []);
+const nextId = name => Math.max(0, ...T(name).map(r => r.id)) + 1;
+const fail = m => { throw new Error(m); };
+const student = id => T("students").find(s => s.chat_id === +id);
+const instructorOf = id => (T("staff").find(s => s.chat_id === +id) || {}).instructor;
+const theory = () => [...T("theory")].sort((a, b) => (a.start === "") - (b.start === "") || a.start.localeCompare(b.start) || a.branch.localeCompare(b.branch));
+const byName = (a, b) => a.name.localeCompare(b.name);
+function tickets(cid, delta, reason) {
+const s = student(cid);
+if (!s || s.tickets + delta < 0) return false;
+s.tickets += delta;
+T("ticket_log").push({id: nextId("ticket_log"), chat_id: s.chat_id, at: now(), delta, balance: s.tickets, reason});
+return true;
+}
+const history = cid => ({
+log: T("ticket_log").filter(r => r.chat_id === +cid).sort((a, b) => b.id - a.id).slice(0, 100).map(({at, delta, balance, reason}) => ({at, delta, balance, reason})),
+payments: T("payments").filter(p => p.chat_id === +cid).sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id)});
+const studentsList = () => [...T("students")].sort(byName).map(s => {
+const pays = T("payments").filter(p => p.chat_id === s.chat_id);
+return {...s, debt: pays.filter(p => !p.paid).reduce((a, p) => a + p.amount, 0), parts: pays.length,
+requests: T("requests").filter(r => r.chat_id === s.chat_id && !r.done).map(({id, chat_id, kind, value, created}) => ({id, chat_id, kind, value, created}))};
+});
+function lessons(instructor, sid) {
+const rows = T("practice").filter(p => p.instructor === instructor && p.starts >= now()).sort((a, b) => a.starts.localeCompare(b.starts))
+.map(p => ({...p, student_name: p.student == null ? null : (student(p.student) || {}).name || null}));
+if (sid == null) return rows;
+return rows.map(r => ({id: r.id, starts: r.starts, place: r.place, lesson: r.student === sid ? r.lesson : null, mine: r.student === sid, busy: r.student != null && r.student !== sid}));
+}
+function studentView(u) {
+const s = student(u);
+return {student: (({name, instructor, category, branch, tickets, tariff, minutes}) => ({name, instructor, category, branch, tickets, tariff, minutes}))(s),
+theory: T("theory").find(t => t.id === s.theory_id) || null, debt: history(u).payments.filter(p => !p.paid).reduce((a, p) => a + p.amount, 0),
+lessons: lessons(s.instructor, u), requests: T("requests").filter(r => r.chat_id === u && !r.done).map(({kind, value}) => ({kind, value}))};
+}
+function instructorView(u) {
+const name = instructorOf(u);
+return {instructor: name, lessons: lessons(name), students: T("students").filter(s => s.instructor === name).sort(byName)
+.map(({name, category, tickets, minutes}) => ({name, category, tickets, minutes}))};
+}
+const role = u => u === PREVIEW_ROLES.director ? "director" : u === PREVIEW_ROLES.manager ? "manager" : instructorOf(u) ? "instructor" : student(u) ? "student" : "client";
+function freeLesson(lesson, sid, refund, reason) {
+T("practice").forEach(p => { if (p.lesson === lesson && p.student === sid) { p.student = null; p.lesson = null; } });
+if (refund) tickets(sid, 1, reason);
+else { const s = student(sid); if (s) T("ticket_log").push({id: nextId("ticket_log"), chat_id: sid, at: now(), delta: 0, balance: s.tickets, reason}); }
+}
+function openCell(instructor, starts, place) {
+if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(starts) || isNaN(at(starts))) fail("неверное время окна");
+if (!T("practice").some(p => p.instructor === instructor && p.starts === starts)) {
+T("practice").push({id: nextId("practice"), instructor, starts, place, student: null, lesson: null});
+return 1;
+}
+return 0;
+}
+function removeCell(id, instructor) {
+const row = T("practice").find(p => p.id === +id && (!instructor || p.instructor === instructor));
+if (!row) return false;
+if (row.student != null && row.starts > now()) freeLesson(row.lesson, row.student, true, "занятие отменил инструктор");
+MOCK.db.practice = T("practice").filter(p => p !== row);
+return true;
+}
+function enroll(cid, name, instructor, category, branch, theoryId, tariff, count, installment) {
+const info = (data.tariffs || []).find(t => t.category === category && t.name === tariff) || {};
+if (count == null) count = info.lessons;
+if (count == null) fail("для этого тарифа на сайте нет числа занятий — укажите талоны");
+const price = +String(info.price || "").replace(/\D/g, "") || 0;
+MOCK.db.students = T("students").filter(s => s.chat_id !== cid);
+T("students").push({chat_id: cid, name, instructor, category, branch, theory_id: theoryId ?? null, tickets: 0, tariff, price: price || null, minutes: info.minutes || 60});
+MOCK.db.payments = T("payments").filter(p => p.chat_id !== cid);
+const today = new Date(), plan = [];
+if (price && (!installment || price <= 5000)) plan.push([day(today), price]);
+else if (price) {  // as school.payment_plan: 5000 now, the rest in 2 monthly parts
+const rest = price - 5000;
+plan.push([day(today), 5000], ...[0, 1].map(i => [day(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 30 * (i + 1))), Math.floor(rest / 2) + (i < rest % 2 ? 1 : 0)]));
+}
+plan.forEach(([due, amount]) => T("payments").push({id: nextId("payments"), chat_id: cid, due, amount, paid: null}));
+tickets(cid, Math.max(0, +count), tariff ? "тариф " + tariff : "запись в ученики");
+}
+const STATUSES = ["new", "work", "student", "refused"];
+const fleet = () => ({cars: [...T("cars")].sort((a, b) => (a.instructor === "") - (b.instructor === "") || a.instructor.localeCompare(b.instructor) || a.plate.localeCompare(b.plate)),
+log: [...T("car_log")].sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id).slice(0, 300)});
+const yearOn = () => day(new Date(Date.now() + 365 * 864e5));
+const car = id => T("cars").find(c => c.id === +id) || fail("нет такой машины");
+const R = {
+"GET data": () => ({...MOCK.data, theory: theory()}),
+"GET me": u => ({role: role(u), ...(role(u) === "student" ? studentView(u) : role(u) === "instructor" ? instructorView(u) : {}), dev: PREVIEW_ROLES}),
+"GET leads": () => ({leads: [...T("leads")].sort((a, b) => b.id - a.id), students: studentsList()}),
+"POST leads/status": (u, b) => {
+if (!STATUSES.includes(b.status)) fail("неизвестный статус");
+const l = T("leads").find(l => l.id === +b.id); if (l) l.status = b.status;
+return {ok: !!l};
+},
+"POST students": (u, b) => {
+const l = T("leads").find(l => l.id === +b.lead_id);
+if (!l || !String(b.instructor || "").trim()) fail("нет заявки или не выбран инструктор");
+enroll(l.chat_id, l.name, String(b.instructor).slice(0, 60), String(b.category || l.category || "B").slice(0, 1), l.branch, b.theory_id,
+String(b.tariff || l.tariff || "").slice(0, 40), b.tickets == null || b.tickets === "" ? null : +b.tickets, !!b.installment);
+l.status = "student";
+return {ok: true};
+},
+"POST students/tickets": (u, b) => {
+const s = student(b.chat_id);
+if (!s || +b.value < 0 || !Number.isInteger(+b.value) || (+b.value !== s.tickets && !tickets(s.chat_id, +b.value - s.tickets, String(b.reason || "").trim().slice(0, 80) || "вручную"))) fail("число талонов — от нуля");
+return {students: studentsList(), ...history(b.chat_id)};
+},
+"POST students/history": (u, b) => history(b.chat_id),
+"POST students/payment": (u, b) => {
+const p = T("payments").find(p => p.id === +b.id); if (p) p.paid = b.paid ? day(new Date()) : null;
+return {students: studentsList(), ...history(b.chat_id)};
+},
+"POST students/update": (u, b) => {
+const s = student(b.chat_id) || fail("нет такого ученика");
+const g = T("theory").find(t => t.id == b.theory_id);
+Object.assign(s, {instructor: String(b.instructor || s.instructor).slice(0, 60)}, g ? {theory_id: g.id, branch: g.branch} : {});
+return {students: studentsList()};
+},
+"POST requests/done": (u, b) => { const r = T("requests").find(r => r.id === +b.id); if (r) r.done = 1; return {students: studentsList()}; },
+"POST theory": (u, b) => {
+const [branch, start, days] = [String(b.branch || "").slice(0, 60), String(b.start || "").slice(0, 10), String(b.days || "").slice(0, 80)];
+if (!branch || !days) fail("нужны филиал и дни");
+const t = b.id && T("theory").find(t => t.id === +b.id);
+if (t) Object.assign(t, {branch, start, days}); else T("theory").push({id: nextId("theory"), branch, start, days});
+return {theory: theory()};
+},
+"POST theory/delete": (u, b) => { MOCK.db.theory = T("theory").filter(t => t.id !== +b.id); return {theory: theory()}; },
+"POST practice/list": (u, b) => ({lessons: lessons(String(b.instructor || ""))}),
+"GET staff": () => ({staff: [...T("staff")].sort((a, b) => a.instructor.localeCompare(b.instructor))}),
+"POST staff/invite": (u, b) => {
+if (!String(b.instructor || "").trim()) fail("не выбран инструктор");
+return {link: "https://t.me/demo_bot?start=inst_preview", hours: 24};
+},
+"POST staff/delete": (u, b) => { MOCK.db.staff = T("staff").filter(s => s.chat_id !== +b.chat_id); return R["GET staff"](); },
+"POST practice/book": (u, b) => {
+const s = student(u), first = s && T("practice").find(p => p.id === +b.id && p.instructor === s.instructor && p.starts > now());
+let ok = false;
+if (first) {
+const t0 = at(first.starts), times = Array.from({length: Math.max(1, Math.ceil((s.minutes || 60) / 60))}, (_, i) => fmt(new Date(+t0 + i * 36e5)));
+const cells = T("practice").filter(p => p.instructor === s.instructor && p.student == null && times.includes(p.starts));
+if (cells.length === times.length && tickets(u, -1, "запись на " + dm(first.starts))) {
+cells.forEach(p => { p.student = u; p.lesson = first.id; });
+ok = true;
+}
+}
+return {ok, ...studentView(u)};
+},
+"POST practice/cancel": (u, b) => {
+const mine = T("practice").filter(p => p.lesson === +b.lesson && p.student === u && p.starts > now()).map(p => p.starts).sort();
+let result = "";
+if (mine.length) {
+const early = at(mine[0]) - Date.now() >= 864e5;
+freeLesson(+b.lesson, u, early, "отмена " + dm(mine[0]) + (early ? "" : " позже чем за 24 ч — талон сгорел"));
+result = early ? "refund" : "burned";
+}
+return {result, ...studentView(u)};
+},
+"POST ask": (u, b) => {
+const kind = String(b.kind || ""), value = String(b.value || "").trim();
+if (!["branch", "instructor"].includes(kind) || !value) fail("непонятная просьба");
+T("requests").forEach(r => { if (r.chat_id === u && r.kind === kind) r.done = 1; });
+T("requests").push({id: nextId("requests"), chat_id: u, created: now(), kind, value: value.slice(0, 120), done: 0});
+return studentView(u);
+},
+"GET overview": () => {
+const week = day(new Date(Date.now() + 7 * 864e5));
+return {leads: T("leads").map(({id, created, status, category}) => ({id, created, status, category})),
+payments: T("payments").filter(p => student(p.chat_id)).map(p => ({...p, name: student(p.chat_id).name})).sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id),
+practice: T("practice").filter(p => p.starts >= now() && p.starts < week).map(({instructor, starts, student}) => ({instructor, starts, student})),
+...fleet(), students: studentsList()};
+},
+"GET fleet": fleet,
+"POST fleet/car": (u, b) => {
+const plate = String(b.plate || "").toUpperCase().split(/\s+/).filter(Boolean).join(" ").slice(0, 12) || fail("нужен госномер");
+const v = {plate, model: String(b.model || "").trim().slice(0, 40), gearbox: b.gearbox === "АКПП" ? "АКПП" : "МКПП", instructor: String(b.instructor || "").trim().slice(0, 60)};
+const km = Math.max(0, parseInt(b.mileage) || 0);
+if (b.id) { const c = car(b.id); Object.assign(c, v, {mileage: Math.max(c.mileage, km)}); }
+else T("cars").push({id: nextId("cars"), ...v, mileage: km, service_km: km + 15000, service_date: yearOn(), osago: yearOn(), status: "work"});
+return fleet();
+},
+"POST fleet/status": (u, b) => {
+if (!["work", "repair", "reserve"].includes(b.status)) fail("неизвестный статус машины");
+car(b.id).status = b.status;
+return fleet();
+},
+"POST fleet/log": (u, b) => {
+if (!["ТО", "ОСАГО", "Ремонт", "Расход"].includes(b.kind)) fail("неизвестный вид записи");
+const c = car(b.car_id), km = Math.max(parseInt(b.km) || 0, c.mileage || 0);
+T("car_log").push({id: nextId("car_log"), car_id: c.id, at: day(new Date()), kind: b.kind, km, cost: Math.max(0, parseInt(b.cost) || 0), note: String(b.note || "").trim().slice(0, 120)});
+c.mileage = km;
+if (b.kind === "ТО") Object.assign(c, {service_km: km + 15000, service_date: yearOn()});
+if (b.kind === "ОСАГО") c.osago = yearOn();
+return fleet();
+},
+"POST fleet/delete": (u, b) => { MOCK.db.car_log = T("car_log").filter(r => r.car_id !== +b.id); MOCK.db.cars = T("cars").filter(c => c.id !== +b.id); return fleet(); },
+"POST demo/lead": (u, b) => {
+const id = nextId("leads");
+T("leads").push({id, created: new Date().toISOString().slice(0, 19), chat_id: u, name: b.name, phone: b.phone, category: b.category || "", tariff: b.tariff || "", branch: b.branch || "", status: "new"});
+return {id};
+},
+"POST demo/reset": () => { try { localStorage.removeItem(MOCK_KEY); } catch (e) {} MOCK = null; return {ok: true}; },
+"POST slots": (u, b) => { openCell(instructorOf(u), String(b.starts || "").slice(0, 16), String(b.place || "").slice(0, 80)); return instructorView(u); },
+"POST slots/range": (u, b) => {
+const d0 = new Date(b.from + "T00:00"), d1 = new Date(b.to + "T00:00"), days = (d1 - d0) / 864e5;
+const [h0, m0] = String(b.start).split(":").map(Number), [h1, m1] = String(b.end).split(":").map(Number);
+if (!(days >= 0) || days > 62 || h1 * 60 + m1 <= h0 * 60 + m0) fail("проверьте даты (не больше 62 дней) и время");
+const wd = (b.weekdays || []).map(Number), place = String(b.place || "").slice(0, 80);
+let added = 0;
+for (let i = 0; i <= Math.round(days); i++) {
+const d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + i);
+if (!wd.includes((d.getDay() + 6) % 7)) continue;
+for (let t = new Date(+d + (h0 * 60 + m0) * 6e4); +t + 36e5 <= +d + (h1 * 60 + m1) * 6e4; t = new Date(+t + 36e5))
+if (t > new Date()) added += openCell(instructorOf(u), fmt(t), place);
+}
+return {added, ...instructorView(u)};
+},
+"POST slots/delete": (u, b) => { removeCell(b.id, instructorOf(u)); return instructorView(u); },
+"POST slots/close-day": (u, b) => {
+const name = instructorOf(u);
+const ids = T("practice").filter(p => p.instructor === name && p.starts.startsWith(b.day + " ") && p.starts > now()).map(p => p.id);
+return {closed: ids.filter(id => removeCell(id, name)).length, ...instructorView(u)};
+},
+};
+return {R};
+})();
 async function mockApi(path, body) {
-const role = Object.keys(PREVIEW_ROLES).find(r => String(PREVIEW_ROLES[r]) === String(DEV)) || "client";
-const key = (body ? "POST " : "GET ") + path + (body ? " " + JSON.stringify(Object.fromEntries(Object.entries(body).sort())) : "");
-const answer = MOCK.roles[role][key];
-if (answer) return JSON.parse(JSON.stringify(answer));
-if (!body) return {};
-toast(PREVIEW_NOTE);
-throw new Error(PREVIEW_NOTE);
+const route = M.R[(body ? "POST " : "GET ") + path.replace(/^api\//, "")];
+if (!route) throw new Error("В превью это действие недоступно.");
+const user = +DEV || PREVIEW_ROLES.client;
+const answer = JSON.parse(JSON.stringify(route(user, body || {})));
+if (body && MOCK) try { MOCK.saved = Date.now(); localStorage.setItem(MOCK_KEY, JSON.stringify(MOCK)); } catch (e) {}
+return answer;
 }
 function previewBar() {
 const bar = el("div", "preview-bar");
@@ -434,6 +691,10 @@ Object.entries(PREVIEW_ROLES).forEach(([r, id]) => bar.append(btn(ROLE_NAMES[r],
 try { localStorage.setItem("devUser", id); } catch (e) {}
 reload();
 })));
+bar.append(btn("Сбросить демо", "chip", async () => {
+if (!confirm("Вернуть демо к началу? Ваши изменения в этом браузере удалятся.")) return;
+await api("api/demo/reset", {}); reload();
+}));
 const vt = el("div", "viewtoggle");  // shown on wide screens only (CSS): desktop layout or a phone-width column
 [["phone", "Телефон"], ["pc", "ПК"]].forEach(([v, t]) => vt.append(btn(t, "chip" + (document.documentElement.classList.contains(v + "-view") ? " on" : ""), () => {
 try { localStorage.setItem(VIEW_KEY, v); } catch (e) {}
@@ -482,7 +743,8 @@ const TABS = {
 client: [["prices", "Цены"], ["branches", "Филиалы"], ["instructors", "Инструкторы"], ["signup", "Заявка"]],
 student: [["cabinet", "Кабинет"], ["s-grid", "Расписание"]],
 instructor: [["i-grid", "Расписание"], ["i-students", "Ученики"]],
-manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["m-staff", "Доступы"]],
+manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"], ["m-staff", "Доступы"]],
+director: [["d-summary", "Сводка"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"]],
 };
 const ICON = {
 tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
@@ -497,11 +759,16 @@ inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0
 key: '<circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/>',
 phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
 };
+Object.assign(ICON, {
+chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
+card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+car: '<path d="M5 17h14M5 17a2 2 0 1 1-4 0v-5l2.5-5h13L19 12v5a2 2 0 1 1-4 0"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
+});
 const TAB_ICON = {prices: "tag", branches: "pin", theory: "book", instructors: "wheel", signup: "form", cabinet: "home", "s-grid": "cal",
-"i-grid": "cal", "i-students": "users", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key"};
+"i-grid": "cal", "i-students": "users", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key", "d-summary": "chart", "m-pay": "card", "m-fleet": "car"};
 const svg = (name, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 const EMPTY_OK = {instructors: 1, branches: 1};
-const ROLE_NAMES = {client: "Клиент", student: "Ученик", manager: "Менеджер", instructor: "Инструктор"};
+const ROLE_NAMES = {client: "Клиент", student: "Ученик", manager: "Менеджер", instructor: "Инструктор", director: "Директор"};
 function setNav(roleName) {
 $("nav").replaceChildren(...TABS[roleName].filter(([id]) => !(id in EMPTY_OK) || (data?.[id] || []).length).map(([id, label]) => {
 const b = el("button"); b.type = "button"; b.innerHTML = svg(TAB_ICON[id]); b.append(label); b.dataset.tab = id; b.onclick = () => showTab(id); return b;
@@ -523,6 +790,7 @@ renderClient();
 if (me.role === "student") renderStudent();
 if (me.role === "instructor") renderInstructor();
 if (me.role === "manager") renderManager();
+if (me.role === "director") renderDirector();
 setNav(me.role);
 if (MOCK) previewBar(); else if (me.dev) devSwitcher();
 })();
@@ -835,6 +1103,139 @@ await loadLeads();
 showManagerTheory();
 loadPractice();
 showStaff((await api("api/staff")).staff);
+loadOps();
+}
+let ops = null;
+const readOnly = () => me.role !== "manager";  // the director only looks; the server refuses changes too
+const dmy = s => s ? s.slice(0, 10).split("-").reverse().join(".") : "—";
+const daysTo = s => Math.round((Date.parse(s) - Date.parse(iso(new Date()))) / 864e5);
+const sum = (rows, f = r => r.amount) => rows.reduce((a, r) => a + (f(r) || 0), 0);
+const CAR_STATUS = {work: "На линии", repair: "В ремонте", reserve: "Резерв"};
+const CAR_KINDS = ["ТО", "ОСАГО", "Ремонт", "Расход"];
+function carAlerts(c) {
+const out = [];
+if (c.service_km && c.service_km - c.mileage <= 1500) out.push(c.service_km <= c.mileage ? `ТО просрочено на ${(c.mileage - c.service_km).toLocaleString("ru-RU")} км` : `ТО через ${(c.service_km - c.mileage).toLocaleString("ru-RU")} км`);
+else if (c.service_date && daysTo(c.service_date) <= 30) out.push(daysTo(c.service_date) < 0 ? `ТО просрочено с ${dmy(c.service_date)}` : `ТО до ${dmy(c.service_date)}`);
+if (c.osago && daysTo(c.osago) <= 30) out.push(daysTo(c.osago) < 0 ? "ОСАГО истекло" : `ОСАГО кончается через ${daysTo(c.osago)} дн.`);
+return out;
+}
+async function loadOps() {
+try { ops = await api("api/overview"); drawOps(); }
+catch (e) { ["summary-body", "pay-body", "fleet-body"].forEach(id => $(id).replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message))); }
+}
+function drawOps() { drawSummary(); drawPay(); drawFleet(); }
+function kpi(label, value, sub, cls) {
+const k = el("div", "kpi" + (cls ? " " + cls : "")); k.append(el("small", "", label), el("b", "", value));
+if (sub) k.append(el("span", "muted", sub));
+return k;
+}
+function money() {
+const t = iso(new Date()), month = t.slice(0, 7), unpaid = ops.payments.filter(p => !p.paid);
+return {paid: sum(ops.payments.filter(p => p.paid && p.paid.startsWith(month))), wait: sum(unpaid.filter(p => p.due.slice(0, 7) <= month)),
+late: unpaid.filter(p => p.due < t), debt: sum(unpaid), unpaid};
+}
+function bar(label, value, max, note) {
+const r = el("div", "barrow"), top = el("div", "barhead"), tr = el("div", "track"), fill = el("i");
+top.append(el("span", "", label), el("b", "", note));
+fill.style.width = (max ? Math.round(value / max * 100) : 0) + "%"; tr.append(fill); r.append(top, tr);
+return r;
+}
+function drawSummary() {
+const m = money(), L = ops.leads, weekAgo = iso(new Date(Date.now() - 7 * 864e5)), won = L.filter(l => l.status === "student").length;
+const k = el("div", "kpis");
+k.append(kpi("Оплачено за месяц", rub(m.paid)),
+kpi("Ждём до конца месяца", rub(m.wait)), kpi("Просрочено", rub(sum(m.late)), m.late.length ? m.late.length + " плат." : "нет", m.late.length ? "bad" : ""),
+kpi("Заявок за 7 дней", String(L.filter(l => (l.created || "").slice(0, 10) >= weekAgo).length)),
+kpi("Конверсия в учеников", (L.length ? Math.round(won / L.length * 100) : 0) + "%", `${won} из ${L.length}`),
+kpi("Учеников", String(ops.students.length), "долг всего " + rub(m.debt)));
+const funnel = el("div", "card bars");
+Object.entries(STATUS).forEach(([s, t]) => { const n = L.filter(l => l.status === s).length; funnel.append(bar(t, n, L.length, String(n))); });
+const load = el("div", "card bars"), insts = [...new Set([...ops.practice.map(p => p.instructor), ...ops.cars.map(c => c.instructor)].filter(Boolean))];
+insts.forEach(i => { const rows = ops.practice.filter(p => p.instructor === i), busy = rows.filter(p => p.student).length;
+load.append(bar(i, busy, rows.length, rows.length ? `${busy} из ${rows.length} окон` : "окна не открыты")); });
+if (!insts.length) load.append(el("p", "muted", "Инструкторы ещё не открыли окна."));
+const att = el("div", "card attn");
+const item = (text, sub) => { const r = el("div", "attn-row"); r.append(el("b", "", text), el("span", "muted", sub)); att.append(r); };
+m.late.forEach(p => item(`${p.name}: ${rub(p.amount)}`, "платёж просрочен с " + dmy(p.due)));
+ops.students.filter(s => s.tickets <= 2).forEach(s => item(`${s.name}: ${s.tickets > 0 ? "осталось " + s.tickets + " тал." : "талоны кончились"}`, "предложить докупить занятия"));
+ops.students.filter(s => (s.requests || []).length).forEach(s => item(`${s.name}: просьба`, s.requests.map(r => r.value).join("; ")));
+ops.cars.forEach(c => carAlerts(c).forEach(a => item(`${c.plate}: ${a}`, c.model || "")));
+if (!att.childElementCount) att.append(el("p", "muted", "Всё спокойно."));
+$("summary-body").replaceChildren(k, el("h2", "", "Требует внимания"), att, el("h2", "", "Воронка заявок"), funnel, el("h2", "", "Загрузка инструкторов · 7 дней"), load);
+}
+async function setPaid(p, paid) {
+try {
+const r = await api("api/students/payment", {chat_id: p.chat_id, id: p.id, paid});
+if (typeof mgr !== "undefined" && mgr) { mgr.students = r.students; showStudents(); }
+toast(paid ? "Оплата отмечена" : "Отметка снята"); await loadOps();
+} catch (e) { toast(e.message); }
+}
+function drawPay() {
+const m = money(), t = iso(new Date()), box = $("pay-body"), k = el("div", "kpis");
+k.append(kpi("Оплачено за месяц", rub(m.paid)), kpi("Ждём до конца месяца", rub(m.wait)), kpi("Просрочено", rub(sum(m.late)), "", m.late.length ? "bad" : ""));
+const row = (p, act) => {
+const c = el("div", "card line"), left = el("div");
+left.append(el("h3", "", `${p.name} · ${rub(p.amount)}`), el("div", "muted", p.paid ? "Оплачено " + dmy(p.paid) : "Срок " + dmy(p.due)));
+c.append(left, ...(!p.paid && p.due < t ? [el("span", "tag warn", "Просрочен")] : []), ...(readOnly() ? [] : [act]));
+return c;
+};
+const paid = ops.payments.filter(p => p.paid).sort((a, b) => b.paid.localeCompare(a.paid) || b.id - a.id).slice(0, 30);
+box.replaceChildren(k, el("h2", "", "К оплате"), ...(m.unpaid.length ? m.unpaid.map(p => row(p, btn("Оплачено", "btn small", () => setPaid(p, true)))) : [el("p", "muted", "Долгов нет.")]),
+el("h2", "", "Получено"), ...(paid.length ? paid.map(p => row(p, btn("Снять", "ghost", () => setPaid(p, false)))) : [el("p", "muted", "Оплат пока нет.")]));
+}
+async function fleetAct(path, body, done) {
+try { Object.assign(ops, await api(path, body)); drawOps(); toast(done); } catch (e) { toast(e.message); }
+}
+function field(label, input) { const f = el("label", "fld"); f.append(el("small", "", label), input); return f; }
+function inp(type, value, ph) { const i = el("input"); i.type = type; if (value != null) i.value = value; if (ph) i.placeholder = ph; return i; }
+function pick(opts, value) { const s = el("select"); opts.forEach(o => s.append(Array.isArray(o) ? new Option(o[1], o[0]) : new Option(o, o))); if (value != null) s.value = value; return s; }
+function carCard(c) {
+const card = el("div", "card scard"), top = el("div", "shead"), who = el("div", "who");
+who.append(el("h3", "", c.plate), el("div", "muted", [c.model, c.gearbox].filter(Boolean).join(" · ")));
+top.append(el("div", "ava", "🚗"), who, el("span", "tag " + (c.status === "work" ? "student" : c.status === "repair" ? "warn" : ""), CAR_STATUS[c.status] || c.status));
+const facts = el("div", "facts");
+[["Инструктор", c.instructor || "не закреплена"], ["Пробег", (c.mileage || 0).toLocaleString("ru-RU") + " км"],
+["Следующее ТО", `${(c.service_km || 0).toLocaleString("ru-RU")} км или ${dmy(c.service_date)}`], ["ОСАГО до", dmy(c.osago)]]
+.forEach(([k, v]) => { const f = el("div", "fact"); f.append(el("small", "", k), el("span", "", v)); facts.append(f); });
+card.append(top, facts, ...carAlerts(c).map(a => el("div", "alert", "⚠ " + a)));
+const log = ops.log.filter(r => r.car_id === c.id), costYear = sum(log.filter(r => daysTo(r.at) >= -365), r => r.cost);
+if (!readOnly()) {
+const acts = el("div", "acts"), st = pick(Object.entries(CAR_STATUS), c.status); st.setAttribute("aria-label", "Статус машины");
+st.onchange = () => fleetAct("api/fleet/status", {id: c.id, status: st.value}, "Статус изменён");
+const form = el("div", "carform"), kind = pick(CAR_KINDS), km = inp("number", c.mileage), cost = inp("number", "", "0"), note = inp("text", "", "Что сделали");
+form.hidden = true;
+form.append(el("div", "grid2"), btn("Записать", "btn small", () => fleetAct("api/fleet/log", {car_id: c.id, kind: kind.value, km: +km.value, cost: +cost.value, note: note.value}, "Записано в журнал")));
+form.firstChild.append(field("Что", kind), field("Пробег, км", km), field("Сумма, ₽", cost), field("Комментарий", note));
+acts.append(st, btn("+ Запись в журнал", "ghost", () => { form.hidden = !form.hidden; }),
+btn("Списать", "ghost", async () => { if (await ask("Списать машину?", `${c.plate} и её журнал удалятся из автопарка.`, "Списать", "danger")) fleetAct("api/fleet/delete", {id: c.id}, "Машина списана"); }));
+card.append(acts, form);
+}
+const more = el("details"); more.append(el("summary", "", `Журнал (${log.length}) · расходы за год ${rub(costYear)}`));
+log.forEach(r => more.append(el("div", "muted logrow", `${dmy(r.at)} · ${r.kind} · ${(r.km || 0).toLocaleString("ru-RU")} км${r.cost ? " · " + rub(r.cost) : ""}${r.note ? " · " + r.note : ""}`)));
+card.append(more);
+return card;
+}
+function drawFleet() {
+const C = ops.cars, k = el("div", "kpis");
+k.append(kpi("Машин", String(C.length), `на линии ${C.filter(c => c.status === "work").length}`),
+kpi("В ремонте", String(C.filter(c => c.status === "repair").length), "", C.some(c => c.status === "repair") ? "bad" : ""),
+kpi("Расходы за год", rub(sum(ops.log.filter(r => daysTo(r.at) >= -365), r => r.cost))));
+const parts = [k, ...(C.length ? C.map(carCard) : [el("p", "muted", "Машин пока нет.")])];
+if (!readOnly()) {
+const add = el("details", "card addcar"), g = el("div", "grid2");
+const plate = inp("text", "", "А 123 ВС 72"), model = inp("text", "", "Lada Vesta"), gear = pick(["МКПП", "АКПП"]), mil = inp("number", "", "0");
+const inst = pick([["", "Без инструктора"], ...(data.instructors || []).map(i => [i.name, i.name])]);
+g.append(field("Госномер", plate), field("Модель", model), field("Коробка", gear), field("Инструктор", inst), field("Пробег, км", mil));
+add.append(el("summary", "", "+ Добавить машину"), g, btn("Добавить", "btn small", () => fleetAct("api/fleet/car", {plate: plate.value, model: model.value, gearbox: gear.value, instructor: inst.value, mileage: +mil.value}, "Машина добавлена")));
+parts.push(add);
+}
+$("fleet-body").replaceChildren(...parts);
+}
+function renderDirector() {
+$("who").textContent = "Меню директора";
+$("title").replaceChildren("Меню ", Object.assign(el("em"), {textContent: "директора"}));
+$("lead").textContent = "Деньги, заявки, загрузка инструкторов и автопарк. Только просмотр.";
+loadOps();
 }
 function showStaff(staff) {
 $("staff-list").replaceChildren(...(staff.length ? staff.map(s => {
