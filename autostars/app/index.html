@@ -32,6 +32,7 @@
 --sheet: #292929;
 --danger: #ff7a8a;
 --ok: #6ee7a0;
+--danger-soft: #f0929b;
 --head: 'Montserrat', sans-serif;
 --case: uppercase;
 }
@@ -229,12 +230,25 @@ border-top: 1px solid var(--line); }
 nav button.on { background: transparent; color: var(--text); }
 nav button svg { padding: 3px 14px; border-radius: 999px; box-sizing: content-box; transition: background .15s; }
 nav button.on svg { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+nav { grid-auto-columns: minmax(66px, 1fr); overflow-x: auto; scrollbar-width: none; } nav::-webkit-scrollbar { display: none; }  /* director has 9 tabs: the bar scrolls */
 .sheet { border-radius: 24px 24px 0 0; }
 .preview-bar { border-bottom: 0; }
 .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 18px; }
 .kpi { background: var(--card); border-radius: 16px; padding: 12px 14px; display: grid; gap: 2px; box-shadow: 0 1px 2px rgba(16,24,40,.06); }
 .kpi small { color: var(--muted); font-size: 12px; } .kpi b { font-size: 21px; } .kpi span { font-size: 12px; }
 .kpi.bad b { color: var(--danger); }
+.vbars { display: flex; align-items: flex-end; gap: 8px; height: 180px; }
+.vb { flex: 1; min-width: 0; height: 100%; display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 4px; }
+.vb b { font-size: 12px; white-space: nowrap; } .vb small { color: var(--muted); font-size: 12px; }
+.vb .slot { width: 100%; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+.vb .col { display: block; width: 100%; max-width: 46px; background: var(--accent); border-radius: 8px 8px 0 0; }
+.vb .col.soft { opacity: .55; }
+.contact { display: inline-flex; flex-wrap: wrap; gap: 6px; } .contact .ghost { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.phonecell { display: grid; gap: 6px; justify-items: end; }
+.docgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; } .docgrid .docbtn { padding: 2px 0; }
+.docbtn { display: grid; gap: 2px; text-align: inherit; background: none; border: 0; padding: 4px 0; color: inherit; font: inherit; cursor: pointer; }
+.mbtn { margin: 8px 0 0 8px; }
+html[data-role="director"] #m-students > p.muted { display: none; }  /* the director cannot change tickets */
 .bars { display: grid; gap: 12px; }
 .barhead { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 5px; }
 .barhead b { font-weight: 600; white-space: nowrap; }
@@ -244,11 +258,119 @@ nav button.on svg { background: color-mix(in srgb, var(--accent) 22%, transparen
 .attn-row { display: grid; gap: 2px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
 .attn-row:last-child { border-bottom: 0; padding-bottom: 0; }
 .alert { color: var(--danger); font-size: 13px; margin-top: 8px; }
+.alert.crit { font-weight: 700; border: 1px solid var(--danger); border-radius: 10px; padding: 8px 10px; }  /* a car that must not be driven */
+.tag.crit { background: var(--danger); color: #fff; } .attn-row.crit > b { color: var(--danger); }
+.fld textarea { min-height: 80px; resize: vertical; }
 .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .acts select { width: auto; min-height: 40px; padding: 8px 36px 8px 12px; }
 .carform { margin-top: 12px; display: grid; gap: 10px; }
+.mrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; } .mrow + .mrow { border-top: 1px solid var(--line); } .mrow select { flex: 1; min-width: 0; }
+.members { display: grid; }
 .fld { display: grid; gap: 4px; } .fld small { color: var(--muted); font-size: 12px; }
-.addcar summary { cursor: pointer; font-weight: 600; } .addcar[open] { display: grid; gap: 10px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-bottom: 14px; }
+.sect-title { display: none; }
+.toolbar { align-items: center; }
+.toolbar .chips { margin: 0; padding: 0; flex: 1 1 auto; min-width: 0; }
+.tblwrap { margin-bottom: 14px; }
+.tbl, .tbl thead, .tbl tbody, .tbl tr, .tbl td { display: block; }
+.tbl thead { display: none; }
+.tbl tr { background: var(--card); border-radius: 20px; padding: 12px 16px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.06); }
+.tbl tr.detail { background: var(--card-2); margin: -8px 0 12px; border-radius: 0 0 20px 20px; box-shadow: none; }
+.tbl td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; font-size: 14px; text-align: right; }
+.tbl td::before { content: attr(data-l); color: var(--muted); font-size: 12px; text-align: left; flex: none; }
+.tbl td[data-l=""]::before, .tbl td:first-child::before { display: none; }
+.tbl td:first-child { display: block; text-align: left; font-size: 15px; }
+.tbl td:empty { display: none; }
+.tbl tr.click { cursor: pointer; }
+.tbl td .tag { margin-top: 4px; }
+.tbl td select { min-width: 150px; } .tbl td .acts { flex-wrap: nowrap; margin-top: 0; }
+.tbl .acts { margin: 0; justify-content: flex-end; }
+.prog { display: grid; gap: 4px; min-width: 130px; } .prog small { font-size: 12px; }
+.track.bad i { background: var(--danger); } .bad { color: var(--danger); }
+.sched .line { padding: 8px 0; } .sdetail > .note { margin-bottom: 10px; }
+.tkset { display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap; }
+.tkset .ghost { width: 36px; min-height: 36px; padding: 0; justify-content: center; font-size: 18px; background: var(--card-2); }
+.tkset input { width: 60px; min-height: 36px; padding: 0 4px; text-align: center; font-weight: 700; font-size: 15px; -moz-appearance: textfield; }
+.tkset input::-webkit-outer-spin-button, .tkset input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.tkset.low input { color: var(--danger); }
+.seg { display: inline-flex; gap: 2px; padding: 3px; background: var(--card-2); border-radius: 14px; max-width: 100%; box-sizing: border-box; overflow-x: auto; scrollbar-width: none; }
+.seg::-webkit-scrollbar { display: none; }
+.seg .chip { flex: none; min-height: 34px; padding: 0 12px; border-radius: 11px; background: transparent; color: var(--muted); display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.seg .chip:hover { color: var(--text); } .seg .chip.on { background: var(--accent); color: var(--on-accent); }
+.seg .chip i { font-style: normal; font-size: 12px; line-height: 1; padding: 3px 7px; border-radius: 99px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.toolbar .seg { margin-right: auto; } .filters .seg { justify-self: start; }
+.empty { display: grid; gap: 10px; justify-items: start; padding: 16px 20px; border: 1.5px dashed var(--line); border-radius: 16px; color: var(--muted); max-width: 460px; box-sizing: border-box; }
+.empty p { margin: 0; }
+.cbtn { min-height: 34px; padding: 0 14px; font-size: 14px; white-space: nowrap; }
+#contact-slot .cbtn, #contact-slot-h .cbtn { min-height: 40px; padding: 0 18px; font-weight: 600; color: var(--accent-text); background: color-mix(in srgb, var(--accent) 16%, var(--card)); }
+#contact-slot-h { margin-left: auto; } .sect-row { display: none; }
+.cperson { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 0; } .cperson + .cperson { border-top: 1px solid var(--line); }
+.cperson > div:first-child { flex: 1 1 200px; min-width: 0; }
+.cperson small { display: block; } .cperson .acts { margin: 0; flex-wrap: nowrap; } .cperson .acts .ghost { white-space: nowrap; border: 1.5px solid var(--line); background: transparent; }
+.tkbtn { white-space: nowrap; font-weight: 600; padding: 0 12px; background: transparent; border: 1.5px solid var(--line); }
+.tkbtn:hover { border-color: var(--accent); } .tkbtn.low { color: var(--danger); }
+.tkprev { padding: 10px 12px; border-radius: 12px; background: var(--card-2); font-size: 14px; margin: 4px 0; }
+.tkprev.plus { color: var(--ok); } .tkprev.minus { color: var(--danger); }
+.modal .tkset .ghost { width: 44px; min-height: 44px; } .modal .tkset input { width: 90px; min-height: 44px; font-size: 18px; }
+.modal .day { margin: 14px 0 4px; font-weight: 600; } .modal .log .line { padding: 6px 0; }
+.mgroups { display: grid; gap: 22px; justify-items: start; } .mgroup { width: 100%; }
+.mhead { display: flex; align-items: baseline; gap: 12px; margin: 0 4px 8px; } .mhead h3 { margin: 0; font-size: 18px; } .mhead b { margin-left: auto; }
+.tkhead { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; } .tknum { font: 700 44px/1 var(--head); color: var(--accent-text); } .tkhead span { font-size: 18px; color: var(--muted); }
+.pt.other { background: var(--card-2); opacity: .45; }
+.cpanel .facts { margin-top: 14px; } .cpanel .day { margin: 14px 0 4px; font-weight: 600; }
+.p-pc { display: none; }
+.weekbar .ghost { width: auto; min-width: 44px; padding: 0 12px; white-space: nowrap; }
+.pwrap { background: var(--card); border-radius: 20px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.06); overflow-x: auto; margin-bottom: 10px; }
+.ptab { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.ptab col.pi { width: 220px; }
+.ptab th, .ptab td { padding: 6px; border-top: 1px solid var(--line); text-align: center; vertical-align: middle; font-size: 13px; }
+.ptab tr:first-child th { border-top: 0; font-size: 12px; color: var(--muted); padding: 10px 6px; }
+.ptab th.pi { text-align: left; padding: 6px 14px; font-weight: 400; color: var(--text); }
+.ptab th.pi:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); }
+.pwho { display: grid; gap: 2px; } .pwho b { font-size: 14px; } .pwho small { font-size: 12px; }
+.phd { display: grid; justify-items: center; gap: 1px; width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.phd b { font-size: 18px; color: var(--text); } .phd:hover { background: var(--card-2); }
+.phd.today { background: var(--accent); color: var(--on-accent); } .phd.today b { color: inherit; }
+.pcell { display: block; width: 100%; height: 96px; overflow: hidden; text-align: left; border: 0; border-radius: 12px; padding: 8px 10px; cursor: pointer; color: var(--text); background: var(--card-2); font: inherit; }
+.pcell.none { display: grid; place-items: center; background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); cursor: default; }
+.pcell .pl { font-size: 12px; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pcell .pl b { font-weight: 600; }
+.pcell:not(.none):hover { outline: 2px solid var(--accent); } .pcell.past { opacity: .55; }
+.ptab .pt { display: grid; align-content: center; gap: 1px; height: 52px; min-width: 0; padding: 4px 6px; text-align: center; overflow: hidden; }
+.ptab .pt b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ptab .pt small { font-size: 11px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ptab .pt.none { background: transparent; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); cursor: default; }
+.weekbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; } .weekbar b { flex: 1; text-align: center; }
+.plegend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); margin: 0 4px 14px; } .plegend span { display: inline-flex; align-items: center; gap: 7px; }
+.lg { display: inline-block; width: 14px; height: 14px; border-radius: 4px; } .lg.busy { background: var(--accent); } .lg.free { box-shadow: inset 0 0 0 1.5px var(--accent); } .lg.none { box-shadow: inset 0 0 0 1px var(--line); }
+.pcard h3 { margin-bottom: 2px; } .pline { display: block; width: 100%; text-align: left; border: 0; background: var(--card-2); border-radius: 10px; padding: 9px 12px; margin-top: 8px; font: inherit; font-size: 14px; color: var(--text); cursor: pointer; }
+.pfree { margin-top: 8px; font-size: 13px; }
+.cardacts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; } .cardacts .change { display: contents; }
+.pt { width: 100%; min-width: 96px; border: 0; border-radius: 10px; padding: 8px; font: inherit; font-size: 12px; cursor: pointer; color: var(--text); background: var(--card-2); }
+.pt.busy { background: var(--accent); color: var(--on-accent); } .pt.free { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); } .pt.dim { opacity: .3; }
+.toolbar .btn.danger { background: var(--danger); } #i-bar { justify-content: flex-start; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.wgrid { table-layout: fixed; width: 100%; } .wgrid tr > th:first-child { width: 72px; }  /* equal day columns */
+.wgrid th { text-align: center; cursor: pointer; padding: 6px 5px; } .wgrid tr > th:first-child { text-align: left; cursor: default; }
+.wgrid td { padding: 3px 4px; } .wgrid th b { display: block; font-size: 13px; color: var(--text); } .wgrid th small { display: block; font-weight: 400; font-size: 11px; }
+.wgrid th.today b { color: var(--accent-text); } .wgrid th.sel { box-shadow: inset 0 -2px 0 var(--accent); }
+.wgrid .pt { min-height: 32px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pt.off { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); } .pt.past { opacity: .3; background: transparent; cursor: default; }
+html.pc-view #i-car .card { max-width: 640px; }
+.backdrop.modal-bg { overflow-y: auto; }
+.sheet.modal { max-height: 92vh; overflow-y: auto; outline: 0; }
+.modal .carform { margin: 6px 0; }
+.modal-acts { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+input:not([type=checkbox]):not([type=radio]), select { min-height: 46px; border-radius: 12px; box-sizing: border-box; color: var(--text); }
+select { cursor: pointer; background-color: var(--card); } select option { background: var(--card); color: var(--text); }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input[type=checkbox], input[type=radio] { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; min-height: 0; padding: 0; margin: 0; flex: none; display: inline-grid; place-content: center;
+border: 1.5px solid var(--field, var(--line)); border-radius: 6px; background: var(--card); cursor: pointer; vertical-align: middle; transition: background .12s; }
+input[type=radio] { border-radius: 50%; }
+input[type=checkbox]:checked, input[type=radio]:checked { background: var(--accent); border-color: var(--accent); }
+input[type=checkbox]:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--on-accent); border-width: 0 2px 2px 0; transform: rotate(45deg) translate(-1px, -1px); }
+input[type=radio]:checked::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--on-accent); }
+input[type=checkbox]:disabled { opacity: .5; cursor: default; }
+label:has(> input[type=checkbox]), label:has(> input[type=radio]), label.consent { display: flex; align-items: center; gap: 10px; cursor: pointer; margin: 10px 2px; }
+label.consent { color: var(--text); font-size: 14px; }
 .logrow { font-size: 13px; padding: 6px 0; border-top: 1px solid var(--line); }
 @media (min-width: 600px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .filters { display: grid; gap: 8px; margin-bottom: 14px; }
@@ -277,6 +399,81 @@ background: var(--card-2); border-radius: 14px; padding: 8px 8px 8px 14px; }
 .scard .note { margin: 10px 0 0; }
 .scard details > summary { margin-top: 12px; font-size: 14px; }
 .viewtoggle { display: none; margin-left: auto; gap: 6px; }
+.btn.sec { background: var(--card); color: var(--text); border: 1.5px solid var(--field); box-shadow: none; }
+.btn.dng, .ghost.dng { background: transparent; color: var(--danger-soft); border: 1.5px solid color-mix(in srgb, var(--danger-soft) 42%, transparent); box-shadow: none; text-transform: none; }
+.dng::before { content: "✕"; font-size: .85em; margin-right: 7px; }  /* a shape cue, so it differs from the primary button on red themes too */
+.chip.on, .dchip.on, .seg .chip.on, .tile.mine { background: color-mix(in srgb, var(--accent) 20%, var(--card)); color: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+.dchip.on small, .tile.mine small { color: var(--muted); }
+.tile.free, .pt.free { border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent); box-shadow: none; }
+.pt.free { background: transparent; }
+.pt.busy { background: color-mix(in srgb, var(--accent) 16%, var(--card)); color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.pt.other { background: var(--card-2); } .pt.off, .tile.off { background: transparent; border-color: var(--line); box-shadow: inset 0 0 0 1px var(--line); opacity: .8; }
+.lg.busy { background: color-mix(in srgb, var(--accent) 30%, var(--card)); } .lg.free { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+.phd.today { background: color-mix(in srgb, var(--accent) 20%, var(--card)); color: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+.toolbar .btn.danger { background: transparent; }
+.backdrop .sheet .btn.dng { background: transparent; }
+nav button { order: var(--o, 0); }
+nav button.inmore { display: none; }
+nav { grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+nav button { min-width: 0; font-size: 12px; white-space: nowrap; }
+.morepop { position: fixed; z-index: 29; left: 50%; transform: translateX(-50%); width: min(100%, 440px); box-sizing: border-box; padding: 0 12px; display: grid; }
+.morepop > div, .morepop { }
+.morepop button { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 52px; padding: 0 16px; border: 0; background: var(--card); color: var(--text); font: inherit; font-size: 16px; text-align: left; cursor: pointer; border-top: 1px solid var(--line); }
+.morepop button:first-child { border-top: 0; border-radius: 18px 18px 0 0; } .morepop button:last-child { border-radius: 0 0 18px 18px; } .morepop button:only-child { border-radius: 18px; }
+.morepop { filter: drop-shadow(0 8px 24px rgba(0,0,0,.28)); }
+.morepop button.on { background: color-mix(in srgb, var(--accent) 16%, var(--card)); font-weight: 600; } .morepop button.on svg { stroke: var(--accent-text); }
+.modal .chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+.chip:disabled { opacity: .35; cursor: default; } .btn:disabled { opacity: .5; cursor: default; }
+.tbl td.a:has(.docbtn) { flex: 1 1 100%; display: grid; } .tbl td.a:has(.docbtn)::before { display: block; }
+main, main section, main section > div { min-width: 0; max-width: 100%; }
+.filters { grid-template-columns: minmax(0, 1fr); } .filters > * { min-width: 0; }
+.filters .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.filters .fhead input { min-width: 0; }
+.seg { width: 100%; }  /* chips scroll inside their own row */
+.toolbar { justify-content: flex-start; } .toolbar .seg { flex: 1 1 100%; margin: 0; } .toolbar .btn.small { flex: 1 1 auto; margin-top: 0; }
+.toolbar > .btn { white-space: normal; }
+.weekbar { min-width: 0; } .weekbar b { min-width: 0; font-size: 14px; }
+.days { min-width: 0; }
+.plegend { margin: 0 2px 12px; }
+.kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi { min-width: 0; } .kpi b { overflow-wrap: anywhere; }
+.vbars { gap: 4px; } .vb b { font-size: 10px; } .vb small { font-size: 11px; }
+.barhead { min-width: 0; } .barhead span { min-width: 0; overflow-wrap: anywhere; }
+.card { min-width: 0; overflow-wrap: anywhere; }
+.attn-row { min-width: 0; overflow-wrap: anywhere; }
+.pwrap, .tblwrap { max-width: 100%; }
+.cperson .acts { flex-wrap: wrap; } .cperson .acts .ghost { flex: 1 1 auto; justify-content: center; }
+.tbl tr { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; padding: 12px 14px; }
+.tbl tr:not(.detail)::before { content: ""; order: 3; flex: 1 1 100%; height: 0; }  /* line break after name + status */
+.tbl td { padding: 0; text-align: left; justify-content: flex-start; min-width: 0; }
+.tbl td.t { order: 1; flex: 1 1 0; display: block; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; overflow-wrap: anywhere; }
+.tbl td.t b { font-weight: 600; }
+.tbl td.g { order: 2; flex: none; display: block; }
+.tbl td.g .tag { margin: 0; }
+.tbl td.g::before { display: none; }
+.tbl td.t:empty, .tbl td.f:empty, .tbl td.a:empty, .tbl td.g:empty { display: none; }
+.tbl td.f { order: 3; flex: 1 1 100%; display: block; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbl td.f::before { display: inline; content: attr(data-l) ": "; font-size: 13px; color: var(--muted); opacity: .8; }
+.tbl td.f .prog { display: inline-grid; vertical-align: middle; min-width: 90px; width: 40%; }
+.tbl td.f .tag { margin: 0; }
+.tbl td.xf { display: none; }
+.tbl td.a { order: 4; flex: 0 1 auto; display: flex; align-items: center; margin-top: 8px; }
+.tbl td.a::before { display: none; }
+.tbl td.a:has(select) { flex: 1 1 100%; } .tbl td.a select { width: 100%; min-width: 0; min-height: 40px; }
+.tbl td.a .acts { flex-wrap: wrap; } .tbl td.a .ghost, .tbl td.a .tkbtn { min-height: 38px; }
+.tbl td.a .phonecell { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 10px; font-size: 14px; }
+.tbl td.a:has(.phonecell) { flex-basis: 100%; }
+.tbl tr.detail { display: block; padding: 12px 14px; } .tbl tr.detail > td { display: block; }
+.tbl td.t .stname, .tbl td.t > div { min-width: 0; }
+.sheet.modal { max-height: 90vh; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); overflow-x: hidden; }
+.modal .carform, .modal .grid2 { grid-template-columns: minmax(0, 1fr); }
+.modal input, .modal select, .modal textarea { max-width: 100%; min-width: 0; }
+.modal .cperson .acts { width: 100%; }
+.modal .tkset input { width: 80px; }
+.modal-acts .btn { width: 100%; }
+.modal .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } .tile { min-width: 0; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .dchip { min-width: 0; }
+.pcard { min-width: 0; } .pline { overflow-wrap: anywhere; }
 @media (min-width: 600px) and (max-width: 899px) { html { background: color-mix(in srgb, var(--bg) 82%, #000); } body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.18); }
 nav { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
 .sheet { max-width: 440px; } }
@@ -287,28 +484,97 @@ html.phone-view body { max-width: 440px; margin: 0 auto; min-height: 100vh; box-
 html.phone-view nav { left: 50%; right: auto; width: 440px; transform: translateX(-50%); }
 html.phone-view .sheet { max-width: 440px; }
 html.phone-view .viewtoggle { position: fixed; top: 12px; right: 16px; z-index: 40; }
-html.pc-view body { max-width: 1240px; margin: 0 auto; padding-left: 240px; }
-html.pc-view nav { left: max(0px, calc(50% - 620px)); right: auto; top: 0; bottom: 0; width: 232px; transform: none;
-grid-auto-flow: row; grid-auto-rows: min-content; align-content: start; gap: 4px; padding: 24px 12px;
+html.pc-view body { margin: 0; padding-left: 232px; }
+@media (min-width: 1440px) { html.pc-view body { zoom: 1.1; } }  /* big screens: everything a step larger (fixed sidebar, modals scale with the body) */
+@media (min-width: 1700px) { html.pc-view body { zoom: 1.2; } }
+html.pc-view nav { left: 0; right: auto; top: 0; bottom: 0; width: 232px; transform: none;
+grid-auto-flow: row; grid-auto-rows: min-content; align-content: start; gap: 4px; padding: 148px 12px 24px;
 border-top: 0; border-right: 1px solid var(--line); }
 html.pc-view nav button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 46px; padding: 0 12px;
 border-radius: 12px; font-size: 15px; }
 html.pc-view nav button svg { padding: 0; background: none !important; }
 html.pc-view nav button.on { background: color-mix(in srgb, var(--accent) 20%, transparent); }
-html.pc-view header { padding-top: 28px; }
-html.pc-view h1 { font-size: 38px; max-width: 820px; }
-html.pc-view main { padding: 8px 24px 60px; }
-html.pc-view main section div:has(> .card + .card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 16px; align-items: start; }
-html.pc-view main section div:has(> .card + .card) > .card { margin-bottom: 0; }
-html.pc-view .filters { grid-template-columns: 2fr 1fr; align-items: center; }
-html.pc-view .filters .grid2 { grid-template-columns: repeat(4, 1fr); grid-column: 1 / -1; }
-html.pc-view #leads-filters .grid2 { grid-template-columns: 2fr 1fr; grid-column: auto; }
+html.pc-view header { position: fixed; top: 0; left: 0; width: 232px; z-index: 31; box-sizing: border-box; flex-direction: column; align-items: flex-start;
+gap: 10px; padding: 22px 20px 0; }
+html.pc-view .brand b { display: block; line-height: 1.2; } html.pc-view .brand span { display: block; line-height: 1.3; }
+html.pc-view h1 { font-size: 34px; max-width: 820px; margin-top: 22px; }
+html.pc-view main { max-width: 1240px; box-sizing: border-box; padding: 8px 40px 60px; }  /* content is capped and left-aligned next to the sidebar */
+html.pc-view #contact-slot-h { display: none; }
+html.pc-view .sect-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+html.pc-view[data-role="client"] .sect-row { display: none; }
+html.pc-view:not([data-role="client"]) h1, html.pc-view:not([data-role="client"]) .lead { display: none; }
+html.pc-view:not([data-role="client"]) .sect-title { display: block; margin: 24px 4px 16px; font: 700 28px/1.15 var(--head); letter-spacing: -.01em; text-transform: var(--case); }
+html.pc-view[data-role="client"] #sect-title { display: none; }
+html.pc-view main section div:has(> .card + .card), html.pc-view .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 400px)); justify-content: start; gap: 16px; align-items: stretch; }
+html.pc-view main .card:only-child { max-width: 460px; }  /* one card (a single tariff) keeps a card width */
+html.pc-view #summary-body .card:only-child, html.pc-view #cabinet-body .card:only-child { max-width: none; }
+html.pc-view #cabinet-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }  /* same right edge as the section title row */
+html.pc-view #cabinet-body > .note { grid-column: 1 / -1; }
+html.pc-view .filters .segslot { display: contents; }
+html.pc-view .toolbar { justify-content: flex-start; } html.pc-view .toolbar .seg { margin-right: 8px; }  /* actions sit next to the filters, not at the far edge */
+html.pc-view .cards:not(:has(> .card)) { display: block; }
+html.pc-view main section div:has(> .card + .card) > .card, html.pc-view .cards > .card { margin-bottom: 0; }
+html.pc-view .kpis { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); grid-auto-flow: column; margin-bottom: 20px; }
+html.pc-view main section h2, html.pc-view main section .toolbar, html.pc-view main section .kpis { grid-column: 1 / -1; }
+html.pc-view .bars { align-content: start; }
+html.pc-view #summary-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 0 20px; align-items: start; }
+html.pc-view #summary-body > .kpis { grid-column: 1 / -1; }
+html.pc-view .backdrop { align-items: center; padding: 24px; }
+html.pc-view .sheet::before { display: none; }
+html.pc-view .sheet.modal { max-width: 560px; }
+html.pc-view .modal-acts { flex-direction: row-reverse; justify-content: flex-start; margin-top: 16px; }  /* primary action rightmost, Отмена / Закрыть next to it */
+html.pc-view .modal-acts .btn { width: auto; min-width: 120px; }
+html.pc-view .modal-acts .btn.plain { background: transparent; color: var(--text); border: 1.5px solid var(--line); text-transform: none; }
+html.pc-view .p-pc { width: 100%; }
+html.pc-view .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+html.pc-view .filters .fhead, html.pc-view .filters .grid2 { display: contents; }
+html.pc-view .filters input { flex: 0 1 200px; width: 200px; }
+html.pc-view .filters select { flex: 0 1 150px; width: 150px; padding-left: 10px; }
+html.pc-view #instr-body .tbl td select { width: 120px; } html.pc-view #instr-body .tbl th, html.pc-view #instr-body .tbl td { padding-left: 9px; padding-right: 9px; } html.pc-view #instr-body .tbl td { font-size: 13px; } html.pc-view #instr-body .docbtn { max-width: 140px; white-space: normal; } html.pc-view #instr-body .tbl td:first-child { font-size: 14px; }
+html.pc-view .tbl td select { width: 172px; min-height: 40px; }
+@media (max-width: 1699px) { html.pc-view .stname .muted, html.pc-view .tbl .nw.br { white-space: normal; } html.pc-view .filters select { flex-basis: 128px; width: 128px; } html.pc-view .filters input { flex-basis: 170px; width: 170px; } html.pc-view .tbl td select { width: 138px; min-width: 0; padding-left: 8px; padding-right: 26px; } html.pc-view .tbl th, html.pc-view .tbl td { padding-left: 8px; padding-right: 8px; } html.pc-view #instr-body .tbl td select { width: 110px; } html.pc-view #instr-body .docbtn { max-width: 120px; } html.pc-view #instr-body .tbl th, html.pc-view #instr-body .tbl td { padding-left: 7px; padding-right: 7px; } } html.pc-view .tbl .nw, html.pc-view .stname .muted { white-space: nowrap; }
+html.pc-view .filters .fcount { flex: 1 1 100%; }
+html.pc-view main input:not([type=checkbox]):not([type=radio]), html.pc-view main select, html.pc-view main textarea { max-width: 360px; }
+html.pc-view main p.muted, html.pc-view main .note { max-width: 70ch; }
+html.pc-view .modal .carform { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+html.pc-view .enroll { max-width: 520px; }
+html.pc-view .tblwrap { background: var(--card); border-radius: 20px; box-shadow: 0 1px 2px rgba(16,24,40,.06), 0 6px 20px rgba(16,24,40,.06); overflow-x: auto; width: fit-content; max-width: 100%; }  /* tables size to their data */
+html.pc-view .mgroup { width: min(100%, 620px); } html.pc-view .mgroup .tblwrap, html.pc-view .mgroup .tbl { width: 100%; }
+html.pc-view .tbl { display: table; width: auto; border-collapse: collapse; }
+html.pc-view .tbl thead { display: table-header-group; } html.pc-view .tbl tbody { display: table-row-group; }
+html.pc-view .tbl tr { display: table-row; background: none; box-shadow: none; border-radius: 0; padding: 0; margin: 0; }
+html.pc-view .tbl th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 12px 10px; white-space: nowrap; }
+html.pc-view .tbl td, html.pc-view .tbl td:empty { display: table-cell; text-align: left; padding: 12px 10px; border-top: 1px solid var(--line); vertical-align: middle; }
+html.pc-view .tbl td::before { display: none; }
+html.pc-view .tbl tr.click:hover > td { background: var(--card-2); }
+html.pc-view .tbl tr.detail > td { background: var(--card-2); padding: 14px 18px; }
+html.pc-view .tbl .acts { margin: 0; }
+html.pc-view .phonecell { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+html.pc-view .p-pc { display: block; } html.pc-view main section .p-phone { display: none !important; }
+html.pc-view .backdrop.side { justify-content: flex-end; align-items: stretch; padding: 0; }
+html.pc-view .sheet.modal.side { max-width: 420px; width: 100%; height: 100vh; max-height: 100vh; border-radius: 0; }
 html.pc-view .tiles { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 html.pc-view .days { max-width: 720px; }
-html.pc-view #signup, html.pc-view #m-theory, html.pc-view #m-staff { max-width: 640px; }
+html.pc-view #signup, html.pc-view #m-staff { max-width: 640px; }
 html.pc-view .chips { margin: 0 0 16px; padding: 2px 0; flex-wrap: wrap; }
-html.pc-view .sheet { max-width: 520px; margin-bottom: 24px; border-radius: 24px; }
-html.pc-view #dev { right: max(12px, calc(50% - 608px)); }
+html.pc-view .sheet { max-width: 520px; border-radius: 24px; }
+html.pc-view #dev { right: 12px; }
+html.pc-view nav button { order: 0; } html.pc-view nav button.inmore { display: flex; } html.pc-view nav .morebtn { display: none; }
+html.pc-view nav { overflow: visible; }
+html.pc-view main { max-width: none; }
+html.pc-view main > :not(section), html.pc-view main section > div:not(:has(.tblwrap)), html.pc-view main section > .toolbar, html.pc-view main section > .filters,
+html.pc-view main section div:has(> .tblwrap) > :not(.tblwrap) { max-width: 1160px; }
+html.pc-view .tbl { width: max-content; }
+html.pc-view .tbl td, html.pc-view .tbl th { white-space: nowrap; }
+html.pc-view .tbl td.xf { display: table-cell; }
+html.pc-view .tbl.tight { width: auto; } html.pc-view .tbl.tight td:not(.a):not(.t) { white-space: normal; } html.pc-view .tbl.tight td.t > b { white-space: nowrap; } html.pc-view #instr-body .tbl.tight td select { max-width: 170px; }
+html.pc-view .tbl td.t, html.pc-view .tbl td.f, html.pc-view .tbl td.g, html.pc-view .tbl td.a { display: table-cell; }
+html.pc-view .tbl td.t > div, html.pc-view .tbl td.f { white-space: normal; }
+html.pc-view .tbl td.t .muted { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 280px; white-space: normal; }
+html.pc-view .tbl td select, html.pc-view #instr-body .tbl td select { width: auto; min-width: 0; max-width: none; padding-right: 32px; padding-left: 10px; }  /* a select is as wide as its longest option */
+html.pc-view .tbl td.a:has(select) { min-width: 0; }
+html.pc-view .tbl td .acts { flex-wrap: nowrap; }
+html.pc-view .tbl td.a .acts, html.pc-view .tbl td.a .phonecell { display: flex; }
 }
 </style>
 </head>
@@ -316,11 +582,13 @@ html.pc-view #dev { right: max(12px, calc(50% - 608px)); }
 <header>
 <div class="logo logo-img"><img src="https://avto-stars.ru/wp-content/themes/starsdriving/assets/img/stars_logo_ru.svg" alt="" onerror="this.parentNode.classList.remove('logo-img');this.parentNode.textContent='S'"></div>
 <div class="brand"><b>STARS</b><span id="who">avto-stars.ru · Тюмень</span></div>
+<span id="contact-slot-h"></span>
 </header>
 <h1 id="title">Отличная Автошкола в Тюмени</h1>
 <p class="lead" id="lead">Цены, филиалы и запись на обучение — в одном месте.</p>
 <nav id="nav"></nav>
 <main>
+<div class="sect-row"><div id="sect-title" class="sect-title" role="heading" aria-level="1"></div><span id="contact-slot"></span></div>
 <section id="prices">
 <div class="chips" id="cats"></div>
 <div id="note"></div>
@@ -364,52 +632,25 @@ html.pc-view #dev { right: max(12px, calc(50% - 608px)); }
 <section id="cabinet"><div id="cabinet-body"></div></section>
 <section id="s-grid"><div id="s-grid-body"></div></section>
 <section id="i-grid">
-<details class="card" id="range-card">
-<summary><h3>Открыть окна на период</h3></summary>
-<div class="grid2">
-<div><label for="r-from">С даты</label><input id="r-from" type="date"></div>
-<div><label for="r-to">По дату</label><input id="r-to" type="date"></div>
-</div>
-<label>Дни недели</label><div class="chips" id="r-days"></div>
-<div class="grid2">
-<div><label for="r-start">С</label><input id="r-start" type="time" value="10:00" step="3600"></div>
-<div><label for="r-end">До</label><input id="r-end" type="time" value="18:00" step="3600"></div>
-</div>
-<label for="r-place">Место (необязательно)</label><input id="r-place" placeholder="Автодром, город…" maxlength="80">
-<div class="error" id="r-error"></div>
-<button class="btn small" id="r-add" type="button">Открыть окна</button>
-</details>
+<div class="toolbar" id="i-bar"></div>
 <div id="i-grid-body"></div>
 </section>
+<section id="i-car"><div id="i-car-body"></div></section>
 <section id="i-students"><div id="i-students-list"></div></section>
 <section id="m-leads"><div id="leads-filters" class="filters"></div><div id="leads-list"></div></section>
 <section id="m-students">
-<p class="muted">Талоны меняются кнопками −/+ или нажатием на число. Запись тратит талон; отмена позже чем за 24 часа — талон сгорает.</p>
+<p class="muted">Нажмите на число талонов, чтобы изменить его: понадобится указать причину. Запись тратит талон; отмена позже чем за 24 часа — талон сгорает.</p>
 <div id="students-filters" class="filters"></div>
 <div id="students-list"></div>
 </section>
-<section id="m-practice">
-<label for="p-instructor">Инструктор</label><select id="p-instructor"></select>
-<p class="muted">Окна открывает инструктор, ученики записываются сами. Здесь — только просмотр.</p>
-<div id="p-filters" class="chips"></div>
-<div id="p-grid"></div>
-</section>
-<section id="m-theory">
-<div class="card">
-<h3>Новая группа</h3>
-<label for="t-branch">Филиал</label><select id="t-branch"></select>
-<div class="grid2">
-<div><label for="t-start">Старт</label><input id="t-start" type="date"></div>
-<div><label for="t-days">Дни и время</label><input id="t-days" placeholder="ПН и СР в 18:30" maxlength="80"></div>
-</div>
-<div class="error" id="t-error"></div>
-<button class="btn small" id="t-add" type="button">Добавить группу</button>
-</div>
-<div id="m-theory-list"></div>
-</section>
+<section id="m-practice"><div id="p-filters" class="filters"></div><div id="p-grid"></div></section>
+<section id="m-theory"><div id="m-theory-list"></div></section>
 <section id="d-summary"><div id="summary-body"></div></section>
 <section id="m-pay"><div id="pay-body"></div></section>
 <section id="m-fleet"><div id="fleet-body"></div></section>
+<section id="m-instr"><div id="instr-body"></div></section>
+<section id="d-access"><div id="access-body"></div></section>
+<section id="x-exams"><div id="exams-body"></div></section>
 <section id="m-staff">
 <div class="card">
 <h3>Пригласить инструктора</h3>
@@ -474,7 +715,8 @@ log: T("ticket_log").filter(r => r.chat_id === +cid).sort((a, b) => b.id - a.id)
 payments: T("payments").filter(p => p.chat_id === +cid).sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id)});
 const studentsList = () => [...T("students")].sort(byName).map(s => {
 const pays = T("payments").filter(p => p.chat_id === s.chat_id);
-return {...s, debt: pays.filter(p => !p.paid).reduce((a, p) => a + p.amount, 0), parts: pays.length,
+const lead = T("leads").filter(l => l.chat_id === s.chat_id).sort((a, b) => b.id - a.id)[0];  // phone of the student's lead (contact buttons)
+return {...s, phone: lead ? lead.phone : null, debt: pays.filter(p => !p.paid).reduce((a, p) => a + p.amount, 0), parts: pays.length,
 requests: T("requests").filter(r => r.chat_id === s.chat_id && !r.done).map(({id, chat_id, kind, value, created}) => ({id, chat_id, kind, value, created}))};
 });
 function lessons(instructor, sid) {
@@ -487,14 +729,15 @@ function studentView(u) {
 const s = student(u);
 return {student: (({name, instructor, category, branch, tickets, tariff, minutes}) => ({name, instructor, category, branch, tickets, tariff, minutes}))(s),
 theory: T("theory").find(t => t.id === s.theory_id) || null, debt: history(u).payments.filter(p => !p.paid).reduce((a, p) => a + p.amount, 0),
+instructor_phone: (T("staff").find(x => x.instructor === s.instructor && x.phone) || {}).phone || null,
 lessons: lessons(s.instructor, u), requests: T("requests").filter(r => r.chat_id === u && !r.done).map(({kind, value}) => ({kind, value}))};
 }
 function instructorView(u) {
 const name = instructorOf(u);
 return {instructor: name, lessons: lessons(name), students: T("students").filter(s => s.instructor === name).sort(byName)
-.map(({name, category, tickets, minutes}) => ({name, category, tickets, minutes}))};
+.map(({chat_id, name, category, tickets, minutes}) => ({name, category, tickets, minutes, phone: (T("leads").filter(l => l.chat_id === chat_id).sort((a, b) => b.id - a.id)[0] || {}).phone || null}))};
 }
-const role = u => u === PREVIEW_ROLES.director ? "director" : u === PREVIEW_ROLES.manager ? "manager" : instructorOf(u) ? "instructor" : student(u) ? "student" : "client";
+const role = u => u === PREVIEW_ROLES.director ? "director" : u === PREVIEW_ROLES.manager || T("managers").some(m => m.chat_id === u) ? "manager" : instructorOf(u) ? "instructor" : student(u) ? "student" : "client";
 function freeLesson(lesson, sid, refund, reason) {
 T("practice").forEach(p => { if (p.lesson === lesson && p.student === sid) { p.student = null; p.lesson = null; } });
 if (refund) tickets(sid, 1, reason);
@@ -508,6 +751,11 @@ return 1;
 }
 return 0;
 }
+const slotRow = (id, instructor) => {  // a future window (of this instructor, if given)
+const r = T("practice").find(p => p.id === +id && (!instructor || p.instructor === instructor)) || fail("нет такого окна");
+if (r.starts <= now()) fail("Прошедшее окно изменить нельзя");
+return r;
+};
 function removeCell(id, instructor) {
 const row = T("practice").find(p => p.id === +id && (!instructor || p.instructor === instructor));
 if (!row) return false;
@@ -537,9 +785,50 @@ const fleet = () => ({cars: [...T("cars")].sort((a, b) => (a.instructor === "") 
 log: [...T("car_log")].sort((a, b) => b.at.localeCompare(a.at) || b.id - a.id).slice(0, 300)});
 const yearOn = () => day(new Date(Date.now() + 365 * 864e5));
 const car = id => T("cars").find(c => c.id === +id) || fail("нет такой машины");
+const DEFECT_TYPES = ["Двигатель", "Тормоза", "Ходовая", "Электрика", "Кузов", "Шины", "Другое"], EXAM_KINDS = ["Внутренний: теория", "Внутренний: вождение", "ГИБДД: теория", "ГИБДД: площадка/город"];
+const instNames = () => [...new Set([...T("students"), ...T("staff"), ...T("cars"), ...T("practice")].map(r => r.instructor).concat((MOCK.data.instructors || []).map(i => i.name)).filter(Boolean))].sort((a, b) => a.localeCompare(b));  // school.instructor_names
+const myCar = name => { const c = name && T("cars").find(c => c.instructor === name); return {car: c || null, log: c ? fleet().log.filter(r => r.car_id === c.id).slice(0, 100) : []}; };  // school.my_car
+const managersAll = () => { const rows = [...T("managers")].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)).map(m => ({chat_id: m.chat_id, name: m.name || "Менеджер " + m.chat_id}));  // school.managers_all
+return rows.some(r => r.chat_id === PREVIEW_ROLES.manager) ? rows : [...rows, {chat_id: PREVIEW_ROLES.manager, name: "Менеджер " + PREVIEW_ROLES.manager}]; };
 const R = {
+"GET fleet/mine": u => myCar(instructorOf(u)),
+"POST fleet/report": (u, b) => {  // school.shift_report
+const c = myCar(instructorOf(u)).car || fail("за вами не закреплена машина"), km = parseInt(b.km) || 0;
+if (km < c.mileage) fail(`пробег не может быть меньше текущего (${c.mileage} км)`);
+const l = Math.max(0, parseFloat(b.fuel_l) || 0), cost = Math.max(0, parseInt(b.fuel_cost) || 0), note = String(b.note || "").trim().slice(0, 120);
+const defect = String(b.defect || note).trim().slice(0, 200), dtype = String(b.defect_type || "Другое"), drivable = ![false, 0, "0"].includes(b.drivable ?? true);
+if (b.repair && (!defect || !DEFECT_TYPES.includes(dtype))) fail("опишите неисправность и выберите её тип");
+const add = (kind, cost, note, defect_type = null, dr = null) => T("car_log").push({id: nextId("car_log"), car_id: c.id, at: day(new Date()), kind, km, cost, note, defect_type, drivable: dr});
+add("Смена", 0, note);
+if (l || cost) add("Заправка", cost, l ? `${l} л` : "");
+if (b.repair) add("Неисправность", 0, defect, dtype, drivable ? 1 : 0);
+c.mileage = km;
+if (b.repair && !drivable) c.status = "repair";
+return myCar(instructorOf(u));
+},
+"GET exams": u => {
+const who = role(u), inst = instructorOf(u);
+return {kinds: EXAM_KINDS, exams: T("exams").filter(e => who === "student" ? e.chat_id === u : who === "instructor" ? (student(e.chat_id) || {}).instructor === inst : true)
+.map(e => ({...e, student_name: (student(e.chat_id) || {}).name || null, instructor: (student(e.chat_id) || {}).instructor || null}))
+.sort((a, b) => a.starts.localeCompare(b.starts) || a.id - b.id)};
+},
+"POST exams": (u, b) => {
+const kind = String(b.kind || ""), starts = String(b.starts || "").replace("T", " ").slice(0, 16);
+if (!EXAM_KINDS.includes(kind) || !student(b.chat_id)) fail("выберите ученика и вид экзамена");
+if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(starts) || isNaN(at(starts))) fail("неверная дата или время");
+const v = {chat_id: +b.chat_id, kind, starts, place: String(b.place || "").trim().slice(0, 80), note: String(b.note || "").trim().slice(0, 120)}, e = b.id && T("exams").find(x => x.id === +b.id);
+if (e) Object.assign(e, v); else T("exams").push({id: nextId("exams"), ...v, result: null});
+return R["GET exams"](u);
+},
+"POST exams/result": (u, b) => {
+const e = T("exams").find(x => x.id === +b.id), r = String(b.result || "");
+if (r && !["сдал", "не сдал", "не явился"].includes(r)) fail("неизвестный результат");
+if (e) e.result = r || null;
+return R["GET exams"](u);
+},
+"POST exams/delete": (u, b) => { MOCK.db.exams = T("exams").filter(e => e.id !== +b.id); return R["GET exams"](u); },
 "GET data": () => ({...MOCK.data, theory: theory()}),
-"GET me": u => ({role: role(u), ...(role(u) === "student" ? studentView(u) : role(u) === "instructor" ? instructorView(u) : {}), dev: PREVIEW_ROLES}),
+"GET me": u => ({role: role(u), ...(role(u) === "student" ? studentView(u) : role(u) === "instructor" ? instructorView(u) : {}), ...(role(u) === "client" ? {} : {inst_names: instNames()}), ...(["manager", "director"].includes(role(u)) ? {uid: u, managers: managersAll()} : {}), dev: PREVIEW_ROLES}),
 "GET leads": () => ({leads: [...T("leads")].sort((a, b) => b.id - a.id), students: studentsList()}),
 "POST leads/status": (u, b) => {
 if (!STATUSES.includes(b.status)) fail("неизвестный статус");
@@ -570,6 +859,11 @@ const g = T("theory").find(t => t.id == b.theory_id);
 Object.assign(s, {instructor: String(b.instructor || s.instructor).slice(0, 60)}, g ? {theory_id: g.id, branch: g.branch} : {});
 return {students: studentsList()};
 },
+"POST students/manager": (u, b) => {  // school.assign_manager
+const s = student(b.chat_id) || fail("нет такого ученика");
+s.manager = b.manager ? +b.manager : null;
+return {students: studentsList()};
+},
 "POST requests/done": (u, b) => { const r = T("requests").find(r => r.id === +b.id); if (r) r.done = 1; return {students: studentsList()}; },
 "POST theory": (u, b) => {
 const [branch, start, days] = [String(b.branch || "").slice(0, 60), String(b.start || "").slice(0, 10), String(b.days || "").slice(0, 80)];
@@ -579,13 +873,63 @@ if (t) Object.assign(t, {branch, start, days}); else T("theory").push({id: nextI
 return {theory: theory()};
 },
 "POST theory/delete": (u, b) => { MOCK.db.theory = T("theory").filter(t => t.id !== +b.id); return {theory: theory()}; },
+"POST theory/update": (u, b) => {  // school.save_theory
+const t = T("theory").find(t => t.id === +b.id) || fail("нет такой группы");
+const [branch, start, days] = [String(b.branch || "").trim().slice(0, 60), String(b.start || "").slice(0, 10), String(b.days || "").trim().slice(0, 80)];
+if (!branch || !days || !/^\d{4}-\d\d-\d\d$/.test(start)) fail("укажите филиал, дату старта и дни");
+const seats = parseInt(b.seats), n = T("students").filter(s => s.theory_id === t.id).length;
+if (!(seats >= 1)) fail("укажите число мест");
+if (seats < n) fail(`мест не может быть меньше, чем учеников в группе (${n})`);
+Object.assign(t, {branch, start, days, teacher: String(b.teacher || "").trim().slice(0, 60), seats});
+T("students").forEach(s => { if (s.theory_id === t.id) s.branch = branch; });
+return {theory: theory(), students: studentsList()};
+},
+"POST theory/members": (u, b) => {  // school.theory_members
+const t = T("theory").find(t => t.id === +b.id) || fail("нет такой группы"), rm = (b.remove || []).map(Number), add = [...new Set((b.add || []).map(Number))];
+add.forEach(id => student(id) || fail("нет такого ученика"));
+if (t.seats && T("students").filter(s => s.theory_id === t.id && !rm.includes(s.chat_id) && !add.includes(s.chat_id)).length + add.length > t.seats) fail("в группе нет свободных мест");
+T("students").forEach(s => { if (s.theory_id === t.id && rm.includes(s.chat_id)) s.theory_id = null; });
+add.forEach(id => Object.assign(student(id), {theory_id: t.id, branch: t.branch}));
+return {theory: theory(), students: studentsList()};
+},
 "POST practice/list": (u, b) => ({lessons: lessons(String(b.instructor || ""))}),
+"POST practice/all": (u, b) => {  // mirror of school.lessons_all
+const d0 = Date.parse(b.from), d1 = Date.parse(b.to);
+if (!(d1 - d0 >= 0 && d1 - d0 <= 31 * 864e5)) fail("период — до 31 дня");
+return {lessons: T("practice").filter(p => p.starts.slice(0, 10) >= b.from && p.starts.slice(0, 10) <= b.to)
+.sort((a, c) => a.instructor.localeCompare(c.instructor) || a.starts.localeCompare(c.starts))
+.map(p => ({id: p.id, instructor: p.instructor, starts: p.starts, place: p.place, student: p.student, lesson: p.lesson, student_name: p.student == null ? null : (student(p.student) || {}).name || null,
+car: (T("cars").filter(c => c.instructor === p.instructor).sort((x, y) => x.id - y.id)[0] || {}).plate ?? null}))};
+},
 "GET staff": () => ({staff: [...T("staff")].sort((a, b) => a.instructor.localeCompare(b.instructor))}),
 "POST staff/invite": (u, b) => {
 if (!String(b.instructor || "").trim()) fail("не выбран инструктор");
 return {link: "https://t.me/demo_bot?start=inst_preview", hours: 24};
 },
 "POST staff/delete": (u, b) => { MOCK.db.staff = T("staff").filter(s => s.chat_id !== +b.chat_id); return R["GET staff"](); },
+"GET instructors": () => {
+const t0 = now(), week = day(new Date(Date.now() + 7 * 864e5)), month = day(new Date()).slice(0, 7);
+const names = [...new Set([...T("students"), ...T("staff"), ...T("cars"), ...T("practice"), ...T("instructor_docs")].map(r => r.instructor).concat((MOCK.data.instructors || []).map(i => i.name)).filter(Boolean))]
+.sort((a, b) => a.localeCompare(b));
+const lessonsOf = rows => new Set(rows.map(p => p.lesson)).size;
+return {instructors: names.map(n => {
+const P = T("practice").filter(p => p.instructor === n), next = P.filter(p => p.starts >= t0 && p.starts < week);
+return {name: n, students: T("students").filter(s => s.instructor === n).length, booked: lessonsOf(next.filter(p => p.student != null)), open: next.filter(p => p.student == null).length,
+month: lessonsOf(P.filter(p => p.student != null && p.starts.slice(0, 7) === month)), car: (T("cars").find(c => c.instructor === n) || {}).plate || "", car_id: (T("cars").find(c => c.instructor === n) || {}).id ?? null,
+tg: T("staff").some(s => s.instructor === n), docs: T("instructor_docs").filter(d => d.instructor === n)};
+})};
+},
+"POST instructors/doc": (u, b) => {
+const n = String(b.instructor || "").trim().slice(0, 60), kind = String(b.kind || ""), number = String(b.number || "").trim().slice(0, 40), expires = String(b.expires || "").trim().slice(0, 10);
+if (!n || !["Права", "Медсправка", "Свидетельство инструктора"].includes(kind)) fail("нет инструктора или неизвестный документ");
+if (expires && isNaN(Date.parse(expires))) fail("неверная дата");
+MOCK.db.instructor_docs = T("instructor_docs").filter(d => !(d.instructor === n && d.kind === kind));
+if (number || expires) T("instructor_docs").push({instructor: n, kind, number, expires});
+return R["GET instructors"]();
+},
+"GET managers": () => ({managers: [...T("managers")].sort((a, b) => b.added.localeCompare(a.added) || a.name.localeCompare(b.name)), env: [PREVIEW_ROLES.manager].filter(i => !T("managers").some(m => m.chat_id === i))}),
+"POST managers/invite": () => ({link: "https://t.me/demo_bot?start=mgr_preview", hours: 24}),
+"POST managers/delete": (u, b) => { MOCK.db.managers = T("managers").filter(m => m.chat_id !== +b.chat_id); return R["GET managers"](); },
 "POST practice/book": (u, b) => {
 const s = student(u), first = s && T("practice").find(p => p.id === +b.id && p.instructor === s.instructor && p.starts > now());
 let ok = false;
@@ -621,7 +965,7 @@ const week = day(new Date(Date.now() + 7 * 864e5));
 return {leads: T("leads").map(({id, created, status, category}) => ({id, created, status, category})),
 payments: T("payments").filter(p => student(p.chat_id)).map(p => ({...p, name: student(p.chat_id).name})).sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id),
 practice: T("practice").filter(p => p.starts >= now() && p.starts < week).map(({instructor, starts, student}) => ({instructor, starts, student})),
-...fleet(), students: studentsList()};
+docs: T("instructor_docs"), exams: R["GET exams"](PREVIEW_ROLES.manager).exams, ...fleet(), students: studentsList()};
 },
 "GET fleet": fleet,
 "POST fleet/car": (u, b) => {
@@ -630,6 +974,12 @@ const v = {plate, model: String(b.model || "").trim().slice(0, 40), gearbox: b.g
 const km = Math.max(0, parseInt(b.mileage) || 0);
 if (b.id) { const c = car(b.id); Object.assign(c, v, {mileage: Math.max(c.mileage, km)}); }
 else T("cars").push({id: nextId("cars"), ...v, mileage: km, service_km: km + 15000, service_date: yearOn(), osago: yearOn(), status: "work"});
+return fleet();
+},
+"POST fleet/assign": (u, b) => {  // school.assign_car: one car per instructor
+const c = car(b.car_id), n = String(b.instructor || "").trim().slice(0, 60);
+if (n) T("cars").forEach(x => { if (x.instructor === n && x.id !== c.id) x.instructor = ""; });
+c.instructor = n;
 return fleet();
 },
 "POST fleet/status": (u, b) => {
@@ -669,6 +1019,33 @@ if (t > new Date()) added += openCell(instructorOf(u), fmt(t), place);
 return {added, ...instructorView(u)};
 },
 "POST slots/delete": (u, b) => { removeCell(b.id, instructorOf(u)); return instructorView(u); },
+"POST slots/update": (u, b) => {  // school.update_slot: instructor = own windows, manager / director = any
+const own = role(u) === "instructor", row = slotRow(b.id, own ? instructorOf(u) : null);
+const place = b.place == null ? row.place : String(b.place).trim().slice(0, 80), starts = String(b.starts || "").replace("T", " ").slice(0, 16);
+if (starts && starts !== row.starts) {
+if (row.student != null) fail("В занятом окне время не меняется: перенесите занятие на другое свободное окно");
+if (!/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(starts) || isNaN(at(starts))) fail("неверное время окна");
+if (starts <= now()) fail("Новое время уже прошло");
+if (T("practice").some(p => p !== row && p.instructor === row.instructor && p.starts === starts)) fail("У инструктора уже есть окно на это время");
+row.starts = starts;
+}
+T("practice").forEach(p => { if (p === row || (row.student != null && p.lesson === row.lesson && p.student === row.student)) p.place = place; });
+return own ? instructorView(u) : {ok: true};
+},
+"POST slots/move": (u, b) => {  // school.move_lesson: same instructor, all hours of the lesson in a row, no ticket change
+const own = role(u) === "instructor", row = slotRow(b.id, own ? instructorOf(u) : null);
+if (row.student == null) fail("В свободном окне нечего переносить: измените его время");
+const src = T("practice").filter(p => p.lesson === row.lesson && p.student === row.student).sort((a, c) => a.starts.localeCompare(c.starts));
+if (src[0].starts <= now()) fail("Занятие уже идёт или прошло: перенести нельзя");
+const target = T("practice").find(p => p.id === +b.to_id && p.instructor === row.instructor && p.student == null && p.starts > now()) || fail("Выберите свободное окно этого инструктора впереди");
+const cells = src.map((_, i) => T("practice").find(p => p.instructor === row.instructor && p.student == null && p.starts === fmt(new Date(+at(target.starts) + i * 36e5))));
+if (cells.some(c => !c)) fail("Там не хватает свободных окон подряд: выберите другое время");
+const sid = row.student, old = src[0].starts;
+src.forEach(p => { p.student = null; p.lesson = null; });
+cells.forEach(p => { p.student = sid; p.lesson = cells[0].id; });
+T("ticket_log").push({id: nextId("ticket_log"), chat_id: sid, at: now(), delta: 0, balance: student(sid).tickets, reason: `Перенос занятия: ${dm(old)} → ${dm(target.starts)}`});
+return own ? instructorView(u) : {ok: true};
+},
 "POST slots/close-day": (u, b) => {
 const name = instructorOf(u);
 const ids = T("practice").filter(p => p.instructor === name && p.starts.startsWith(b.day + " ") && p.starts > now()).map(p => p.id);
@@ -733,6 +1110,140 @@ box.append(btn(actions && actions.length ? "Отмена" : "Понятно", "b
 bg.append(box); document.body.append(bg);
 }
 const ask = (title, text, ok = "Да", cls = "") => new Promise(res => sheet(title, text, [{label: ok, cls, run: () => res(true)}], () => res(false)));
+function modal(title, body, actions = [], cls = "") {
+const prev = document.activeElement, bg = el("div", "backdrop modal-bg"), box = el("div", "sheet modal"), foot = el("div", "modal-acts");
+const onKey = e => { if (e.key === "Escape") close(); };
+const close = () => { document.removeEventListener("keydown", onKey); bg.remove(); prev && prev.focus && prev.focus(); };
+box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", title); box.tabIndex = -1;
+bg.onclick = e => { if (e.target === bg) close(); };
+document.addEventListener("keydown", onKey);
+actions.forEach(a => foot.append(btn(a.label, "btn " + (a.cls || ""), async () => { if (await a.run() !== false) close(); })));
+foot.append(btn(actions.length ? "Отмена" : "Закрыть", "btn plain", close));
+if (cls) { bg.classList.add(cls); box.classList.add(cls); }  // cls "side": right-hand panel on PC (CSS)
+box.append(el("h3", "", title), ...[].concat(body), foot); bg.append(box); document.body.append(bg);
+(box.querySelector("input, select, textarea") || box).focus();
+return close;
+}
+const phoneDigits = p => { let d = String(p || "").replace(/\D/g, ""); if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1); return d; };
+function openUrl(url) {  // t.me links open natively inside Telegram, tel: via the location
+if (url.startsWith("tel:")) location.href = url;
+else if (tg && tg.openTelegramLink && url.startsWith("https://t.me/")) tg.openTelegramLink(url);
+else window.open(url, "_blank", "noopener");
+}
+let phoneHint = false;
+function contactMenu(people, title = "Связаться") {
+const list = people.filter(p => p && (p.tg || phoneDigits(p.phone).length >= 10));
+if (!list.length) return toast("Контактов пока нет");
+const body = list.map(p => {
+const d = phoneDigits(p.phone), has = d.length >= 10, row = el("div", "cperson"), who = el("div"), acts = el("div", "acts");
+who.append(el("b", "", p.name), el("small", "muted", [p.role, has && p.phone].filter(Boolean).join(" · ")));
+if (has) acts.append(btn("📞 Позвонить", "ghost", () => openUrl("tel:+" + d)));
+if (p.tg || !p.callOnly) acts.append(btn("✈ Написать в Telegram", "ghost", () => {
+if (!p.tg && !phoneHint) { phoneHint = true; toast("Чат откроется, если человек разрешил находить себя по номеру телефона"); }
+openUrl("https://t.me/" + (p.tg ? p.tg.replace(/^@/, "") : "+" + d));
+}));
+row.append(who, acts); return row;
+});
+modal(title, body);
+}
+const managerContact = () => { const m = data.manager || {}; return {name: "Менеджер школы", role: "", phone: m.phone, tg: m.tg, callOnly: true}; };  // the school's main phone is no Telegram account
+function contactBtns(phone, name, role) {  // table-row button for one person; "" if there is no phone
+return phoneDigits(phone).length < 10 ? "" : btn("Связаться", "ghost cbtn", () => contactMenu([{name, role, phone}]));
+}
+function drawContact(people) {  // profile control (student, instructor): PC next to the section title, phone in the header
+["contact-slot", "contact-slot-h"].forEach(id => $(id).replaceChildren(btn("Связаться", "ghost cbtn", () => contactMenu(people()))));
+}
+function seg(items, cur, pickFn) {
+const w = el("div", "seg");
+items.forEach(([k, t, n]) => { const b = btn(t, "chip" + (cur === k ? " on" : ""), () => pickFn(k)); b.setAttribute("aria-pressed", String(cur === k)); if (n != null) b.append(el("i", "", String(n))); w.append(b); });
+return w;
+}
+const empty = (text, ...acts) => { const d = el("div", "empty"); d.append(el("p", "", text), ...acts); return d; };  // short text + the main action, no stretched card
+function fitTables() {
+const pc = document.documentElement.classList.contains("pc-view");
+document.querySelectorAll(".tblwrap > table.tbl").forEach(t => {
+t.style.zoom = ""; t.classList.remove("tight");
+if (!pc || !t.offsetParent) return;
+const avail = t.parentElement.parentElement.clientWidth, nat = t.offsetWidth;  // nat = width without wrapping (table is max-content)
+if (nat > avail) { const z = Math.floor(avail / nat * 100 - 1) / 100; t.style.zoom = String(Math.max(.8, z)); if (z < .8) t.classList.add("tight"); }  // last resort: also let text wrap
+});
+}
+let fitQ = 0;
+const schedFit = () => { cancelAnimationFrame(fitQ); fitQ = requestAnimationFrame(fitTables); };
+new MutationObserver(schedFit).observe(document.querySelector("main"), {childList: true, subtree: true, attributes: true, attributeFilter: ["class"]});
+new ResizeObserver(schedFit).observe(document.querySelector("main"));
+const plural = (n, f) => f[n % 100 > 10 && n % 100 < 15 ? 2 : [2, 0, 1, 1, 1, 2][Math.min(n % 10, 5)]];
+const EXAM_KINDS = ["Внутренний: теория", "Внутренний: вождение", "ГИБДД: теория", "ГИБДД: площадка/город"], EXAM_RESULTS = [["сдал", "Сдал"], ["не сдал", "Не сдал"], ["не явился", "Не явился"]];
+const EX = {list: [], tab: "", kind: ""};
+function mergeInstructors() {  // staff and student features list everyone who instructs here (the site's list + the school's records); the client tab is already drawn
+const have = new Set(data.instructors.map(i => i.name));
+data.instructors = [...data.instructors, ...(me.inst_names || []).filter(n => !have.has(n)).map(name => ({name, about: ""}))];
+}
+async function loadExams() {
+try { EX.list = (await api("api/exams")).exams; drawExams(); }
+catch (e) { $("exams-body").replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message)); }
+}
+const examTag = e => e.result ? el("span", "tag " + (e.result === "сдал" ? "student" : e.result === "не сдал" ? "crit" : "warn"), e.result.charAt(0).toUpperCase() + e.result.slice(1))
+: hoursLeft(e.starts) < 0 ? el("span", "tag work", "Ждёт результата") : el("span", "tag", "Назначен");
+function passStats(list, key, order) {  // [[label, {pass, fail, miss}]] for exams with a result, in the given order
+const g = {};
+list.filter(e => e.result).forEach(e => { const k = key(e) || "Не указан"; (g[k] = g[k] || {pass: 0, fail: 0, miss: 0})[e.result === "сдал" ? "pass" : e.result === "не сдал" ? "fail" : "miss"]++; });
+return Object.entries(g).sort((a, b) => (order ? order.indexOf(a[0]) - order.indexOf(b[0]) : 0) || a[0].localeCompare(b[0]));
+}
+function passCard(list, key, order) {  // bars: passed of taken + %, plus an overall line
+const c = el("div", "card bars"), rows = passStats(list, key, order), p = sum(rows, r => r[1].pass), t = sum(rows, r => r[1].pass + r[1].fail);
+rows.forEach(([k, v]) => { const n = v.pass + v.fail; c.append(bar(k, v.pass, n, n ? `${v.pass} из ${n} · ${Math.round(v.pass / n * 100)}%` + (v.miss ? ` · не явились ${v.miss}` : "") : `не явились ${v.miss}`)); });
+c.append(el("p", "muted", rows.length ? `Всего: сдали ${p} из ${t}` + (t ? ` (${Math.round(p / t * 100)}%)` : "") : "Результатов пока нет."));
+return c;
+}
+function examForm(e) {  // manager: assign (no e) or edit one exam
+if (!mgr.students.length) return toast("Сначала запишите ученика");
+const stu = pick(mgr.students.map(s => [s.chat_id, s.name]), e && e.chat_id), kind = pick(EXAM_KINDS, e && e.kind), dt = inp("datetime-local", e ? e.starts.replace(" ", "T") : ""),
+place = inp("text", e ? e.place : "", "Где проходит"), note = inp("text", e ? e.note : "", "Необязательно"), g = el("div", "carform"), err = el("div", "error");
+let touched = !!e;
+place.maxLength = 80; note.maxLength = 120; place.oninput = () => { touched = true; };
+const defPlace = () => { if (!touched) place.value = kind.value.startsWith("ГИБДД") ? "ГИБДД, экзаменационный отдел" : kind.value === "Внутренний: вождение" ? "Автодром" : (mgr.students.find(s => s.chat_id == stu.value) || {}).branch || ""; };
+kind.onchange = stu.onchange = defPlace; defPlace();
+g.append(field("Ученик", stu), field("Вид экзамена", kind), field("Дата и время", dt), field("Место", place), field("Комментарий", note));
+modal(e ? "Изменить экзамен" : "Назначить экзамен", [g, err], [{label: "Сохранить", run: async () => {
+if (!dt.value) { err.textContent = "Укажите дату и время"; return false; }
+return examAct("api/exams", {id: e && e.id, chat_id: +stu.value, kind: kind.value, starts: dt.value, place: place.value, note: note.value}, "Экзамен сохранён", err);
+}}]);
+}
+async function examAct(path, body, done, err) {  // false (modal stays open) on a server error
+try { EX.list = (await api(path, body)).exams; drawExams(); if (ops) loadOps(); toast(done); }
+catch (e) { if (err) err.textContent = e.message; else toast(e.message); return false; }
+}
+function drawExams() {
+const L = EX.list, staff = me.role === "manager" || me.role === "director", who = me.role !== "student", rw = me.role === "manager";
+const planned = L.filter(e => !e.result), done = L.filter(e => e.result), tab = EX.tab || (planned.length ? "up" : "all");
+const shown = (tab === "up" ? planned : tab === "done" ? done : L).filter(e => !EX.kind || e.kind === EX.kind)
+.sort((a, b) => !!a.result - !!b.result || (a.result ? b.starts.localeCompare(a.starts) : a.starts.localeCompare(b.starts)));
+const taken = done.filter(e => e.result !== "не явился"), passed = taken.filter(e => e.result === "сдал").length, k = el("div", "kpis");
+k.append(kpi("Впереди", String(planned.length)), kpi(who ? "Проведено" : "Сдано / не сдано", who ? String(taken.length) : `${passed} / ${taken.length - passed}`),
+kpi("Сдаваемость", taken.length ? Math.round(passed / taken.length * 100) + "%" : "—", taken.length ? `${passed} из ${taken.length}` : "результатов нет"));
+const bar_ = el("div", "toolbar"), kindSel = fSelect("Вид экзамена", [["", "Все виды"], ...EXAM_KINDS.map(x => [x, x])], EX, "kind", drawExams);
+bar_.append(seg([["up", "Предстоящие", planned.length], ["done", "Результаты", done.length], ["all", "Все", L.length]], tab, t => { EX.tab = t; drawExams(); }), kindSel,
+...(rw ? [btn("+ Назначить экзамен", "btn small", () => examForm())] : []));
+const heads = ["Дата и время", ...(who ? ["Ученик"] : []), ...(staff ? ["Инструктор"] : []), "Вид", "Место", "Результат", ...(rw ? [""] : [])];
+const rows = shown.map(e => {
+const pl = el("div"); pl.append(e.place || "—", ...(e.note ? [el("div", "muted", e.note)] : []));
+const res = rw ? pick([["", "Не проведён"], ...EXAM_RESULTS], e.result || "") : examTag(e);
+if (rw) { res.setAttribute("aria-label", "Результат"); res.onchange = () => examAct("api/exams/result", {id: e.id, result: res.value}, "Результат сохранён"); }
+const acts = el("div", "acts");
+if (rw) acts.append(btn("Изменить", "ghost", () => examForm(e)), btn("Удалить", "ghost dng", async () => {
+if (await ask("Удалить экзамен?", `${e.student_name || "Ученик"}, ${e.kind}, ${when(e.starts)}`, "Удалить", "danger")) examAct("api/exams/delete", {id: e.id}, "Экзамен удалён"); }));
+return {c: [when(e.starts), ...(who ? [el("b", "", e.student_name || "—")] : []), ...(staff ? [e.instructor || "—"] : []), e.kind, pl, rw ? res : examTag(e), ...(rw ? [acts] : [])]};
+});
+const out = [bar_, k];
+if (me.role === "director") {  // pass-rate stats: by kind and by instructor
+const blk = (t, n) => { const d = el("div"); d.append(el("h2", "", t), n); return d; };
+out.push(cards([blk("Сдаваемость по видам", passCard(L, e => e.kind, EXAM_KINDS)), blk("Сдаваемость по инструкторам", passCard(L, e => e.instructor))]), el("h2", "", "Экзамены"));
+}
+out.push(rows.length ? tbl(heads, rows) : empty(L.length ? "Нет экзаменов под выбранный фильтр." : me.role === "student" ? "Экзаменов пока нет: их назначит менеджер." : "Экзаменов пока нет.",
+...(rw && !L.length ? [btn("+ Назначить экзамен", "btn small", () => examForm())] : [])));
+$("exams-body").replaceChildren(...out);
+}
 let toastTimer;
 function toast(msg) {
 document.querySelectorAll(".toast").forEach(x => x.remove());
@@ -741,10 +1252,10 @@ clearTimeout(toastTimer); toastTimer = setTimeout(() => t.remove(), 3500);
 }
 const TABS = {
 client: [["prices", "Цены"], ["branches", "Филиалы"], ["instructors", "Инструкторы"], ["signup", "Заявка"]],
-student: [["cabinet", "Кабинет"], ["s-grid", "Расписание"]],
-instructor: [["i-grid", "Расписание"], ["i-students", "Ученики"]],
-manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"], ["m-staff", "Доступы"]],
-director: [["d-summary", "Сводка"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"]],
+student: [["cabinet", "Кабинет"], ["s-grid", "Расписание"], ["x-exams", "Экзамены"]],
+instructor: [["i-grid", "Расписание"], ["i-car", "Машина"], ["i-students", "Ученики"], ["x-exams", "Экзамены"]],
+manager: [["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["x-exams", "Экзамены"], ["m-instr", "Инструкторы"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"], ["m-staff", "Доступы"]],
+director: [["d-summary", "Сводка"], ["m-leads", "Заявки"], ["m-students", "Ученики"], ["m-practice", "Практика"], ["m-theory", "Теория"], ["x-exams", "Экзамены"], ["m-pay", "Оплаты"], ["m-fleet", "Автопарк"], ["m-instr", "Инструкторы"], ["d-access", "Доступы"]],
 };
 const ICON = {
 tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/>',
@@ -762,22 +1273,64 @@ phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.
 Object.assign(ICON, {
 chart: '<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',
 card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+check: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3h6v3H9zM9 14l2 2 4-4"/>',
+more: '<circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/>',
 car: '<path d="M5 17h14M5 17a2 2 0 1 1-4 0v-5l2.5-5h13L19 12v5a2 2 0 1 1-4 0"/><path d="M3 12h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/>',
 });
 const TAB_ICON = {prices: "tag", branches: "pin", theory: "book", instructors: "wheel", signup: "form", cabinet: "home", "s-grid": "cal",
-"i-grid": "cal", "i-students": "users", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key", "d-summary": "chart", "m-pay": "card", "m-fleet": "car"};
+"i-grid": "cal", "i-car": "car", "i-students": "users", "x-exams": "check", "m-leads": "inbox", "m-students": "users", "m-practice": "cal", "m-theory": "book", "m-staff": "key", "d-summary": "chart", "m-pay": "card", "m-fleet": "car", "m-instr": "wheel", "d-access": "key"};
 const svg = (name, size = 22) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 const EMPTY_OK = {instructors: 1, branches: 1};
 const ROLE_NAMES = {client: "Клиент", student: "Ученик", manager: "Менеджер", instructor: "Инструктор", director: "Директор"};
+const MAIN_TABS = {manager: ["m-leads", "m-students", "m-practice", "m-pay"], director: ["d-summary", "m-leads", "m-pay", "m-practice"], instructor: ["i-grid", "i-students", "i-car"]};
+let moreEl = null;
+const moreOut = e => { if (!e.target.closest(".morepop")) closeMore(); }, moreKey = e => { if (e.key === "Escape") closeMore(); };
+function closeMore() {
+if (!moreEl) return;
+moreEl.remove(); moreEl = null; document.removeEventListener("click", moreOut); document.removeEventListener("keydown", moreKey);
+document.querySelector("nav .morebtn")?.setAttribute("aria-expanded", "false");
+}
+function navMore(roleName) {
+closeMore();
+const main = MAIN_TABS[roleName]; if (!main) return;
+const nav = $("nav"), all = [...nav.querySelectorAll("button[data-tab]")], rest = all.filter(b => !main.includes(b.dataset.tab));
+all.forEach(b => b.style.setProperty("--o", main.includes(b.dataset.tab) ? main.indexOf(b.dataset.tab) : 50));
+if (!rest.length) return;
+rest.forEach(b => b.classList.add("inmore"));
+const more = el("button", "morebtn"); more.type = "button"; more.innerHTML = svg("more"); more.append("Ещё"); more.style.setProperty("--o", 99);
+more.setAttribute("aria-haspopup", "true"); more.setAttribute("aria-expanded", "false");
+more.onclick = e => {
+e.stopPropagation();
+if (moreEl) return closeMore();
+const pop = el("div", "morepop"); pop.setAttribute("role", "menu");
+rest.forEach(b => {
+const x = el("button", b.classList.contains("on") ? "on" : ""); x.type = "button"; x.setAttribute("role", "menuitem"); x.innerHTML = b.querySelector("svg").outerHTML; x.append(b.textContent);
+if (b.classList.contains("on")) x.setAttribute("aria-current", "true");
+x.onclick = () => showTab(b.dataset.tab); pop.append(x);
+});
+pop.style.bottom = (innerHeight - nav.getBoundingClientRect().top + 8) + "px";
+document.body.append(pop); moreEl = pop; more.setAttribute("aria-expanded", "true");
+setTimeout(() => { document.addEventListener("click", moreOut); document.addEventListener("keydown", moreKey); }, 0);
+};
+nav.append(more);
+}
+function markMore(id) {  // the «Ещё» button is lit while the current section lives inside it
+closeMore();
+const mb = document.querySelector("nav .morebtn"); if (mb) mb.classList.toggle("on", !!document.querySelector(`nav button.inmore[data-tab="${id}"]`));
+}
 function setNav(roleName) {
+document.documentElement.dataset.role = roleName;
 $("nav").replaceChildren(...TABS[roleName].filter(([id]) => !(id in EMPTY_OK) || (data?.[id] || []).length).map(([id, label]) => {
 const b = el("button"); b.type = "button"; b.innerHTML = svg(TAB_ICON[id]); b.append(label); b.dataset.tab = id; b.onclick = () => showTab(id); return b;
 }));
+navMore(roleName);
 showTab(TABS[roleName][0][0]);
 }
 function showTab(id) {
+$("sect-title").textContent = document.querySelector(`nav button[data-tab="${id}"]`)?.textContent || "";
 document.querySelectorAll("nav button").forEach(x => { x.classList.toggle("on", x.dataset.tab === id); x.toggleAttribute("aria-current", x.dataset.tab === id); });
 document.querySelectorAll("section").forEach(s => s.classList.toggle("on", s.id === id));
+markMore(id);
 window.scrollTo(0, 0);
 }
 let data, me = {role: "client"};
@@ -787,11 +1340,13 @@ if (!data) { document.querySelector("main").prepend(el("p", "error", "Не уд�
 try { me = await api("api/me"); } catch (e) {}
 if (tg && tg.platform !== "unknown" && !tg.initData) document.querySelector("main").prepend(el("div", "note", OPEN_FROM_MENU));
 renderClient();
+if (me.role !== "client") mergeInstructors();
 if (me.role === "student") renderStudent();
 if (me.role === "instructor") renderInstructor();
 if (me.role === "manager") renderManager();
 if (me.role === "director") renderDirector();
 setNav(me.role);
+if (me.role !== "client") loadExams();
 if (MOCK) previewBar(); else if (me.dev) devSwitcher();
 })();
 function reload() { history.replaceState(null, "", location.pathname + location.hash); location.reload(); }
@@ -847,7 +1402,7 @@ const m = data.manager || {}, c = el("div", "card contact");
 c.append(el("h3", "", "Менеджер автошколы" + (m.test ? " (тест)" : "")), el("div", "muted", "Ответит на вопросы и поможет с записью."));
 const row = el("div", "row");
 if (m.phone) { const a = el("a", "tel", "📞 " + m.phone); a.href = "tel:" + m.phone.replace(/[^\d+]/g, ""); row.append(a); }
-if (m.tg) row.append(link("✈️ " + m.tg, "https://t.me/" + m.tg.replace(/^@/, "")));
+if (m.tg) row.append(btn("✈️ Написать в Telegram", "tel", () => openUrl("https://t.me/" + m.tg.replace(/^@/, ""))));
 if (!m.phone && !m.tg) row.append(btn("📞 Телефоны филиалов", "ghost", () => showTab("branches")));
 c.append(row);
 $("contacts").replaceChildren(c);
@@ -947,41 +1502,38 @@ const out = {};
 me.lessons.filter(l => l.mine).forEach(l => { (out[l.lesson] = out[l.lesson] || {lesson: l.lesson, starts: l.starts, place: l.place, end: l.starts}).end = l.starts; });
 return Object.values(out).sort((a, b) => a.starts < b.starts ? -1 : 1);
 }
-function renderStudent() {
+function renderStudent() {  // cabinet: four sections (2 columns on PC), «Связаться» in the profile header
 const s = me.student, mins = s.minutes || 60;
 $("who").textContent = "Кабинет ученика";
 $("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: s.name}));
 $("lead").textContent = [`Категория ${s.category || "—"}`, s.tariff, s.branch].filter(Boolean).join(" · ");
-const body = [];
-const tk = el("div", "card"), tr = el("div", "ticket"), tl = el("div");
-tl.append(el("h3", "", "Талоны на вождение"), el("div", "muted", `Одно занятие (${hrs(mins)} ч) — один талон. Отмена позже чем за 24 часа: талон сгорает.`));
-tr.append(tl, el("b", "", String(s.tickets))); tk.append(tr, btn("Записаться на вождение", "btn small", () => showTab("s-grid")));
-body.push(tk);
-if (me.debt) body.push(el("div", "note", `К оплате по договору: ${rub(me.debt)}. Вопросы по оплате — к менеджеру.`));
-body.push(el("h2", "", "Ближайшие занятия"));
+drawContact(() => [managerContact(), {name: s.instructor, role: "Ваш инструктор", phone: me.instructor_phone}]);
+const sec = (title, ...nodes) => { const d = el("div", "csec"); d.append(el("h2", "", title), ...nodes); return d; };
+const tk = el("div", "card"), hd = el("div", "tkhead");
+hd.append(el("b", "tknum", String(s.tickets)), el("span", "", plural(s.tickets, ["талон", "талона", "талонов"])));
+tk.append(hd, el("div", "muted", `Одно занятие (${hrs(mins)} ч) — один талон. Отмена позже чем за 24 часа: талон сгорает.`), btn("Записаться на вождение", "btn small", () => showTab("s-grid")));
+if (me.debt) tk.append(el("div", "note", `К оплате по договору: ${rub(me.debt)}. Вопросы по оплате — к менеджеру.`));
 const mine = myLessons(), mc = el("div", "card");
-mc.append(...(mine.length ? mine.map(l => {
+mc.append(...mine.map(l => {
 const line = el("div", "line"), left = el("div");
 left.append(el("div", "date", `${when(l.starts)}–${addHour(l.end)}`), el("div", "muted", l.place || ""));
 if (hoursLeft(l.starts) < 24) left.append(el("span", "tag warn", "талон не вернётся"));
 line.append(left, btn("Отменить", "ghost", () => cancelLesson(l)));
 return line;
-}) : [el("div", "muted", "Пока нет занятий. Выберите время во вкладке «Расписание».")]));
-body.push(mc);
+}));
 const asked = kind => (me.requests || []).find(r => r.kind === kind);
-body.push(el("h2", "", "Ваш инструктор"));
-const inst = data.instructors.find(i => i.name === s.instructor) || {name: s.instructor, about: ""};
-const ic = instructorCard(inst);
-ic.append(changeBox("instructor", "Сменить инструктора", data.instructors.filter(i => i.name !== s.instructor).map(i => [i.name, i.name]), asked("instructor")));
-body.push(ic);
-body.push(el("h2", "", "Теория"));
+const ic = instructorCard(data.instructors.find(i => i.name === s.instructor) || {name: s.instructor, about: ""});
+const ia = el("div", "cardacts");  // card actions: one row at the bottom
+ia.append(contactBtns(me.instructor_phone, s.instructor, "Ваш инструктор"),
+changeBox("instructor", "Сменить инструктора", data.instructors.filter(i => i.name !== s.instructor).map(i => [i.name, i.name]), asked("instructor")));
+ic.append(ia);
 const tc = el("div", "card");
-tc.append(...(me.theory ? [el("div", "date", dayLabel(me.theory.start)), el("h3", "", me.theory.branch), el("div", "", "🗓 " + me.theory.days)]
+tc.append(...(me.theory ? [el("div", "date", dayLabel(me.theory.start)), el("h3", "", me.theory.branch), el("div", "", "🗓 " + me.theory.days), ...(me.theory.teacher ? [el("div", "muted", "Преподаватель: " + me.theory.teacher)] : [])]
 : [el("div", "muted", "Группу теории назначит менеджер.")]));
 const groups = (data.theory || []).filter(t => !me.theory || t.id !== me.theory.id).map(t => { const v = `${t.branch}: ${dayLabel(t.start).toLowerCase()}, ${t.days}`; return [v, v]; });
-tc.append(changeBox("branch", "Сменить филиал", groups, asked("branch")));
-body.push(tc);
-$("cabinet-body").replaceChildren(...body);
+const ta = el("div", "cardacts"); ta.append(changeBox("branch", "Сменить филиал", groups, asked("branch"))); tc.append(ta);
+$("cabinet-body").replaceChildren(sec("Талоны на вождение", tk), sec("Ближайшие занятия", mine.length ? mc : empty("Пока нет занятий.", btn("Выбрать время", "btn small", () => showTab("s-grid")))),
+sec("Ваш инструктор", ic), sec("Теория", tc));
 renderStudentGrid();
 }
 function changeBox(kind, label, options, pending) {
@@ -995,13 +1547,20 @@ try { me = {...me, ...(await api("api/ask", {kind, value: sel.value}))}; renderS
 }));
 return box;
 }
-function renderStudentGrid() {
-const n = hrs(me.student.minutes);
-makeGrid($("s-grid-body"), {
+const SS = {week: null, day: null};
+function renderStudentGrid() {  // the instructor's week grid component, from the student's side: free / own / busy
+const n = hrs(me.student.minutes), free = c => !c.busy && !c.mine;
+weekGrid($("s-grid-body"), SS, {
+cells: () => me.lessons, count: free,
+hours: (cells, days) => {
+const a = iso(days[0]), b = iso(days[6]), hs = cells.filter(c => c.starts.slice(0, 10) >= a && c.starts.slice(0, 10) <= b).map(c => +c.starts.slice(11, 13));
+return hs.length ? [Math.min(...hs), Math.max(...hs)] : [9, 18];
+},
+tag: c => !c ? {k: "off", text: "—"} : c.mine ? {k: "mine", text: "ваше"} : c.busy ? {k: "busy", text: "занято"} : {k: "free", text: "свободно"},
+head: cs => { const f = cs.filter(free).length, m = cs.filter(c => c.mine).length; return [m && "ваше " + m, f && "свободно " + f].filter(Boolean).join(" · ") || "окон нет"; },
 hint: `Нажмите на окно: свободное — записаться, своё — отменить. Занятие длится ${n} ч${n > 1 ? " и займёт " + n + " окна подряд" : ""}.`,
-cells: () => me.lessons, count: c => !c.busy && !c.mine, empty: "В этот день у инструктора нет открытых окон.",
-tile: c => c.mine ? {cls: "mine", sub: "ваше"} : c.busy ? {cls: "busy", sub: "занято"} : {cls: "free", sub: "свободно"},
-onTap: c => {
+onTap: (c, s) => {
+if (!c) return sheet(when(s), "В это время инструктор не принимает. Выберите другое.");
 if (c.mine) return cancelLesson(myLessons().find(l => l.lesson === c.lesson));
 if (c.busy) return sheet(when(c.starts), "Это окно уже занял другой ученик. Выберите свободное.");
 if (!me.student.tickets) return sheet(when(c.starts), "Талоны закончились — обратитесь к менеджеру, он добавит их.");
@@ -1025,57 +1584,210 @@ const r = await api("api/practice/cancel", {lesson: l.lesson}); me = {...me, ...
 toast(r.result === "refund" ? "Занятие отменено, талон вернулся." : r.result === "burned" ? "Занятие отменено, талон сгорел." : "Это занятие уже нельзя отменить.");
 } catch (e) { toast(e.message); }
 }
-let closeWholeDay;
+const IS = {week: null, day: null}, ICAR = {car: null, log: []};
+const hhmm = h => String(h).padStart(2, "0") + ":00";
+const hourPick = (from, to, v) => pick([...Array(to - from + 1)].map((_, i) => hhmm(from + i)), hhmm(v));
+function placePick(cur = "Автодром") {  // place of a lesson: school branch, Автодром or free text; cur = the current place (edit)
+const names = [...new Set([...(data.branches || []).map(b => b.name), "Автодром"])], known = names.includes(cur);
+const sel = pick([...names.map(n => [n, n]), ["", "Другое…"]], known ? cur : ""), other = inp("text", known ? "" : cur, "Где проходит занятие"), box = field("Своё место", other);
+other.maxLength = 80; box.style.display = known ? "none" : "";
+sel.onchange = () => { box.style.display = sel.value ? "none" : ""; if (!sel.value) other.focus(); };
+return {fields: [field("Место", sel), box], value: () => (sel.value || other.value).trim()};
+}
+async function instrAct(path, body, done, err) {  // false (modal stays open) on a server error
+try { const r = await api(path, body); me = {...me, ...r}; drawSchedule(); showInstructorStudents(); toast(typeof done === "function" ? done(r) : done); }
+catch (e) { if (err) err.textContent = e.message; else toast(e.message); return false; }
+}
+async function slotAct(path, body, done) {  // instructor: refreshes his cabinet; manager / director: reloads the school grid. false keeps the dialog open
+if (me.role === "instructor") return instrAct(path, body, done);
+try { await api(path, body); await loadPractice(); toast(done); } catch (e) { toast(e.message); return false; }
+}
+async function editSlot(c) {  // window c = {id, instructor, starts, place, student, student_name}; free: date / time / place; booked: move to another free window or change the place
+const pl = placePick(c.place || ""), g = el("div", "carform"), acts = [];
+if (!c.student) {
+const d = inp("date", c.starts.slice(0, 10)), h = hourPick(7, 21, +c.starts.slice(11, 13));
+g.append(field("Дата", d), field("Время", h), ...pl.fields);
+acts.push({label: "Сохранить", run: () => d.value ? slotAct("api/slots/update", {id: c.id, starts: `${d.value} ${h.value}`, place: pl.value()}, "Окно изменено") : (toast("Укажите дату"), false)});
+} else {
+const rows = me.role === "instructor" ? me.lessons : (await api("api/practice/list", {instructor: c.instructor})).lessons;
+const free = rows.filter(x => !x.student && hoursLeft(x.starts) > 0), to = pick([["", free.length ? "— не переносить —" : "свободных окон нет"], ...free.map(x => [x.id, when(x.starts) + (x.place ? " · " + x.place : "")])], "");
+g.append(el("p", "muted", `Ученик: ${c.student_name || "ученик"}. При переносе талон не списывается и не возвращается.`), field("Перенести на свободное окно", to), ...pl.fields);
+acts.push({label: "Перенести", run: () => to.value ? slotAct("api/slots/move", {id: c.id, to_id: +to.value}, "Занятие перенесено") : (toast("Выберите свободное окно"), false)},
+{label: "Сохранить место", cls: "sec", run: () => slotAct("api/slots/update", {id: c.id, place: pl.value()}, "Место изменено")});
+}
+modal(c.student ? "Занятие · " + when(c.starts) : "Изменить окно · " + when(c.starts), g, acts);
+}
+const rangeMsg = r => r.added ? `Открыто окон: ${r.added}` : "Новых окон нет: они уже открыты или время прошло";
+function openPeriod() {  // weekday chips only matter for periods longer than a week; the summary line counts the windows the same way slots/range does
+const from = inp("date", iso(new Date())), to = inp("date", iso(addDays(new Date(), 13))), h0 = hourPick(7, 21, 10), h1 = hourPick(8, 22, 18), pl = placePick();
+const g = el("div", "carform"), err = el("div", "error"), wd = el("div", "chips"), wf = el("div", "fld"), sum = el("p", "muted"), sel = new Set([0, 1, 2, 3, 4]);
+const MONG = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"], wdOf = d => (d.getDay() + 6) % 7;
+WD.forEach((n, i) => { const c = btn(n, "chip", () => { sel.has(i) ? sel.delete(i) : sel.add(i); upd(); }); c.dataset.wd = i; wd.append(c); });
+g.append(field("С даты", from), field("По дату", to), field("С часа", h0), field("До часа", h1), ...pl.fields);
+wf.append(el("small", "", "Повторять по дням недели"), wd, el("small", "muted", "например, только будни на 2 месяца"));
+const range = () => {
+if (!from.value || !to.value) return [];
+const out = []; for (let d = dayDate(from.value); iso(d) <= to.value && out.length < 400; d = addDays(d, 1)) out.push(d);
+return out;
+};
+const chosen = days => days.length <= 7 ? days : days.filter(d => sel.has(wdOf(d)));
+const wdText = idx => idx.every((v, k) => !k || v === idx[k - 1] + 1) && idx.length > 1 ? `${WD[idx[0]]}–${WD[idx[idx.length - 1]]}` : idx.map(v => WD[v]).join(", ");
+let ok = null;
+function upd() {
+const days = range(), long = days.length > 7, present = new Set(days.map(wdOf)), use = chosen(days), a = parseInt(h0.value), b = parseInt(h1.value);
+wf.style.display = long ? "" : "none";
+[...wd.children].forEach(c => { const w = +c.dataset.wd; c.disabled = !present.has(w); c.classList.toggle("on", present.has(w) && sel.has(w)); });
+let n = 0; if (b > a) use.forEach(d => { for (let h = a; h < b; h++) if (hoursLeft(`${iso(d)} ${hhmm(h)}`) > 0) n++; });
+if (ok) ok.disabled = !n;
+if (!days.length) { sum.textContent = "Выберите даты: «с» не позже «по»."; return; }
+const x = days[0], y = days[days.length - 1], when_ = days.length === 1 ? `${x.getDate()} ${MONG[x.getMonth()]}` : x.getMonth() === y.getMonth() ? `${x.getDate()}–${y.getDate()} ${MONG[y.getMonth()]}` : `${x.getDate()} ${MONG[x.getMonth()]} – ${y.getDate()} ${MONG[y.getMonth()]}`;
+const wds = [...new Set(use.map(wdOf))].sort((p, q) => p - q), pv = pl.value();
+sum.textContent = n ? `Откроется до ${n} ${plural(n, ["окна", "окон", "окон"])}: ${when_}${wds.length ? ` (${wdText(wds)})` : ""}, ${hhmm(a)}–${hhmm(b)}${pv ? ", " + pv : ""}`
+: "Нет будущих окон для этих дат и часов.";
+}
+g.addEventListener("input", upd); g.addEventListener("change", upd);
+modal("Открыть окна на период", [g, wf, sum, err], [{label: "Открыть окна", run: () => instrAct("api/slots/range", {from: from.value, to: to.value, start: h0.value, end: h1.value, place: pl.value(),
+weekdays: [...new Set(chosen(range()).map(wdOf))]}, rangeMsg, err)}]);
+ok = document.querySelector(".sheet.modal .modal-acts .btn:not(.plain)"); upd();
+}
+function openDay(day, from) {
+const d = inp("date", day || IS.day || iso(new Date())), h0 = hourPick(7, 21, from || 10), h1 = hourPick(8, 22, Math.max(18, (from || 10) + 1)), pl = placePick(), g = el("div", "carform"), err = el("div", "error");
+g.append(field("Дата", d), field("С часа", h0), field("До часа", h1), ...pl.fields);
+modal("Открыть день", [g, err], [{label: "Открыть окна", run: () => d.value ? instrAct("api/slots/range", {from: d.value, to: d.value, weekdays: [(dayDate(d.value).getDay() + 6) % 7],
+start: h0.value, end: h1.value, place: pl.value()}, rangeMsg, err) : (err.textContent = "Выберите дату", false)}]);
+}
+function closeDay(day) {
+const d = inp("date", day || IS.day || iso(new Date())), info = el("p", "muted");
+const upd = () => {
+const rows = me.lessons.filter(l => l.starts.startsWith(d.value)), n = new Set(rows.filter(l => l.student).map(l => l.lesson)).size;
+info.textContent = !rows.length ? "В этот день нет открытых окон." : `Открытых окон: ${rows.length}.` + (n ? ` Занятий с учениками: ${n} — они отменятся, талоны ученикам вернутся.` : "");
+};
+d.oninput = upd; upd();
+modal("Закрыть день", [field("Дата", d), info], [{label: "Закрыть день", cls: "danger", run: () => d.value ? instrAct("api/slots/close-day", {day: d.value}, r => `День закрыт: окон ${r.closed}`) : false}]);
+}
+function openOne(s) {
+const pl = placePick(), g = el("div", "carform");
+g.append(...pl.fields);
+modal("Открыть окно · " + when(s), g, [{label: "Открыть окно", run: () => instrAct("api/slots", {starts: s, place: pl.value()}, "Окно открыто")}]);
+}
+function cellMenu(c, s) {  // action menu of one hour
+const day = s.slice(0, 10), closeD = {label: "Закрыть весь день", cls: "plain", run: () => closeDay(day)}, place = c && c.place ? " Место: " + c.place + "." : "";
+if (!c) return sheet(when(s), "Окно закрыто: ученики его не видят.", [{label: "Открыть окно", run: () => openOne(s)},
+{label: "Открыть день с " + s.slice(11), cls: "plain", run: () => openDay(day, +s.slice(11, 13))}, closeD]);
+if (!c.student) return sheet(when(s), "Свободное окно: ученики могут записаться." + place, [{label: "Изменить время и место", run: () => editSlot(c)}, {label: "Закрыть окно", cls: "plain", run: () => instrAct("api/slots/delete", {id: c.id}, "Окно закрыто")}, closeD]);
+sheet(when(s), `Занятие с учеником ${c.student_name || ""}.${place} При форс-мажоре его можно отменить — талон ученику вернётся.`,
+[{label: "Связаться с учеником", run: () => { const st = me.students.find(x => x.name === c.student_name); contactMenu([{name: c.student_name || "Ученик", role: "Ученик", phone: st && st.phone}]); }},
+{label: "Перенести / изменить место", run: () => editSlot(c)},
+{label: "Отменить занятие", cls: "dng", run: () => instrAct("api/slots/delete", {id: c.id}, "Занятие отменено, талон вернулся ученику")}, closeD]);
+}
+function weekGrid(box, st, o) {
+const today = iso(new Date());
+st.week = st.week || mondayOf(new Date()); st.day = st.day || today;
+const redraw = () => weekGrid(box, st, o), PCLS = {mine: "busy", free: "free", busy: "other", off: "off"};
+const days = [...Array(7)].map((_, i) => addDays(st.week, i)), cells = o.cells(), at = Object.fromEntries(cells.map(c => [c.starts, c]));
+const [h0, h1] = o.hours(cells, days), hours = [...Array(h1 - h0 + 1)].map((_, i) => hhmm(h0 + i));
+const tap = (c, s) => hoursLeft(s) <= 0 ? sheet(when(s), "Это время уже прошло.") : o.onTap(c, s);
+const weekBar = () => {
+const shift = n => { st.week = addDays(st.week, 7 * n); st.day = iso(st.week); redraw(); }, b = el("div", "weekbar");
+b.append(btn("‹", "ghost", () => shift(-1)), el("b", "", `${dlabel(days[0])} — ${dlabel(days[6])}`), btn("›", "ghost", () => shift(1)));
+return b;
+};
+const t = el("table", "ptab wgrid"), w = el("div", "tblwrap"), hr = el("tr");
+hr.append(el("th"), ...days.map((d, i) => {
+const k = iso(d), th = el("th", (k === today ? "today " : "") + (k === st.day ? "sel" : ""));
+th.append(el("b", "", `${WD[i]} ${d.getDate()}`), el("small", "", o.head(cells.filter(c => c.starts.startsWith(k)))));
+th.onclick = () => { st.day = k; redraw(); };
+return th;
+}));
+t.append(hr, ...hours.map(h => {
+const tr = el("tr");
+tr.append(el("th", "", h), ...days.map(d => {
+const s = `${iso(d)} ${h}`, c = at[s], past = hoursLeft(s) <= 0, td = el("td"), g = o.tag(c);
+const b = btn(past ? "·" : g.text, "pt " + (past ? "past" : PCLS[g.k]), () => tap(c, s));
+b.title = when(s) + (c && c.place ? " · " + c.place : ""); b.setAttribute("aria-label", b.title);
+td.append(b); return td;
+}));
+return tr;
+}));
+w.append(t);
+const chips = el("div", "days"), tiles = el("div", "tiles");
+days.forEach((d, i) => {
+const k = iso(d), n = cells.filter(c => c.starts.startsWith(k) && o.count(c)).length, b = btn("", "dchip" + (k === st.day ? " on" : ""), () => { st.day = k; redraw(); });
+b.append(el("span", "", WD[i]), el("b", "", String(d.getDate())), el("small", "", n ? String(n) : "·")); chips.append(b);
+});
+hours.forEach(h => {
+const s = `${st.day} ${h}`, c = at[s], past = hoursLeft(s) <= 0, g = o.tag(c), b = btn("", "tile " + (past ? "past" : g.k), () => tap(c, s));
+b.append(el("b", "", h), el("small", "", past ? "прошло" : g.text)); tiles.append(b);
+});
+const pc = el("div", "p-pc"), ph = el("div", "p-phone");
+pc.append(weekBar(), w); ph.append(weekBar(), chips, tiles);
+box.replaceChildren(el("p", "muted", o.hint), pc, ph);
+}
+function drawSchedule() {
+const who = c => c.student ? (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "") : "свободно";
+weekGrid($("i-grid-body"), IS, {
+cells: () => me.lessons, hours: () => [7, 21], count: () => true, onTap: cellMenu,
+tag: c => !c ? {k: "off", text: "закрыто"} : {k: c.student ? "mine" : "free", text: who(c)},
+head: cs => { const n = cs.filter(c => c.student).length; return cs.length ? `занято ${n} · свободно ${cs.length - n}` : "окон нет"; },
+hint: "Нажмите на окно — откроется меню: открыть, закрыть или отменить занятие."});
+}
 function renderInstructor() {
 $("who").textContent = "Кабинет инструктора";
 $("title").replaceChildren("Привет, ", Object.assign(el("em"), {textContent: me.instructor.split(" ")[0]}));
 $("lead").textContent = "Откройте окна — ученики запишутся сами.";
-const today = new Date(), later = new Date(); later.setDate(later.getDate() + 13);
-$("r-from").value = iso(today); $("r-to").value = iso(later);
-WD.forEach((d, i) => { const c = el("button", "chip" + (i < 5 ? " on" : ""), d); c.type = "button"; c.dataset.wd = i; c.onclick = () => c.classList.toggle("on"); $("r-days").append(c); });
-$("r-add").onclick = async () => {
-try {
-const weekdays = [...document.querySelectorAll("#r-days .chip.on")].map(c => +c.dataset.wd);
-const r = await api("api/slots/range", {from: $("r-from").value, to: $("r-to").value, weekdays, start: $("r-start").value, end: $("r-end").value, place: $("r-place").value.trim()});
-me = {...me, ...r}; $("r-error").textContent = `Открыто окон: ${r.added}.`; $("i-grid-body")._draw(); showInstructorStudents();
-} catch (e) { $("r-error").textContent = e.message; }
-};
-closeWholeDay = async day => {
-const booked = me.lessons.filter(l => l.starts.startsWith(day) && l.student).length;
-if (await ask("Закрыть весь день?", booked ? `Занятых окон: ${booked}. Эти занятия отменятся, талоны ученикам вернутся.` : "Все открытые окна этого дня закроются.", "Закрыть день", booked ? "danger" : ""))
-act("api/slots/close-day", {day}, "День закрыт");
-};
-const act = async (path, body, done) => { try { me = {...me, ...(await api(path, body))}; $("i-grid-body")._draw(); showInstructorStudents(); toast(done); } catch (e) { toast(e.message); } };
-makeGrid($("i-grid-body"), {
-cells: () => me.lessons, count: c => true, allHours: true, empty: "",
-hint: "Нажмите на любое окно — откроется меню: открыть, закрыть или отменить занятие.",
-tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
-onTap: (c, s) => {
-const day = s.slice(0, 10), closeDay = {label: "Закрыть весь день", cls: "plain", run: () => closeWholeDay(day)};
-const openUntil = h => ({label: `Открыть с ${s.slice(11)} до ${h}:00`, cls: "plain", run: () =>
-act("api/slots/range", {from: day, to: day, weekdays: [(new Date(day).getDay() + 6) % 7], start: s.slice(11), end: h + ":00", place: $("r-place").value.trim()}, `Открыты окна до ${h}:00`)});
-const hour = +s.slice(11, 13);
-if (!c) return sheet(when(s), "Окно закрыто: ученики его не видят.", [{label: "Открыть окно", run: () => act("api/slots", {starts: s, place: $("r-place").value.trim()}, "Окно открыто")},
-...(hour < 18 ? [openUntil(18)] : []), closeDay]);
-if (!c.student) return sheet(when(s), "Свободное окно: ученики могут записаться." + (c.place ? " Место: " + c.place + "." : ""),
-[{label: "Закрыть окно", run: () => act("api/slots/delete", {id: c.id}, "Окно закрыто")}, closeDay]);
-sheet(when(s), `Занятие с учеником ${c.student_name || ""}. При форс-мажоре его можно отменить — талон ученику вернётся.`,
-[{label: "Отменить занятие", cls: "danger", run: () => act("api/slots/delete", {id: c.id}, "Занятие отменено, талон вернулся ученику")}, closeDay]);
-},
-footer: day => [btn("Закрыть весь день", "ghost wide", () => closeWholeDay(day))],
-});
-showInstructorStudents();
+$("i-bar").append(btn("Открыть окна на период", "btn small", openPeriod), btn("Открыть день", "btn small sec", () => openDay()), btn("Закрыть день", "btn small dng", () => closeDay()));
+drawContact(() => [managerContact()]);
+drawSchedule(); showInstructorStudents(); loadCar();
 }
 function showInstructorStudents() {
 const next = {};
 me.lessons.filter(l => l.student).forEach(l => { if (!next[l.student_name]) next[l.student_name] = l.starts; });
-$("i-students-list").replaceChildren(...(me.students.length ? me.students.map(s => {
-const c = el("div", "card"), head = el("div", "ticket"), left = el("div");
-left.append(el("h3", "", s.name), el("div", "muted", `Категория ${s.category || "—"} · занятие ${hrs(s.minutes)} ч`),
-el("div", "muted", next[s.name] ? "Ближайшее: " + when(next[s.name]) : "Записей пока нет"));
-head.append(left, el("b", "", String(s.tickets))); c.append(head); return c;
-}) : [el("p", "muted", "Учеников пока нет: их закрепляет менеджер.")]));
+$("i-students-list").replaceChildren(me.students.length ? tbl(["Ученик", "Категория", "Талоны", "Длина занятия", "Ближайшее занятие", "Связь"],
+me.students.map(s => ({c: [el("b", "", s.name), s.category || "—", String(s.tickets), hrs(s.minutes) + " ч", next[s.name] ? when(next[s.name]) : "—", contactBtns(s.phone, s.name, "Ученик")]})))
+: empty("Учеников пока нет: их закрепляет менеджер."));
 }
+async function loadCar() {
+try { Object.assign(ICAR, await api("api/fleet/mine")); drawCar(); }
+catch (e) { $("i-car-body").replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message)); }
+}
+function drawCar() {
+const c = ICAR.car, box = $("i-car-body");
+if (!c) return box.replaceChildren(el("p", "muted", "Машина не закреплена — обратитесь к менеджеру."));
+const card = el("div", "card"), hd = el("div", "ticket"), t = el("div"), facts = el("div", "facts");
+t.append(el("h3", "", c.plate), el("div", "muted", [c.model, c.gearbox].filter(Boolean).join(" · "))); hd.append(t, carTag(c));
+[["Пробег", km(c.mileage)], ["Следующее ТО", `${km(c.service_km)} или ${dmy(c.service_date)}`], ["ОСАГО до", dmy(c.osago)]]
+.forEach(([k, v]) => { const f = el("div", "fact"); f.append(el("small", "", k), el("span", "", v)); facts.append(f); });
+card.append(hd, facts, serviceCell(c), ...carAlerts(c, ICAR.log).map(a => el("div", "alert" + critCls(a), (isCrit(a) ? "⛔ " : "⚠ ") + a)), btn("Отчёт за смену", "btn small", shiftReport));
+const reps = ICAR.log.filter(r => r.kind === "Смена");
+const rows = reps.map((r, i) => {
+const fuel = ICAR.log.filter(x => x.kind === "Заправка" && x.at === r.at), litres = sum(fuel, x => parseFloat(x.note) || 0), rub_ = sum(fuel, x => x.cost), rm = el("span");
+const df = ICAR.log.find(x => x.kind === "Неисправность" && x.at === r.at);
+rm.append(r.note || "", ...(df ? [df.drivable === 0 ? el("span", "tag crit", "Нельзя ездить") : el("span", "tag warn", "Нужен ремонт" + (df.defect_type ? ": " + df.defect_type : ""))] : []));
+return {c: [dmy(r.at), km(r.km), reps[i + 1] ? km(r.km - reps[i + 1].km) : "—", fuel.length ? [litres && litres + " л", rub_ && rub(rub_)].filter(Boolean).join(" · ") || "есть" : "—", rm.textContent || rm.childElementCount ? rm : "—"]};
+});
+box.replaceChildren(card, el("h2", "", "Мои отчёты"), rows.length ? tbl(["Дата", "Пробег", "За смену", "Заправка", "Замечания"], rows) : el("p", "muted", "Отчётов пока нет."));
+}
+function shiftReport() {
+const c = ICAR.car, mil = inp("number", c.mileage), l = inp("number", "", "0"), cost = inp("number", "", "0"), note = inp("text", "", "Что заметили за смену"), cb = el("input");
+const g = el("div", "carform"), err = el("div", "error"), rep = el("label", "consent"), dg = el("div", "carform"), hint = el("p", "muted");
+const dtype = pick(DEFECT_TYPES), desc = el("textarea"), drv = pick([["1", "Можно ездить"], ["0", "Нельзя ездить"]], "1");
+mil.min = c.mileage; l.min = cost.min = 0; l.step = "0.1"; note.maxLength = 120; cb.type = "checkbox"; rep.append(cb, "Нужен ремонт");
+desc.maxLength = 200; desc.placeholder = "Что случилось, когда началось, как проявляется"; dg.style.display = "none";
+const sync = () => { dg.style.display = cb.checked ? "" : "none"; hint.textContent = drv.value === "0" ? "Машина перейдёт в статус «В ремонте», менеджер и директор увидят срочное предупреждение." : "Менеджер увидит неисправность в списке «Требует внимания»."; };
+cb.onchange = drv.onchange = sync; sync();
+dg.append(field("Тип поломки", dtype), field("Можно ездить?", drv), field("Описание неисправности (обязательно)", desc), hint);
+g.append(field("Пробег на конец смены, км", mil), field("Заправка, л (если была)", l), field("Заправка, ₽", cost), field("Замечания по смене", note), rep);
+modal("Отчёт за смену · " + c.plate, [el("p", "muted", `Сейчас на счётчике ${km(c.mileage)}.`), g, dg, err], [{label: "Отправить отчёт", run: async () => {
+if (!(+mil.value >= c.mileage)) { err.textContent = `Пробег не меньше текущего: ${km(c.mileage)}`; return false; }
+if (cb.checked && !desc.value.trim()) { err.textContent = "Опишите неисправность"; return false; }
+const crit = cb.checked && drv.value === "0";
+try {
+Object.assign(ICAR, await api("api/fleet/report", {km: +mil.value, fuel_l: +l.value, fuel_cost: +cost.value, note: note.value, repair: cb.checked, defect_type: dtype.value, defect: desc.value.trim(), drivable: drv.value === "1"}));
+drawCar(); toast(crit ? "Отчёт принят: машина в ремонте, менеджер предупреждён" : cb.checked ? "Отчёт принят, менеджер увидит неисправность" : "Отчёт принят");
+} catch (e) { err.textContent = e.message; return false; }
+}}]);
+}
+const DEFECT_TYPES = ["Двигатель", "Тормоза", "Ходовая", "Электрика", "Кузов", "Шины", "Другое"];
 const STATUS = {new: "Новая", work: "В работе", student: "Записан", refused: "Отказ"};
 let mgr = {leads: [], students: []};
 const open = new Set();  // раскрытые карточки учеников
@@ -1083,13 +1795,7 @@ async function renderManager() {
 $("who").textContent = "Меню менеджера";
 $("title").replaceChildren("Меню ", Object.assign(el("em"), {textContent: "менеджера"}));
 $("lead").textContent = "Заявки, ученики, оплата и талоны, расписание.";
-data.branches.forEach(b => $("t-branch").append(new Option(b.name, b.name)));
-data.instructors.forEach(i => { $("p-instructor").append(new Option(i.name, i.name)); $("s-name").append(new Option(i.name, i.name)); });
-$("p-instructor").onchange = loadPractice;
-$("t-add").onclick = async () => {
-try { data.theory = (await api("api/theory", {branch: $("t-branch").value, start: $("t-start").value, days: $("t-days").value.trim()})).theory; $("t-error").textContent = ""; $("t-days").value = ""; showManagerTheory(); }
-catch (e) { $("t-error").textContent = e.message; }
-};
+data.instructors.forEach(i => $("s-name").append(new Option(i.name, i.name)));
 $("s-add").onclick = async () => {
 try {
 const r = await api("api/staff/invite", {instructor: $("s-name").value});
@@ -1103,7 +1809,7 @@ await loadLeads();
 showManagerTheory();
 loadPractice();
 showStaff((await api("api/staff")).staff);
-loadOps();
+loadOps(); loadInstr();
 }
 let ops = null;
 const readOnly = () => me.role !== "manager";  // the director only looks; the server refuses changes too
@@ -1112,8 +1818,12 @@ const daysTo = s => Math.round((Date.parse(s) - Date.parse(iso(new Date()))) / 8
 const sum = (rows, f = r => r.amount) => rows.reduce((a, r) => a + (f(r) || 0), 0);
 const CAR_STATUS = {work: "На линии", repair: "В ремонте", reserve: "Резерв"};
 const CAR_KINDS = ["ТО", "ОСАГО", "Ремонт", "Расход"];
-function carAlerts(c) {
-const out = [];
+const openDefect = (c, log) => { const e = (log || []).find(r => r.car_id === c.id && ["Неисправность", "Ремонт", "ТО"].includes(r.kind)); return e && e.kind === "Неисправность" ? e : null; };
+const isCrit = a => a.startsWith("Нельзя ездить");
+const critCls = a => isCrit(a) ? " crit" : "";
+function carAlerts(c, log = ops && ops.log) {
+const out = [], d = openDefect(c, log);
+if (d) out.push(`${d.drivable === 0 ? "Нельзя ездить: неисправность" : "Неисправность"} с ${dmy(d.at)}${d.defect_type ? " (" + d.defect_type + ")" : ""}: ${d.note || "нужен ремонт"}`);
 if (c.service_km && c.service_km - c.mileage <= 1500) out.push(c.service_km <= c.mileage ? `ТО просрочено на ${(c.mileage - c.service_km).toLocaleString("ru-RU")} км` : `ТО через ${(c.service_km - c.mileage).toLocaleString("ru-RU")} км`);
 else if (c.service_date && daysTo(c.service_date) <= 30) out.push(daysTo(c.service_date) < 0 ? `ТО просрочено с ${dmy(c.service_date)}` : `ТО до ${dmy(c.service_date)}`);
 if (c.osago && daysTo(c.osago) <= 30) out.push(daysTo(c.osago) < 0 ? "ОСАГО истекло" : `ОСАГО кончается через ${daysTo(c.osago)} дн.`);
@@ -1123,7 +1833,9 @@ async function loadOps() {
 try { ops = await api("api/overview"); drawOps(); }
 catch (e) { ["summary-body", "pay-body", "fleet-body"].forEach(id => $(id).replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message))); }
 }
-function drawOps() { drawSummary(); drawPay(); drawFleet(); }
+function drawOps() { drawSummary(); drawPay(); drawFleet(); if (INS.list.length) drawInstr(); }
+const instOpts = cur => [["", "Не закреплена"], ...[...new Set([...(data.instructors || []).map(i => i.name), ...(cur ? [cur] : [])])].map(n => [n, n])];
+const assignCar = (id, name, done) => fleetAct("api/fleet/assign", {car_id: id, instructor: name}, done);
 function kpi(label, value, sub, cls) {
 const k = el("div", "kpi" + (cls ? " " + cls : "")); k.append(el("small", "", label), el("b", "", value));
 if (sub) k.append(el("span", "muted", sub));
@@ -1155,13 +1867,50 @@ insts.forEach(i => { const rows = ops.practice.filter(p => p.instructor === i), 
 load.append(bar(i, busy, rows.length, rows.length ? `${busy} из ${rows.length} окон` : "окна не открыты")); });
 if (!insts.length) load.append(el("p", "muted", "Инструкторы ещё не открыли окна."));
 const att = el("div", "card attn");
-const item = (text, sub) => { const r = el("div", "attn-row"); r.append(el("b", "", text), el("span", "muted", sub)); att.append(r); };
+const item = (text, sub, cls = "") => { const r = el("div", "attn-row" + cls); r.append(el("b", "", text), el("span", "muted", sub)); att.append(r); };
+ops.cars.forEach(c => carAlerts(c).filter(isCrit).forEach(a => item(`${c.plate}: ${a}`, c.model || "", " crit")));  // cars that must not be driven come first
 m.late.forEach(p => item(`${p.name}: ${rub(p.amount)}`, "платёж просрочен с " + dmy(p.due)));
 ops.students.filter(s => s.tickets <= 2).forEach(s => item(`${s.name}: ${s.tickets > 0 ? "осталось " + s.tickets + " тал." : "талоны кончились"}`, "предложить докупить занятия"));
 ops.students.filter(s => (s.requests || []).length).forEach(s => item(`${s.name}: просьба`, s.requests.map(r => r.value).join("; ")));
-ops.cars.forEach(c => carAlerts(c).forEach(a => item(`${c.plate}: ${a}`, c.model || "")));
+ops.cars.forEach(c => carAlerts(c).filter(a => !isCrit(a)).forEach(a => item(`${c.plate}: ${a}`, c.model || "")));
+(ops.docs || []).filter(d => docState(d).bad).forEach(d => item(`${d.instructor}: ${d.kind}, ${docState(d).text}`, d.number ? "№ " + d.number : ""));
 if (!att.childElementCount) att.append(el("p", "muted", "Всё спокойно."));
-$("summary-body").replaceChildren(k, el("h2", "", "Требует внимания"), att, el("h2", "", "Воронка заявок"), funnel, el("h2", "", "Загрузка инструкторов · 7 дней"), load);
+const blk = (t, n) => { const d = el("div"); d.append(el("h2", "", t), n); return d; };  // block = heading + card, so PC can lay blocks in columns
+const [rev, soon, wk, debt, cats, tars] = statCards(m);
+$("summary-body").replaceChildren(k, blk("Требует внимания", att), blk("Выручка по месяцам", rev), blk("Ожидаемый доход · 3 месяца", soon), blk("Заявки по неделям", wk),
+blk("Долг и просрочка", debt), blk("Выручка по категориям", cats), blk("Выручка по тарифам", tars), blk("Воронка заявок", funnel), blk("Загрузка инструкторов · 7 дней", load),
+blk("Сдаваемость экзаменов", passCard(ops.exams || [], e => e.kind, EXAM_KINDS)));
+}
+const MONTH_NOM = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+const MON = ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"];
+const monthKey = (d, n = 0) => iso(new Date(d.getFullYear(), d.getMonth() + n, 1)).slice(0, 7);
+const short = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(".", ",") + " млн" : n >= 1000 ? Math.round(n / 1000) + " т." : String(n);
+function vbars(items, fmt = short) {  // column chart: [{label, value, title, cls}]
+const max = Math.max(1, ...items.map(i => i.value)), w = el("div", "vbars");
+items.forEach(i => {
+const c = el("div", "vb"), slot = el("div", "slot"), col = el("i", "col" + (i.cls ? " " + i.cls : ""));
+col.style.height = (i.value ? Math.max(3, Math.round(i.value / max * 100)) : 0) + "%"; slot.append(col);
+c.append(el("b", "", i.value ? fmt(i.value) : "·"), slot, el("small", "", i.label)); c.title = i.title || ""; w.append(c);
+});
+return w;
+}
+function statCards(m) {
+const today = new Date(), t = iso(today), paid = ops.payments.filter(p => p.paid), card = (...n) => { const c = el("div", "card"); c.append(...n); return c; };
+const rev = [...Array(6)].map((_, i) => monthKey(today, i - 5)).map(k => { const v = sum(paid.filter(p => p.paid.startsWith(k))); return {label: MON[+k.slice(5) - 1], value: v, title: rub(v)}; });
+const total = sum(rev, r => r.value);
+const soon = [0, 1, 2].map(i => monthKey(today, i)).map(k => { const v = sum(ops.payments.filter(p => !p.paid && p.due >= t && p.due.startsWith(k))); return {label: MON[+k.slice(5) - 1], value: v, title: rub(v), cls: "soft"}; });
+const mon = mondayOf(today), weeks = [...Array(8)].map((_, i) => addDays(mon, -7 * (7 - i))), L = ops.leads;
+const lw = weeks.map(w => { const a = iso(w), b = iso(addDays(w, 6)), n = L.filter(l => (l.created || "").slice(0, 10) >= a && (l.created || "").slice(0, 10) <= b).length;
+return {label: String(w.getDate()).padStart(2, "0") + "." + String(w.getMonth() + 1).padStart(2, "0"), value: n, title: n + " заявок", cls: "soft"}; });
+const inWin = L.filter(l => (l.created || "").slice(0, 10) >= iso(weeks[0])), won = inWin.filter(l => l.status === "student").length;
+const over = sum(m.late), byStudent = Object.fromEntries(ops.students.map(s => [s.chat_id, s]));
+const group = key => { const g = {}; paid.forEach(p => { const s = byStudent[p.chat_id] || {}, k = key(s) || "Не указано"; g[k] = (g[k] || 0) + p.amount; }); return Object.entries(g).sort((a, b) => b[1] - a[1]).slice(0, 8); };
+const bars = rows => { const c = el("div", "card bars"), mx = Math.max(1, ...rows.map(r => r[1])); rows.forEach(([n, v]) => c.append(bar(n, v, mx, rub(v)))); if (!rows.length) c.append(el("p", "muted", "Оплат пока нет.")); return c; };
+return [card(vbars(rev), el("p", "muted", `За 6 месяцев: ${rub(total)} · в среднем ${rub(Math.round(total / 6))} в месяц`)),
+card(vbars(soon), el("p", "muted", "Неоплаченные платежи по сроку; просроченные — в блоке «Долг»")),
+card(vbars(lw), el("p", "muted", `За 8 недель заявок: ${inWin.length}, стали учениками: ${won} (${inWin.length ? Math.round(won / inWin.length * 100) : 0}%)`)),
+Object.assign(card(bar("Долг всего", m.debt, m.debt, rub(m.debt)), bar("из них просрочено", over, m.debt, rub(over)), el("p", "muted", m.late.length ? `Просрочено платежей: ${m.late.length}` : "Просроченных платежей нет")), {className: "card bars"}),
+bars(group(s => (data.categories || {})[s.category] || s.category)), bars(group(s => s.tariff))];
 }
 async function setPaid(p, paid) {
 try {
@@ -1170,72 +1919,239 @@ if (typeof mgr !== "undefined" && mgr) { mgr.students = r.students; showStudents
 toast(paid ? "Оплата отмечена" : "Отметка снята"); await loadOps();
 } catch (e) { toast(e.message); }
 }
+const PAYF = {tab: "", open: new Set()};
 function drawPay() {
 const m = money(), t = iso(new Date()), box = $("pay-body"), k = el("div", "kpis");
 k.append(kpi("Оплачено за месяц", rub(m.paid)), kpi("Ждём до конца месяца", rub(m.wait)), kpi("Просрочено", rub(sum(m.late)), "", m.late.length ? "bad" : ""));
-const row = (p, act) => {
-const c = el("div", "card line"), left = el("div");
-left.append(el("h3", "", `${p.name} · ${rub(p.amount)}`), el("div", "muted", p.paid ? "Оплачено " + dmy(p.paid) : "Срок " + dmy(p.due)));
-c.append(left, ...(!p.paid && p.due < t ? [el("span", "tag warn", "Просрочен")] : []), ...(readOnly() ? [] : [act]));
-return c;
+const soon = iso(new Date(Date.now() + 30 * 864e5)), by = {};
+ops.payments.forEach(p => (by[p.chat_id] = by[p.chat_id] || []).push(p));
+const rows = Object.entries(by).map(([id, ps]) => {  // one row per student
+const un = ps.filter(p => !p.paid).sort((a, b) => a.due.localeCompare(b.due)), total = sum(ps), paid = sum(ps.filter(p => p.paid));
+const over = un.filter(p => p.due < t);  // overdue = unpaid and past its due date; days count from the earliest one
+return {id, name: ps[0].name, ps, total, paid, left: total - paid, next: un[0], late: over.length > 0, lateSum: sum(over), lateDays: over.length ? -daysTo(over[0].due) : 0, lateFrom: over.length ? over[0].due : "",
+tariff: (ops.students.find(s => s.chat_id === +id) || {}).tariff || ""};
+}).sort((a, b) => b.late - a.late || b.lateDays - a.lateDays || (a.next ? a.next.due : "9").localeCompare(b.next ? b.next.due : "9") || a.name.localeCompare(b.name));
+const received = ops.payments.filter(p => p.paid).sort((a, b) => b.paid.localeCompare(a.paid) || b.id - a.id);
+const tabs = [["late", "Должники", rows.filter(r => r.late)], ["soon", "Ближайшие", rows.filter(r => r.next && r.next.due <= soon)], ["all", "Все", rows], ["paid", "Получено", received]];
+const tab = PAYF.tab || (tabs[0][2].length ? "late" : "all"), chips = seg(tabs.map(([key, label, list]) => [key, label, list.length]), tab, key => { PAYF.tab = key; drawPay(); });
+const lateTag = r => el("span", "tag warn", `просрочено ${r.lateDays} ${plural(r.lateDays, ["день", "дня", "дней"])}`);
+const sched = r => {
+const d = el("div", "sched");
+r.ps.forEach(p => {
+const l = el("div", "line"), w = el("div");
+w.append(el("b", "", rub(p.amount)), el("span", "muted", " · " + (p.paid ? "оплачено " + dmy(p.paid) : "срок " + dmy(p.due))));
+l.append(w, ...(!p.paid && p.due < t ? [el("span", "tag warn", "Просрочен")] : []),
+...(readOnly() ? [] : [p.paid ? btn("Снять", "ghost", () => setPaid(p, false)) : btn("Оплачено", "btn small sec", () => setPaid(p, true))]));
+d.append(l);
+});
+return d;
 };
-const paid = ops.payments.filter(p => p.paid).sort((a, b) => b.paid.localeCompare(a.paid) || b.id - a.id).slice(0, 30);
-box.replaceChildren(k, el("h2", "", "К оплате"), ...(m.unpaid.length ? m.unpaid.map(p => row(p, btn("Оплачено", "btn small", () => setPaid(p, true)))) : [el("p", "muted", "Долгов нет.")]),
-el("h2", "", "Получено"), ...(paid.length ? paid.map(p => row(p, btn("Снять", "ghost", () => setPaid(p, false)))) : [el("p", "muted", "Оплат пока нет.")]));
+let body;
+const nameCell = r => { const nm = el("div"); nm.append(el("b", "", r.name), el("div", "muted", r.tariff)); return nm; };
+if (tab === "paid") {  // received payments grouped by month of payment, newest first
+const months = {};
+received.forEach(p => (months[p.paid.slice(0, 7)] = months[p.paid.slice(0, 7)] || []).push(p));
+body = el("div", "mgroups");
+Object.entries(months).forEach(([mk, list]) => {
+const g = el("div", "mgroup"), hd = el("div", "mhead");
+hd.append(el("h3", "", `${MONTH_NOM[+mk.slice(5) - 1]} ${mk.slice(0, 4)}`), el("span", "muted", `${list.length} ${plural(list.length, ["платёж", "платежа", "платежей"])}`), el("b", "", rub(sum(list))));
+g.append(hd, tbl(["Дата", "Ученик", "Сумма", ""], list.map(p => ({c: [dmy(p.paid), p.name, rub(p.amount), readOnly() ? "" : btn("Снять", "ghost", () => setPaid(p, false))]}))));
+body.append(g);
+});
+if (!received.length) body = null;
+} else {
+const list = tabs.find(x => x[0] === tab)[2], late = tab === "late";
+if (late) list.sort((a, b) => b.lateDays - a.lateDays || b.lateSum - a.lateSum);
+const heads = late ? ["Ученик", "Просрочено", "Давность", "Осталось всего", "Оплачено"] : ["Ученик", "Стоимость", "Оплачено", "Осталось", "Ближайший платёж", "Прогресс", "Статус"];
+body = list.length ? tbl(heads, list.map(r => {
+const pct = r.total ? Math.round(r.paid / r.total * 100) : 0, pr = el("div", "prog"), tr = el("div", "track"), f = el("i"), nm = nameCell(r);
+f.style.width = pct + "%"; tr.append(f); pr.append(tr, el("small", "muted", pct + "%"));
+const lt = el("div"); lt.append(lateTag(r), el("div", "muted", "с " + dmy(r.lateFrom)));
+return {key: r.id, c: late ? [nm, el("b", "bad", rub(r.lateSum)), r.lateDays ? lt : "", rub(r.left), pr]
+: [nm, rub(r.total), rub(r.paid), rub(r.left), r.next ? `${dmy(r.next.due)} · ${rub(r.next.amount)}` : "—", pr, r.late ? lateTag(r) : r.left ? "" : el("span", "tag student", "Оплачено")], more: () => sched(r)};
+}), PAYF.open) : null;
+}
+box.replaceChildren(k, chips, body || empty(tab === "late" ? "Должников нет: просроченных платежей не осталось." : tab === "paid" ? "Полученных платежей пока нет." : "В этом списке пока никого нет."));
 }
 async function fleetAct(path, body, done) {
-try { Object.assign(ops, await api(path, body)); drawOps(); toast(done); } catch (e) { toast(e.message); }
+try {
+Object.assign(ops, await api(path, body)); drawOps(); toast(done);
+if (document.querySelector(".modal-bg.side") && CP.close) { CP.close(); carPanel(CP.id); }  // refresh the open car panel (gone if the car was deleted)
+} catch (e) { toast(e.message); return false; }  // false keeps a modal open
 }
+const cards = nodes => { const d = el("div", "cards"); d.append(...nodes); return d; };  // own grid, so KPIs and h2 never share it
 function field(label, input) { const f = el("label", "fld"); f.append(el("small", "", label), input); return f; }
 function inp(type, value, ph) { const i = el("input"); i.type = type; if (value != null) i.value = value; if (ph) i.placeholder = ph; return i; }
 function pick(opts, value) { const s = el("select"); opts.forEach(o => s.append(Array.isArray(o) ? new Option(o[1], o[0]) : new Option(o, o))); if (value != null) s.value = value; return s; }
-function carCard(c) {
-const card = el("div", "card scard"), top = el("div", "shead"), who = el("div", "who");
-who.append(el("h3", "", c.plate), el("div", "muted", [c.model, c.gearbox].filter(Boolean).join(" · ")));
-top.append(el("div", "ava", "🚗"), who, el("span", "tag " + (c.status === "work" ? "student" : c.status === "repair" ? "warn" : ""), CAR_STATUS[c.status] || c.status));
-const facts = el("div", "facts");
-[["Инструктор", c.instructor || "не закреплена"], ["Пробег", (c.mileage || 0).toLocaleString("ru-RU") + " км"],
-["Следующее ТО", `${(c.service_km || 0).toLocaleString("ru-RU")} км или ${dmy(c.service_date)}`], ["ОСАГО до", dmy(c.osago)]]
+function tbl(heads, rows, open) {
+const t = el("table", "tbl"), hr = el("tr"), hd = el("thead"), body = el("tbody"), w = el("div", "tblwrap");
+heads.forEach(h => hr.append(el("th", "", h))); hd.append(hr); t.append(hd, body); w.append(t);
+rows.forEach(r => {
+const tr = el("tr", r.on || r.more ? "click" : "");
+let nf = 0;  // phone card (CSS): td.t = name, td.g = status tag, td.f = fact (the first 4 shown), td.a = controls at the bottom
+r.c.forEach((v, i) => {
+const td = el("td"); td.dataset.l = heads[i]; td.append(v == null ? "" : v);
+const ctl = td.querySelector("select, button:not(.tag), a, .acts, .tkset, input");
+td.className = i === 0 ? "t" : ctl ? "a" : td.querySelector(".tag") ? "g" : "f" + (nf++ >= 4 ? " xf" : "");
+tr.append(td);
+});
+body.append(tr);
+const inner = e => e.target.closest("button, a, input, select");  // clicks on controls inside a row do not open it
+if (r.on) tr.onclick = e => { if (!inner(e)) r.on(); };
+if (r.more) {
+let det = null;
+const show = () => { det = el("tr", "detail"); const td = el("td"); td.colSpan = heads.length; td.append(r.more()); det.append(td); tr.after(det); open && open.add(r.key); };
+if (open && open.has(r.key)) show();
+tr.onclick = e => { if (inner(e)) return; if (det) { det.remove(); det = null; open && open.delete(r.key); } else show(); };
+}
+});
+return w;
+}
+const FLF = {st: ""}, CP = {id: 0, close: null};
+const SERVICE_STEP = 15000;  // as the server: ТО moves the next service +15 000 km
+const km = n => (n || 0).toLocaleString("ru-RU") + " км";
+function serviceCell(c) {
+const left = (c.service_km || 0) - (c.mileage || 0), w = el("div", "prog"), tr = el("div", "track" + (left <= 1500 ? " bad" : "")), f = el("i");
+f.style.width = Math.round(Math.max(0, Math.min(1, 1 - left / SERVICE_STEP)) * 100) + "%"; tr.append(f);
+w.append(tr, el("small", left <= 1500 ? "bad" : "muted", `${left <= 0 ? "просрочено на " + km(-left) : "через " + km(left)} · до ${dmy(c.service_date)}`));
+return w;
+}
+function osagoCell(c) {
+const d = c.osago ? daysTo(c.osago) : 999;
+return el("span", d <= 30 ? "bad" : "", dmy(c.osago) + (d < 0 ? " · истекло" : d <= 30 ? ` · ${d} дн.` : ""));
+}
+const carTag = c => el("span", "tag " + (c.status === "work" ? "student" : c.status === "repair" ? "warn" : ""), CAR_STATUS[c.status] || c.status);
+function logForm(c) {
+const kind = pick(CAR_KINDS), mil = inp("number", c.mileage), cost = inp("number", "", "0"), note = inp("text", "", "Что сделали"), g = el("div", "carform");
+g.append(field("Что", kind), field("Пробег, км", mil), field("Сумма, ₽", cost), field("Комментарий", note));
+modal("Запись в журнал · " + c.plate, g, [{label: "Записать", run: () => fleetAct("api/fleet/log", {car_id: c.id, kind: kind.value, km: +mil.value, cost: +cost.value, note: note.value}, "Записано в журнал")}]);
+}
+function addCar() {
+const g = el("div", "carform"), plate = inp("text", "", "А 123 ВС 72"), model = inp("text", "", "Lada Vesta"), gear = pick(["МКПП", "АКПП"]), mil = inp("number", "", "0");
+const inst = pick([["", "Без инструктора"], ...(data.instructors || []).map(i => [i.name, i.name])]);
+g.append(field("Госномер", plate), field("Модель", model), field("Коробка", gear), field("Инструктор", inst), field("Пробег, км", mil));
+modal("Добавить машину", g, [{label: "Добавить", run: () => fleetAct("api/fleet/car", {plate: plate.value, model: model.value, gearbox: gear.value, instructor: inst.value, mileage: +mil.value}, "Машина добавлена")}]);
+}
+function carPanel(id) {  // side panel on PC, bottom sheet on phones
+const c = ops.cars.find(x => x.id === id);
+if (!c) return;
+const log = ops.log.filter(r => r.car_id === id), body = el("div", "cpanel"), facts = el("div", "facts");
+[["Коробка", c.gearbox || "—"], ["Пробег", km(c.mileage)], ["Следующее ТО", `${km(c.service_km)} или ${dmy(c.service_date)}`],
+["ОСАГО до", dmy(c.osago)], ["Расходы за год", rub(sum(log.filter(r => daysTo(r.at) >= -365), r => r.cost))]]
 .forEach(([k, v]) => { const f = el("div", "fact"); f.append(el("small", "", k), el("span", "", v)); facts.append(f); });
-card.append(top, facts, ...carAlerts(c).map(a => el("div", "alert", "⚠ " + a)));
-const log = ops.log.filter(r => r.car_id === c.id), costYear = sum(log.filter(r => daysTo(r.at) >= -365), r => r.cost);
+body.append(el("div", "", ""), facts, ...carAlerts(c).map(a => el("div", "alert" + critCls(a), (isCrit(a) ? "⛔ " : "⚠ ") + a)));
+body.firstChild.append(carTag(c));
+const who = pick(instOpts(c.instructor), c.instructor || ""); who.setAttribute("aria-label", "Инструктор машины");
+who.onchange = () => assignCar(id, who.value, who.value ? "Машина закреплена" : "Машина свободна");
+facts.before(field("Инструктор", who));
 if (!readOnly()) {
 const acts = el("div", "acts"), st = pick(Object.entries(CAR_STATUS), c.status); st.setAttribute("aria-label", "Статус машины");
-st.onchange = () => fleetAct("api/fleet/status", {id: c.id, status: st.value}, "Статус изменён");
-const form = el("div", "carform"), kind = pick(CAR_KINDS), km = inp("number", c.mileage), cost = inp("number", "", "0"), note = inp("text", "", "Что сделали");
-form.hidden = true;
-form.append(el("div", "grid2"), btn("Записать", "btn small", () => fleetAct("api/fleet/log", {car_id: c.id, kind: kind.value, km: +km.value, cost: +cost.value, note: note.value}, "Записано в журнал")));
-form.firstChild.append(field("Что", kind), field("Пробег, км", km), field("Сумма, ₽", cost), field("Комментарий", note));
-acts.append(st, btn("+ Запись в журнал", "ghost", () => { form.hidden = !form.hidden; }),
-btn("Списать", "ghost", async () => { if (await ask("Списать машину?", `${c.plate} и её журнал удалятся из автопарка.`, "Списать", "danger")) fleetAct("api/fleet/delete", {id: c.id}, "Машина списана"); }));
-card.append(acts, form);
+st.onchange = () => fleetAct("api/fleet/status", {id, status: st.value}, "Статус изменён");
+acts.append(st, btn("+ Запись в журнал", "ghost", () => logForm(c)),
+btn("Списать", "ghost dng", async () => { if (await ask("Списать машину?", `${c.plate} и её журнал удалятся из автопарка.`, "Списать", "danger")) fleetAct("api/fleet/delete", {id}, "Машина списана"); }));
+body.append(acts);
 }
-const more = el("details"); more.append(el("summary", "", `Журнал (${log.length}) · расходы за год ${rub(costYear)}`));
-log.forEach(r => more.append(el("div", "muted logrow", `${dmy(r.at)} · ${r.kind} · ${(r.km || 0).toLocaleString("ru-RU")} км${r.cost ? " · " + rub(r.cost) : ""}${r.note ? " · " + r.note : ""}`)));
-card.append(more);
-return card;
+body.append(el("div", "day", `Журнал (${log.length})`), ...(log.length ? log : []).map(r =>
+el("div", "muted logrow", `${dmy(r.at)} · ${r.kind} · ${km(r.km)}${r.cost ? " · " + rub(r.cost) : ""}${r.note ? " · " + r.note : ""}`)));
+CP.id = id; CP.close = modal([c.plate, c.model].filter(Boolean).join(" · "), body, [], "side");
 }
 function drawFleet() {
 const C = ops.cars, k = el("div", "kpis");
 k.append(kpi("Машин", String(C.length), `на линии ${C.filter(c => c.status === "work").length}`),
 kpi("В ремонте", String(C.filter(c => c.status === "repair").length), "", C.some(c => c.status === "repair") ? "bad" : ""),
 kpi("Расходы за год", rub(sum(ops.log.filter(r => daysTo(r.at) >= -365), r => r.cost))));
-const parts = [k, ...(C.length ? C.map(carCard) : [el("p", "muted", "Машин пока нет.")])];
-if (!readOnly()) {
-const add = el("details", "card addcar"), g = el("div", "grid2");
-const plate = inp("text", "", "А 123 ВС 72"), model = inp("text", "", "Lada Vesta"), gear = pick(["МКПП", "АКПП"]), mil = inp("number", "", "0");
-const inst = pick([["", "Без инструктора"], ...(data.instructors || []).map(i => [i.name, i.name])]);
-g.append(field("Госномер", plate), field("Модель", model), field("Коробка", gear), field("Инструктор", inst), field("Пробег, км", mil));
-add.append(el("summary", "", "+ Добавить машину"), g, btn("Добавить", "btn small", () => fleetAct("api/fleet/car", {plate: plate.value, model: model.value, gearbox: gear.value, instructor: inst.value, mileage: +mil.value}, "Машина добавлена")));
-parts.push(add);
+const bar = el("div", "toolbar"), add = readOnly() ? [] : [btn("+ Добавить машину", "btn small", addCar)];
+bar.append(seg([["", "Все"], ...Object.entries(CAR_STATUS)].map(([s, t]) => [s, t, C.filter(c => !s || c.status === s).length]), FLF.st, s => { FLF.st = s; drawFleet(); }), ...add);
+const rows = C.filter(c => !FLF.st || c.status === FLF.st).map(c => {
+const nm = el("div"), st = el("div", "tags"), last = ops.log.find(r => r.car_id === c.id && r.kind === "Смена");  // log comes newest first
+nm.append(el("b", "", c.plate), el("div", "muted", [c.model, c.gearbox].filter(Boolean).join(" · ")));
+const df = openDefect(c, ops.log);
+st.append(carTag(c), ...(df ? [df.drivable === 0 ? el("span", "tag crit", "Нельзя ездить") : el("span", "tag warn", "Неисправность")] : []));
+return {c: [nm, c.instructor || "не закреплена", km(c.mileage), serviceCell(c), osagoCell(c), st, last ? dmy(last.at) : "—"], on: () => carPanel(c.id)};
+});
+$("fleet-body").replaceChildren(bar, k, rows.length ? tbl(["Машина", "Инструктор", "Пробег", "Следующее ТО", "ОСАГО", "Статус", "Последний отчёт"], rows) : empty(C.length ? "Нет машин с таким статусом." : "Машин в автопарке пока нет.", ...add));
 }
-$("fleet-body").replaceChildren(...parts);
+const DOC_KINDS = ["Права", "Медсправка", "Свидетельство инструктора"], INS = {list: [], open: new Set()};
+function docState(d) {  // red (bad) when expired or within 30 days
+if (!d.expires) return {bad: false, text: "без срока"};
+const n = daysTo(d.expires);
+return {bad: n <= 30, text: n < 0 ? `срок истёк ${dmy(d.expires)}` : n === 0 ? "истекает сегодня" : n <= 30 ? `истекает через ${n} дн. (${dmy(d.expires)})` : "до " + dmy(d.expires)};
+}
+async function loadInstr() {
+try { INS.list = (await api("api/instructors")).instructors; drawInstr(); }
+catch (e) { $("instr-body").replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message)); }
+}
+function docCell(i, kind) {
+const d = i.docs.find(x => x.kind === kind), b = btn("", "docbtn", () => docForm(i, kind, d));
+if (d) { const st = docState(d); b.append(el("span", st.bad ? "bad" : "", st.text), ...(d.number ? [el("small", "muted", "№ " + d.number)] : [])); }
+else b.append(el("span", "muted", "+ Добавить"));
+b.title = kind + ": изменить";
+return b;
+}
+function drawInstr() {
+const L = INS.list, bad = sum(L.flatMap(i => i.docs), d => docState(d).bad ? 1 : 0), k = el("div", "kpis");
+k.append(kpi("Инструкторов", String(L.length)), kpi("Документы: срок ≤ 30 дней", String(bad), bad ? "нужно обновить" : "всё в порядке", bad ? "bad" : ""),
+kpi("Без доступа в Telegram", String(L.filter(i => !i.tg).length)), kpi("Занятий в этом месяце", String(sum(L, i => i.month))));
+const carSel = i => {  // the car comes from the fleet list (ops) once it is loaded; options show the plate only, the full text is in the title
+if (!ops) return i.car || "—";
+const mine = ops.cars.find(c => c.instructor === i.name), s = pick([["", "Без машины"], ...ops.cars.map(c => [String(c.id), c.plate + (c.instructor && c.instructor !== i.name ? " ●" : "")])], mine ? String(mine.id) : "");
+[...s.options].forEach((o, n) => { const c = ops.cars[n - 1]; o.title = c ? [c.plate, c.model, c.instructor && c.instructor !== i.name ? "у " + c.instructor : ""].filter(Boolean).join(" · ") : "Без машины"; });
+s.title = s.selectedOptions[0].title; s.setAttribute("aria-label", "Машина инструктора " + i.name);
+s.onchange = () => s.value ? assignCar(+s.value, i.name, "Машина закреплена") : mine && assignCar(mine.id, "", "Машина свободна");
+return s;
+};
+const docsCell = i => {  // one summary cell; the row opens the three documents below it (tbl «more»)
+const n = i.docs.length, b = sum(i.docs, d => docState(d).bad ? 1 : 0);
+return el("span", b ? "bad" : n < DOC_KINDS.length ? "muted" : "", `${n} из ${DOC_KINDS.length}${b ? " · срок ≤ 30 дн." : ""} ▾`);
+};
+const docsMore = i => { const g = el("div", "docgrid"); DOC_KINDS.forEach(kind => g.append(field(kind, docCell(i, kind)))); return g; };
+const rows = L.map(i => ({key: i.name, more: () => docsMore(i), c: [el("b", "", i.name), String(i.students), i.booked || i.open ? `занятий ${i.booked} · свободно ${i.open}` : "окон нет", String(i.month), carSel(i),
+i.tg ? el("span", "tag student", "Вошёл") : el("span", "tag", "Нет доступа"), docsCell(i)]}));
+$("instr-body").replaceChildren(k, rows.length ? tbl(["Инструктор", "Учеников", "Ближайшие 7 дней", "За месяц", "Машина", "Telegram", "Документы"], rows, INS.open) : el("p", "muted", "Инструкторов пока нет."));
+}
+function docForm(i, kind, d) {
+const num = inp("text", d ? d.number : "", "Серия и номер"), exp = inp("date", d ? d.expires : ""), g = el("div", "carform"), err = el("div", "error");
+num.maxLength = 40; g.append(field("Номер", num), field("Действует до", exp));
+const save = async (n, e) => {
+try { INS.list = (await api("api/instructors/doc", {instructor: i.name, kind, number: n, expires: e})).instructors; drawInstr(); loadOps(); toast("Сохранено"); }
+catch (x) { err.textContent = x.message; return false; }
+};
+modal(`${kind} · ${i.name}`, [g, err], [{label: "Сохранить", run: () => save(num.value, exp.value)}, ...(d ? [{label: "Удалить документ", cls: "plain", run: () => save("", "")}] : [])]);
+}
+const ACC = {managers: [], env: []};
+async function loadAccess() {
+try { Object.assign(ACC, await api("api/managers")); drawAccess(); }
+catch (e) { $("access-body").replaceChildren(el("p", "error", "Не удалось загрузить: " + e.message)); }
+}
+function inviteManager() {
+const name = inp("text", "", "Например, Ольга"), g = el("div", "carform"), out = el("div"), err = el("div", "error");
+name.maxLength = 60; g.append(field("Для кого (необязательно)", name));
+modal("Пригласить менеджера", [el("p", "muted", "Создайте ссылку и отправьте её человеку: он откроет её в Telegram, и бот выдаст ему доступ менеджера. Ссылка одноразовая и действует сутки."), g, err, out],
+[{label: "Создать ссылку", run: async () => {
+try {
+const r = await api("api/managers/invite", {name: name.value}), i = inp("text", r.link);
+i.readOnly = true; i.onclick = () => i.select(); err.textContent = "";
+out.replaceChildren(field(`Ссылка (действует ${r.hours} ч)`, i), btn("Скопировать", "ghost", () => navigator.clipboard.writeText(r.link).then(() => toast("Ссылка скопирована")).catch(() => i.select())));
+} catch (e) { err.textContent = e.message; }
+return false;  // stays open to show the link
+}}]);
+}
+function drawAccess() {
+const bar = el("div", "toolbar"), revoke = m => async () => {
+if (!(await ask("Убрать доступ?", `${m.name || "Менеджер"} больше не увидит заявки и учеников, пока вы не пришлёте новую ссылку.`, "Убрать доступ", "danger"))) return;
+try { Object.assign(ACC, await api("api/managers/delete", {chat_id: m.chat_id})); drawAccess(); toast("Доступ убран"); } catch (e) { toast(e.message); }
+};
+bar.append(btn("+ Пригласить менеджера", "btn small", inviteManager));
+const rows = [...ACC.env.map(id => ({c: [el("b", "", "Менеджер из настроек"), String(id), "—", el("span", "tag", "из настроек"), ""]})),
+...ACC.managers.map(m => ({c: [el("b", "", m.name || "Менеджер"), String(m.chat_id), dmy(m.added), el("span", "tag student", "Приглашён"), btn("Убрать доступ", "ghost dng", revoke(m))]}))];
+$("access-body").replaceChildren(bar, tbl(["Менеджер", "chat_id", "Добавлен", "Статус", ""], rows));
 }
 function renderDirector() {
 $("who").textContent = "Меню директора";
 $("title").replaceChildren("Меню ", Object.assign(el("em"), {textContent: "директора"}));
-$("lead").textContent = "Деньги, заявки, загрузка инструкторов и автопарк. Только просмотр.";
-loadOps();
+$("lead").textContent = "Деньги, заявки, ученики, загрузка инструкторов и автопарк. Назначения (машины, менеджеры, инструкторы) директор меняет сам; менеджеров приглашает он же.";
+loadOps(); loadPractice(); loadInstr(); loadAccess();
+loadLeads().then(showManagerTheory).catch(e => toast(e.message));
 }
 function showStaff(staff) {
 $("staff-list").replaceChildren(...(staff.length ? staff.map(s => {
@@ -1245,7 +2161,7 @@ c.append(left, btn("Убрать доступ", "ghost", async () => { if (await
 return c;
 }) : [el("p", "muted", "Ни один инструктор пока не вошёл. Создайте ссылку выше.")]));
 }
-const LF = {status: "", cat: "", q: ""}, SF = {q: "", inst: "", cat: "", pay: "", more: ""}, PF = {show: ""};
+const LF = {status: "", cat: "", q: ""}, SF = {q: "", inst: "", cat: "", pay: "", more: "", mgr: ""}, PF = {show: "", inst: ""};
 function fSelect(label, opts, obj, key, redraw) {
 const s = el("select"); s.setAttribute("aria-label", label);
 opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = obj[key];
@@ -1268,20 +2184,16 @@ const box = $("leads-filters");
 if (!box.childElementCount) {
 const g = el("div", "grid2");
 g.append(fSearch("Имя или телефон", LF, loadLeadsView), fSelect("Категория", CAT_OPTS(), LF, "cat", loadLeadsView));
-box.append(el("div", "chips"), g, el("div", "fcount"));
+box.append(el("div", "segslot"), g, el("div", "fcount"));
 }
-const chips = box.querySelector(".chips");
-chips.replaceChildren(...[["", "Все"], ...Object.entries(STATUS)].map(([k, t]) => {
-const n = mgr.leads.filter(l => !k || l.status === k).length;
-return btn(`${t} ${n}`, "chip" + (LF.status === k ? " on" : ""), () => { LF.status = k; loadLeadsView(); });
-}));
+box.querySelector(".segslot").replaceChildren(seg([["", "Все"], ...Object.entries(STATUS)].map(([k, t]) => [k, t, mgr.leads.filter(l => !k || l.status === k).length]), LF.status, k => { LF.status = k; loadLeadsView(); }));
 box.querySelector(".fcount").textContent = `Показано ${leadsShown().length} из ${mgr.leads.length}`;
 }
 function loadLeadsView() { renderLeads(); }
 function studentsShown() {
 const q = SF.q.trim().toLowerCase();
 return mgr.students.filter(s => (!q || s.name.toLowerCase().includes(q)) && (!SF.inst || s.instructor === SF.inst)
-&& (!SF.cat || s.category === SF.cat) && (!SF.pay || (SF.pay === "debt" ? s.debt > 0 : !s.debt))
+&& (!SF.cat || s.category === SF.cat) && (!SF.mgr || (SF.mgr === "me" ? s.manager === me.uid : SF.mgr === "none" ? !s.manager : String(s.manager) === SF.mgr)) && (!SF.pay || (SF.pay === "debt" ? s.debt > 0 : !s.debt))
 && (!SF.more || (SF.more === "low" ? s.tickets <= 2 : SF.more === "none" ? s.tickets <= 0
 : SF.more === "nogroup" ? !s.theory_id : (s.requests || []).length > 0)));
 }
@@ -1291,10 +2203,11 @@ if (!box.childElementCount) {
 const insts = [...new Set([...(data.instructors || []).map(i => i.name), ...mgr.students.map(s => s.instructor).filter(Boolean)])];
 const g = el("div", "grid2");
 g.append(fSelect("Инструктор", [["", "Все инструкторы"], ...insts.map(n => [n, n])], SF, "inst", showStudents),
+fSelect("Менеджер", [["", "Все менеджеры"], ...(me.role === "manager" ? [["me", "Мои ученики"]] : []), ["none", "Без менеджера"], ...(me.managers || []).map(m => [String(m.chat_id), m.name])], SF, "mgr", showStudents),
 fSelect("Категория", CAT_OPTS(), SF, "cat", showStudents),
 fSelect("Оплата", [["", "Любая оплата"], ["debt", "С долгом"], ["paid", "Оплачено"]], SF, "pay", showStudents),
 fSelect("Ещё", [["", "Все ученики"], ["low", "Мало талонов (≤2)"], ["none", "Нет талонов"], ["nogroup", "Без группы теории"], ["req", "Есть запросы"]], SF, "more", showStudents));
-const reset = btn("Сбросить", "ghost", () => { Object.assign(SF, {q: "", inst: "", cat: "", pay: "", more: ""}); box.replaceChildren(); showStudents(); });
+const reset = btn("Сбросить", "ghost", () => { Object.assign(SF, {q: "", inst: "", cat: "", pay: "", more: "", mgr: ""}); box.replaceChildren(); showStudents(); });
 const top = el("div", "fhead"); top.append(fSearch("Поиск по имени", SF, showStudents), reset);
 box.append(top, g, el("div", "fcount"));
 }
@@ -1302,28 +2215,29 @@ box.querySelector(".fcount").textContent = `Показано ${studentsShown().l
 }
 function practiceFilters() {
 const box = $("p-filters");
-box.replaceChildren(...[["", "Все окна"], ["busy", "Записи"], ["free", "Свободные"]].map(([k, t]) =>
-btn(t, "chip" + (PF.show === k ? " on" : ""), () => { PF.show = k; practiceFilters(); $("p-grid")._draw && $("p-grid")._draw(); })));
+box.replaceChildren(seg([["", "Все окна"], ["busy", "Записи"], ["free", "Свободные"]], PF.show, k => { PF.show = k; practiceFilters(); drawPractice(); }),
+fSelect("Инструктор", [["", "Все инструкторы"], ...(data.instructors || []).map(i => [i.name, i.name])], PF, "inst", drawPractice));
 }
+const LOPEN = new Set();
 async function loadLeads() {
 mgr = await api("api/leads");
 showStudents();
 renderLeads();
 }
-function renderLeads() {
+function renderLeads() {  // table on PC, cards on phones; a click on a row opens the enrol form
 leadFilters();
-$("leads-list").replaceChildren(...(leadsShown().length ? leadsShown().map(l => {
-const c = el("div", "card");
-const badge = btn(STATUS[l.status] || l.status, "tag " + l.status, () => sheet(`Заявка №${l.id}`, "Сменить статус:",
+const rows = leadsShown().map(l => {
+const badge = readOnly() ? el("span", "tag " + l.status, STATUS[l.status] || l.status) : btn(STATUS[l.status] || l.status, "tag " + l.status, () => sheet(`Заявка №${l.id}`, "Сменить статус:",
 Object.entries(STATUS).filter(([k]) => k !== l.status).map(([k, v]) => ({label: v, cls: "plain", run: () => api("api/leads/status", {id: l.id, status: k}).then(loadLeads)}))));
-badge.setAttribute("aria-label", `Статус: ${STATUS[l.status] || l.status}. Нажмите, чтобы сменить`);
-const head = el("div", "line"); head.append(el("h3", "", `№${l.id} ${l.name}`), badge);
-const call = el("a", "tel"); call.innerHTML = svg("phone", 16); call.append(l.phone); call.href = "tel:" + l.phone;
-c.append(head, el("div", "muted", [l.category && "Категория " + l.category, l.tariff, l.branch, l.created.replace("T", " ")].filter(Boolean).join(" · ")));
-const row = el("div", "row"); row.append(call); c.append(row);
-if (l.status !== "student") c.append(enrollForm(l));
-return c;
-}) : [el("p", "muted", mgr.leads.length ? "Нет заявок под выбранный фильтр." : "Заявок пока нет.")]));
+if (!readOnly()) badge.setAttribute("aria-label", `Статус: ${STATUS[l.status] || l.status}. Нажмите, чтобы сменить`);
+const call = el("div", "phonecell"); call.append(l.phone, contactBtns(l.phone, l.name, "Заявка"));  // phone + «Связаться»
+const open = l.status !== "student" && !readOnly();
+return {key: l.id, c: [el("b", "", `№${l.id} ${l.name}`), call, [l.category && "Категория " + l.category, l.tariff].filter(Boolean).join(" · "), l.branch,
+l.created.replace("T", " ").slice(0, 16), badge, open ? el("span", "muted", "Записать в ученики ▾") : ""],
+more: open ? () => { const f = enrollForm(l); f.open = true; return f; } : null};
+});
+$("leads-list").replaceChildren(rows.length ? tbl(["Заявка", "Телефон", "Категория · тариф", "Филиал", "Создана", "Статус", ""], rows, LOPEN)
+: empty(mgr.leads.length ? "Нет заявок под выбранный фильтр." : "Заявок пока нет: они появятся, когда клиенты оставят их в приложении."));
 }
 function enrollForm(l) {
 const box = el("details", "enroll"); box.append(el("summary", "", "Записать в ученики"));
@@ -1357,52 +2271,73 @@ return box;
 }
 function showStudents() {
 studentFilters();
-$("students-list").replaceChildren(...(studentsShown().length ? studentsShown().map(studentCard) : [el("p", "muted", mgr.students.length ? "Никто не подходит под фильтры." : "Учеников пока нет: сделайте учеником кого-то из заявок.")]));
+const list = studentsShown();
+$("students-list").replaceChildren(list.length ? tbl(["Ученик", "Инструктор", "Менеджер", "Оплата", "Талоны", "Связь"], list.map(studentRow), open)
+: empty(mgr.students.length ? "Никто не подходит под фильтры." : "Учеников пока нет.", ...(mgr.students.length || readOnly() ? [] : [btn("Открыть заявки", "btn small", () => showTab("m-leads"))])));
 }
-function studentCard(s) {
-const c = el("div", "card scard"), top = el("div", "shead");
-const who = el("div", "who"); who.append(el("h3", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff].filter(Boolean).join(" · ")));
-top.append(el("div", "ava", (s.name || "?").split(" ").map(w => w[0]).slice(0, 2).join("")), who,
-el("span", "tag " + (!s.price ? "" : s.debt ? "work" : "student"), !s.price ? "Цена не указана" : s.debt ? `${s.parts > 1 ? "Рассрочка" : "Долг"} ${rub(s.debt)}` : "Оплачено"));
-const facts = el("div", "facts");
-[["Инструктор", s.instructor], ["Филиал", s.branch]].filter(([, v]) => v).forEach(([k, v]) => { const f = el("div", "fact"); f.append(el("small", "", k), el("span", "", v)); facts.append(f); });
-const editTickets = value => {  // число талонов: −/+ или нажатие на число — новое значение и причина
-const v = el("input"); v.type = "number"; v.min = 0; v.value = Math.max(0, value);
-const why = el("input"); why.placeholder = "Причина (докупил, ошибка…)"; why.maxLength = 80;
-edit.replaceChildren(el("label", "", "Талонов теперь"), v, why, btn("Сохранить", "btn small", async () => {
-try { const r = await api("api/students/tickets", {chat_id: s.chat_id, value: +v.value, reason: why.value.trim()}); mgr.students = r.students; open.add(s.chat_id); showStudents(); }
-catch (e) { toast(e.message); }
-}), btn("Отмена", "ghost", showStudents));
-v.focus();
+const TICKET_REASONS = ["Докупил занятия", "Корректировка", "Возврат за отмену", "Другое"];
+const tkLabel = n => `${n} ${plural(n, ["талон", "талона", "талонов"])}`;
+function ticketCell(s) {
+if (readOnly()) return el("span", (s.tickets <= 2 ? "bad " : "") + "nw", tkLabel(s.tickets));  // the director only looks
+const b = btn(tkLabel(s.tickets) + " ✎", "ghost tkbtn" + (s.tickets <= 2 ? " low" : ""), () => ticketModal(s));
+b.title = "Изменить число талонов"; return b;
+}
+function ticketModal(s) {
+let v = s.tickets;
+const num = inp("number", v), prev = el("div", "tkprev"), why = pick([["", "Выберите причину…"], ...TICKET_REASONS.map(r => [r, r])], ""), note = inp("text", "", "Комментарий (необязательно)"), err = el("div", "error");
+const sel = el("div", "tkset"), log = el("div", "log"), minus = btn("−", "ghost", () => set(v - 1)), plus = btn("+", "ghost", () => set(v + 1));
+num.min = 0; note.maxLength = 60; num.setAttribute("aria-label", "Новое число талонов"); minus.setAttribute("aria-label", "Минус талон"); plus.setAttribute("aria-label", "Плюс талон");
+const show = () => {
+const d = v - s.tickets;
+prev.className = "tkprev" + (d > 0 ? " plus" : d < 0 ? " minus" : "");
+prev.textContent = d ? `было ${s.tickets} → станет ${v} (${d > 0 ? "+" : ""}${d})` : `Сейчас ${s.tickets}. Измените число и выберите причину.`;
 };
-const num = btn(String(s.tickets), "num", () => editTickets(s.tickets));
-num.title = "Изменить число талонов";
-const steps = el("div", "steps"), minus = btn("−", "ghost", () => editTickets(s.tickets - 1)), plus = btn("+", "ghost", () => editTickets(s.tickets + 1));
-minus.setAttribute("aria-label", "Минус талон"); plus.setAttribute("aria-label", "Плюс талон");
-steps.append(minus, num, plus);
-const tk = el("div", "tkrow" + (s.tickets <= 2 ? " low" : "")), tl = el("div");
-tl.append(el("b", "", "Талоны"), el("small", "", s.tickets <= 0 ? "закончились" : s.tickets <= 2 ? "заканчиваются" : "на вождение"));
-tk.append(tl, steps);
-c.append(top, ...(facts.childElementCount ? [facts] : []), tk);
-const edit = el("div"); c.append(edit);
+const set = n => { v = Math.max(0, Math.floor(+n) || 0); num.value = v; err.textContent = ""; show(); };
+num.oninput = () => { if (num.value !== "") { v = Math.max(0, Math.floor(+num.value) || 0); err.textContent = ""; show(); } };
+sel.append(minus, num, plus); show();
+log.append(el("div", "muted", "Загружаю историю…"));
+api("api/students/history", {chat_id: s.chat_id}).then(h => log.replaceChildren(...(h.log.length ? h.log.map(r => {
+const line = el("div", "line"), d = r.at.slice(8, 10) + "." + r.at.slice(5, 7) + "." + r.at.slice(2, 4) + " " + r.at.slice(11);
+line.append(el("div", "muted", `${d} · ${r.reason}`), el("b", r.delta > 0 ? "plus" : r.delta < 0 ? "minus" : "", (r.delta > 0 ? "+" : "") + r.delta + ` → ${r.balance}`));
+return line;
+}) : [el("div", "muted", "Изменений пока нет.")]))).catch(() => log.replaceChildren(el("div", "error", "Не удалось загрузить историю")));
+modal("Талоны · " + s.name, [el("p", "muted", "Одно занятие — один талон. Укажите, почему число меняется: причина попадёт в историю."), field("Новое число талонов", sel), prev,
+field("Причина", why), field("Комментарий", note), err, el("div", "day", "История талонов"), log], [{label: "Сохранить", run: async () => {
+if (v === s.tickets) { err.textContent = "Число не изменилось"; return false; }
+if (!why.value) { err.textContent = "Выберите причину изменения"; return false; }
+try {
+mgr.students = (await api("api/students/tickets", {chat_id: s.chat_id, value: v, reason: why.value + (note.value.trim() ? ": " + note.value.trim() : "")})).students;
+showStudents(); toast(`${s.name}: ${tkLabel(v)}`);
+} catch (e) { err.textContent = e.message; return false; }
+}}]);
+}
+function studentRow(s) {
+const nm = el("div", "stname"), pay = el("span", "tag " + (!s.price ? "" : s.debt ? "work" : "student"),
+!s.price ? "Цена не указана" : s.debt ? `${s.parts > 1 ? "Рассрочка" : "Долг"} ${rub(s.debt)}` : "Оплачено");
+nm.append(el("b", "", s.name), el("div", "muted", [s.category && "Категория " + s.category, s.tariff].filter(Boolean).join(" · ")), ...(s.branch ? [el("div", "muted", s.branch)] : []), ...((s.requests || []).length ? [el("span", "tag warn", "Просьба")] : []));
+const save = (path, body, sel, old) => async () => {  // inline assignment (manager and director)
+try { mgr.students = (await api(path, {chat_id: s.chat_id, ...body(sel)})).students; showStudents(); toast("Сохранено"); } catch (e) { toast(e.message); sel.value = old; }
+};
+const inst = pick([...new Set([...(data.instructors || []).map(i => i.name), s.instructor].filter(Boolean))], s.instructor), mg = pick([["", "Без менеджера"], ...(me.managers || []).map(m => [String(m.chat_id), m.name])], s.manager ? String(s.manager) : "");
+inst.setAttribute("aria-label", "Инструктор: " + s.name); mg.setAttribute("aria-label", "Менеджер: " + s.name);
+inst.onchange = save("api/students/update", x => ({instructor: x.value, theory_id: null}), inst, s.instructor);
+mg.onchange = save("api/students/manager", x => ({manager: x.value ? +x.value : null}), mg, s.manager ? String(s.manager) : "");
+return {key: s.chat_id, c: [nm, inst, mg, pay, ticketCell(s), contactBtns(s.phone, s.name, "Ученик")], more: () => {
+const box = el("div", "sdetail"), body = el("div");
 (s.requests || []).forEach(r => {
 const n = el("div", "note"); n.append((r.kind === "branch" ? "Просит сменить группу теории: " : "Просит сменить инструктора: ") + r.value + " ",
-btn("Готово", "ghost", async () => { mgr.students = (await api("api/requests/done", {id: r.id})).students; showStudents(); }));
-c.append(n);
+...(readOnly() ? [] : [btn("Готово", "ghost", async () => { mgr.students = (await api("api/requests/done", {id: r.id})).students; showStudents(); })]));
+box.append(n);
 });
-const more = el("details", "more"); more.open = open.has(s.chat_id);
-more.ontoggle = () => { more.open ? (open.add(s.chat_id), fillMore(s, more)) : open.delete(s.chat_id); };
-more.append(el("summary", "", "Оплата, история талонов, группа"));
-if (more.open) fillMore(s, more);
-c.append(more);
-return c;
+box.append(body); fillMore(s, body);
+return box;
+}};
 }
-async function fillMore(s, box) {
-const h = await api("api/students/history", {chat_id: s.chat_id});
-const body = el("div");
+async function fillMore(s, box) {  // student row detail: payments, ticket history, instructor and group (the last two and the payment marks are hidden for the director)
+const h = await api("api/students/history", {chat_id: s.chat_id}), body = el("div"), ro = readOnly();
 body.append(el("div", "day", "Оплата"));
 body.append(...(h.payments.length ? h.payments.map(p => {
-const line = el("label", "consent"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!p.paid;
+const line = el("label", "consent"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!p.paid; cb.disabled = ro;
 cb.onchange = async () => { mgr.students = (await api("api/students/payment", {chat_id: s.chat_id, id: p.id, paid: cb.checked})).students; showStudents(); };
 line.append(cb, el("span", "", `${p.due.split("-").reverse().join(".")} — ${rub(p.amount)}` + (p.paid ? ` · оплачено ${p.paid.split("-").reverse().join(".")}` : "")));
 return line;
@@ -1414,33 +2349,155 @@ const line = el("div", "line"); const d = r.at.slice(8, 10) + "." + r.at.slice(5
 line.append(el("div", "muted", `${d} · ${r.reason}`), el("b", r.delta > 0 ? "plus" : r.delta < 0 ? "minus" : "", (r.delta > 0 ? "+" : "") + r.delta + ` → ${r.balance}`));
 return line;
 }) : [el("div", "muted", "Изменений пока нет.")]));
-body.append(log, el("div", "day", "Инструктор и группа"));
+body.append(log);
+{  // instructor and group: the manager and the director both assign
+body.append(el("div", "day", "Инструктор и группа"));
 const inst = el("select"); data.instructors.forEach(i => inst.append(new Option(i.name, i.name))); inst.value = s.instructor;
 const grp = el("select"); grp.append(new Option("Группа без изменений", ""));
 (data.theory || []).forEach(t => grp.append(new Option(`${t.branch}: ${dayLabel(t.start)}, ${t.days}`, t.id)));
 body.append(inst, grp, btn("Сохранить", "btn small", async () => {
 mgr.students = (await api("api/students/update", {chat_id: s.chat_id, instructor: inst.value, theory_id: grp.value ? +grp.value : null})).students; showStudents();
 }));
-box.replaceChildren(box.querySelector("summary"), body);
+}
+box.replaceChildren(body);
+}
+function theoryForm(t) {  // add (no t) or edit one group
+const names = (data.branches || []).map(b => b.name), br = pick(t && !names.includes(t.branch) ? [...names, t.branch] : names, t && t.branch);
+const start = inp("date", t ? t.start : ""), days = inp("text", t ? t.days : "", "ПН и СР в 18:30"), g = el("div", "carform"), err = el("div", "error");
+days.maxLength = 80;
+g.append(field("Филиал", br), field("Старт", start), field("Дни и время", days), err);
+modal(t ? "Изменить группу" : "Новая группа теории", g, [{label: "Сохранить", run: async () => {
+try { data.theory = (await api("api/theory", {id: t && t.id, branch: br.value, start: start.value, days: days.value.trim()})).theory; showManagerTheory(); toast("Группа сохранена"); }
+catch (e) { err.textContent = e.message; return false; }
+}}]);
+}
+function theoryEdit(t) {  // manager + director: schedule, teacher, seats and members in one dialog; member changes are saved at once
+const names = (data.branches || []).map(b => b.name), br = pick(names.includes(t.branch) ? names : [...names, t.branch], t.branch);
+const start = inp("date", t.start), days = inp("text", t.days, "ПН и СР в 18:30"), err = el("div", "error"), g = el("div", "carform");
+const teachers = [...new Set([...(data.instructors || []).map(i => i.name), t.teacher].filter(Boolean))], tch = pick([["", "Не назначен"], ...teachers.map(n => [n, n])], t.teacher || "");
+const members = () => mgr.students.filter(s => s.theory_id === t.id), seats = inp("number", t.seats || Math.max(20, members().length)), list = el("div", "members"), sel = pick([]);
+days.maxLength = 80; seats.min = 1;
+const apply = r => { data.theory = r.theory; mgr.students = r.students; draw(); showManagerTheory(); };
+const change = async d => { try { apply(await api("api/theory/members", {id: t.id, ...d})); } catch (e) { toast(e.message); } };
+const cnt = el("small", "");
+function draw() {
+const cur = members();
+cnt.textContent = `Ученики в группе: ${cur.length}`;
+list.replaceChildren(...(cur.length ? cur.map(s => { const r = el("div", "mrow"), x = btn("Убрать", "ghost dng", async () => { if (await ask("Убрать из группы?", s.name, "Убрать", "danger")) change({remove: [s.chat_id]}); }); x.setAttribute("aria-label", "Убрать " + s.name); r.append(el("span", "", s.name), x); return r; }) : [el("p", "muted", "В группе пока никого.")]));
+sel.replaceChildren(new Option("— выберите ученика —", ""), ...mgr.students.filter(s => s.theory_id !== t.id).map(s => new Option(s.name + (s.theory_id ? " (из другой группы)" : ""), s.chat_id)));
+}
+const addRow = el("div", "mrow"); addRow.append(sel, btn("Добавить", "btn small sec", () => sel.value ? change({add: [+sel.value]}) : toast("Выберите ученика")));
+draw();
+g.append(field("Филиал", br), field("Старт", start), field("Дни и время", days), field("Преподаватель", tch), field("Мест в группе", seats), cnt, list, field("Добавить ученика", addRow), err);
+modal("Группа теории", g, [{label: "Сохранить", run: async () => {
+try { apply(await api("api/theory/update", {id: t.id, branch: br.value, start: start.value, days: days.value.trim(), teacher: tch.value, seats: +seats.value})); toast("Группа сохранена"); }
+catch (e) { err.textContent = e.message; return false; }
+}}]);
 }
 function showManagerTheory() {
-$("m-theory-list").replaceChildren(...(data.theory || []).map(t => {
-const c = el("div", "card"); const head = el("div", "line");
-head.append(el("div", "date", dayLabel(t.start)), btn("Удалить", "ghost", async () => { if (await ask("Удалить группу?", `${t.branch}, ${dayLabel(t.start).toLowerCase()}, ${t.days}`, "Удалить", "danger")) { data.theory = (await api("api/theory/delete", {id: t.id})).theory; showManagerTheory(); } }));
-c.append(head, el("h3", "", t.branch), el("div", "", "🗓 " + t.days)); return c;
-}));
-}
-let practice = [];
-async function loadPractice() {
-practice = (await api("api/practice/list", {instructor: $("p-instructor").value})).lessons;
-practiceFilters();
-const box = $("p-grid");
-if (box._draw) return box._draw();
-makeGrid(box, {
-cells: () => practice.filter(c => !PF.show || (PF.show === "busy" ? c.student : !c.student)), count: c => !!c.student, empty: "В этот день у инструктора нет открытых окон.",
-tile: c => c.student ? {cls: "mine", sub: (c.student_name || "ученик") + (c.lesson && c.lesson !== c.id ? " · 2-й час" : "")} : {cls: "free", sub: "свободно"},
-onTap: (c, s) => sheet(when(s), !c ? "Окно не открыто инструктором." : c.student ? `Занятие: ${c.student_name || "ученик"}${c.place ? ", " + c.place : ""}.` : "Свободное окно — ученики могут записаться. Окна ведёт инструктор, менеджер их только видит."),
+const bar = el("div", "toolbar");
+if (!readOnly()) bar.append(btn("+ Добавить группу", "btn small", () => theoryForm()));
+const rows = (data.theory || []).map(t => {
+const acts = el("div", "acts"), n = mgr.students.filter(s => s.theory_id === t.id).length;
+acts.append(btn("Изменить", "ghost", () => theoryEdit(t)));  // the director edits too (like assignments)
+if (!readOnly()) acts.append(
+btn("Удалить", "ghost dng", async () => { if (await ask("Удалить группу?", `${t.branch}, ${dayLabel(t.start).toLowerCase()}, ${t.days}`, "Удалить", "danger")) { data.theory = (await api("api/theory/delete", {id: t.id})).theory; showManagerTheory(); } }));
+return {c: [t.branch, dayLabel(t.start), t.days, t.teacher || "—", t.seats ? `${n} из ${t.seats}` : String(n), acts]};
 });
+$("m-theory-list").replaceChildren(...(rows.length ? [bar] : []), rows.length ? tbl(["Филиал", "Старт", "Дни и время", "Преподаватель", "Учеников", ""], rows) : empty("Групп теории пока нет.", ...bar.childNodes));
+}
+const PS = {week: null, day: null, rows: []};
+const mondayOf = d => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+const dayDate = s => new Date(s + "T00:00");
+const dlabel = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const shortName = n => { const p = String(n || "").trim().split(/\s+/); return p.length > 1 ? `${p[0]} ${p[1][0]}.` : p[0] || "ученик"; };  // «Иван Петров» -> «Иван П.»
+const clockOf = s => s.slice(11, 16), endHour = s => String(+s.slice(11, 13) + 1).padStart(2, "0") + ":" + s.slice(14, 16);
+const isFirst = c => c.lesson == null || c.lesson === c.id;  // a 2-hour lesson fills two windows; count it once
+const carOf = n => (PS.rows.find(r => r.instructor === n && r.car) || {}).car || ((typeof ops !== "undefined" && ops && ops.cars || []).find(c => c.instructor === n) || {}).plate || "";
+async function loadPractice() {
+PS.week = PS.week || mondayOf(new Date());
+practiceFilters();
+try { PS.rows = (await api("api/practice/all", {from: iso(PS.week), to: iso(addDays(PS.week, 6))})).lessons; drawPractice(); }
+catch (e) { $("p-grid").replaceChildren(el("p", "error", e.message)); }
+}
+function goDay(key) {  // key: ISO date (day view) or null (week view); a day outside the loaded week loads that week
+PS.day = key;
+const w = key ? mondayOf(dayDate(key)) : PS.week;
+if (+w !== +PS.week) { PS.week = w; loadPractice(); } else drawPractice();
+}
+function cellInfo(r) {  // one window: edit (future only; manager and director) and «Связаться» for a booked student with a phone
+const st = r.student && (mgr.students || []).find(s => s.chat_id === r.student), acts = [];
+if (hoursLeft(r.starts) > 0) acts.push({label: r.student ? "Перенести / изменить место" : "Изменить время и место", run: () => editSlot(r)});
+if (st && phoneDigits(st.phone).length >= 10) acts.push({label: "Связаться с учеником", cls: "plain", run: () => contactMenu([{name: st.name, role: "Ученик · " + when(r.starts), phone: st.phone}])});
+sheet(when(r.starts), `${r.instructor}: ` + (r.student ? `занятие, ${r.student_name || "ученик"}` : "свободное окно, ученики могут записаться") + (r.place ? ". " + r.place : "") + ".", acts);
+}
+function drawPractice() {
+const days = [...Array(7)].map((_, i) => addDays(PS.week, i)), today = iso(new Date());
+const names = [...new Set([...(data.instructors || []).map(i => i.name), ...PS.rows.map(r => r.instructor)])].filter(n => !PF.inst || n === PF.inst);
+const keep = c => !PF.show || (PF.show === "busy" ? c.student : !c.student);
+const mine = (n, d) => PS.rows.filter(r => r.instructor === n && (!d || r.starts.startsWith(d)));
+const shown = names.filter(n => !PF.show || mine(n).some(keep));
+const shiftWeek = n => { PS.week = addDays(PS.week, 7 * n); PS.day = null; loadPractice(); };
+const bar = (title, ...btns) => { const b = el("div", "weekbar"), t = el("b", "", title); b.append(...btns.slice(0, -1), t, btns[btns.length - 1]); return b; };  // buttons..., title, last button
+const who = n => { const d = el("div", "pwho"); d.append(el("b", "", n), el("small", "muted", carOf(n) || "без машины")); return d; };
+const matrix = (heads, rows, minW) => {  // fixed layout: instructor column + equal columns
+const t = el("table", "ptab"), w = el("div", "pwrap"), cg = el("colgroup"), hr = el("tr"), c0 = el("col");
+c0.className = "pi"; cg.append(c0, ...heads.map(() => el("col")));
+hr.append(el("th", "pi", "Инструктор"), ...heads); t.append(cg, hr, ...rows);
+if (minW) t.style.minWidth = minW + "px";
+w.append(t); return w;
+};
+const row = (n, cells) => { const tr = el("tr"), th = el("th", "pi"); th.append(who(n)); tr.append(th, ...cells.map(c => { const td = el("td"); td.append(c); return td; })); return tr; };
+const legend = () => { const l = el("div", "plegend"); [["busy", "запись"], ["free", "свободно"], ["none", "нет окон"]].forEach(([k, t]) => { const s = el("span"); s.append(el("i", "lg " + k), t); l.append(s); }); return l; };
+const weekCell = (n, d) => {
+const k = iso(d), cs = mine(n, k), booked = cs.filter(c => c.student && isFirst(c)), free = cs.filter(c => !c.student), lines = [];
+if (PF.show !== "free") { booked.slice(0, 3).forEach(c => { const l = el("div", "pl"); l.append(el("b", "", clockOf(c.starts)), " " + shortName(c.student_name)); lines.push(l); });
+if (booked.length > 3) lines.push(el("div", "pl muted", "+" + (booked.length - 3))); }
+if (PF.show !== "busy" && free.length) lines.push(el("div", "pl muted", "свободно " + free.length));
+if (!lines.length) return el("div", "pcell none", "—");
+const b = btn("", "pcell" + (k < today ? " past" : ""), () => goDay(k));
+b.title = booked.map(c => `${clockOf(c.starts)} ${c.student_name || "ученик"}`).join("\n") || "Только свободные окна"; b.append(...lines);
+return b;
+};
+const pcWeek = () => [bar(`${dlabel(days[0])} — ${dlabel(days[6])}`, btn("‹", "ghost", () => shiftWeek(-1)), btn("›", "ghost", () => shiftWeek(1))),
+matrix(days.map((d, i) => { const th = el("th"), b = btn("", "phd" + (iso(d) === today ? " today" : ""), () => goDay(iso(d))); b.append(el("span", "", WD[i]), el("b", "", String(d.getDate()))); th.append(b); return th; }),
+shown.map(n => row(n, days.map(d => weekCell(n, d))))), legend()];
+const pcDay = () => {
+const key = PS.day, d = dayDate(key), rowsDay = PS.rows.filter(r => r.starts.startsWith(key)), hs = rowsDay.map(r => +r.starts.slice(11, 13));
+const nav = bar(`${WD[(d.getDay() + 6) % 7]}, ${dlabel(d)}`, btn("‹ Неделя", "ghost", () => goDay(null)), btn("‹", "ghost", () => goDay(iso(addDays(d, -1)))), btn("›", "ghost", () => goDay(iso(addDays(d, 1)))));
+if (!hs.length) return [nav, el("p", "muted", "В этот день никто из инструкторов не открыл окна.")];
+const hours = [...Array(Math.max(...hs) - Math.min(...hs) + 1)].map((_, i) => Math.min(...hs) + i);
+return [nav, matrix(hours.map(h => el("th", "", String(h).padStart(2, "0") + ":00")), shown.map(n => row(n, hours.map(h => {
+const c = mine(n, key).find(r => +r.starts.slice(11, 13) === h);
+if (!c) return el("div", "pt none", "—");
+const x = btn("", "pt " + (c.student ? "busy" : "free") + (keep(c) ? "" : " dim"), () => cellInfo(c));
+if (c.student) { x.append(el("b", "", shortName(c.student_name) + (isFirst(c) ? "" : " · 2-й час")), el("small", "", c.place || "")); x.title = `${c.student_name || "ученик"}${c.place ? ", " + c.place : ""}`; }
+else { x.append(el("b", "", "свободно")); if (c.place) x.title = c.place; }
+return x;
+}))), 220 + hours.length * 104), legend()];
+};
+const phone = () => {  // day chips + list grouped by instructor: booked lessons as lines, free windows in one muted line
+const key = PS.day || (days.some(d => iso(d) === today) ? today : iso(days[0])), chips = el("div", "days"), out = [bar(`${dlabel(days[0])} — ${dlabel(days[6])}`, btn("‹", "ghost", () => shiftWeek(-1)), btn("›", "ghost", () => shiftWeek(1))), chips];
+days.forEach((d, i) => {
+const k = iso(d), n = PS.rows.filter(r => r.starts.startsWith(k) && r.student && isFirst(r)).length, b = btn("", "dchip" + (k === key ? " on" : ""), () => { PS.day = k; drawPractice(); });
+b.append(el("span", "", WD[i]), el("b", "", String(d.getDate())), el("small", "", n ? String(n) : "·")); chips.append(b);
+});
+shown.forEach(n => {
+const all = mine(n, key), booked = all.filter(r => r.student && isFirst(r)), free = all.filter(r => !r.student);
+if (!all.length || (PF.show === "busy" && !booked.length) || (PF.show === "free" && !free.length)) return;
+const c = el("div", "card pcard");
+c.append(el("h3", "", n), el("div", "muted", carOf(n) || "без машины"));
+if (PF.show !== "free") booked.forEach(r => { const l = btn("", "pline", () => cellInfo(r)); l.append(el("b", "", `${clockOf(r.starts)}–${endHour(r.starts)}`), ` · ${r.student_name || "ученик"}${r.place ? " · " + r.place : ""}`); c.append(l); });
+if (PF.show !== "busy" && free.length) { const f = el("div", "muted pfree", "Свободно: "); f.append(...free.map(r => btn(clockOf(r.starts), "ghost", () => cellInfo(r)))); c.append(f); }  // tap a time to edit the window
+out.push(c);
+});
+if (out.length === 2) out.push(el("p", "muted", "В этот день окон нет."));
+return out;
+};
+const pc = el("div", "p-pc"), ph = el("div", "p-phone");
+pc.append(...(PS.day ? pcDay() : pcWeek())); ph.append(...phone());
+$("p-grid").replaceChildren(pc, ph);
 }
 </script>
 </body>
